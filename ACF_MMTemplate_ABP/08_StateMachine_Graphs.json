@@ -1,0 +1,6801 @@
+{
+ "state_machine_node": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller",
+  "graph_file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.json",
+  "config": null,
+  "note": "find_nodes/get_node_infos/get_pin_value 对 UAnimStateNode/UAnimStateTransitionNode 不支持(MCP 限制);拓扑由状态图/转换规则图 + transitionStart.notifyName + 属性数据重建,5 个无 notifyName 的转换方向标记为 UNKNOWN"
+ },
+ "states": [
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_0.Idle Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_0.Idle Loop.json",
+   "node_name": "AnimStateNode_0",
+   "state_name": "Idle Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_1.Transition to Idle Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_1.Transition to Idle Loop.json",
+   "node_name": "AnimStateNode_1",
+   "state_name": "Transition to Idle Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_3.Transition to Locomotion Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_3.Transition to Locomotion Loop.json",
+   "node_name": "AnimStateNode_3",
+   "state_name": "Transition to Locomotion Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "3B036D76-40E3-0F28-BAE4-74B70AAFF040",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "FB14FDA2-496E-101E-4A80-31AC7F9DB6F2",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "6C2B8CE2-42B5-8443-2125-2F988A08AD5C",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_4.Locomotion Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_4.Locomotion Loop.json",
+   "node_name": "AnimStateNode_4",
+   "state_name": "Locomotion Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "BDA16A25-4011-9D96-9F9E-CCA519748FBB",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "582EF77A-4D8E-7C97-CA28-F69CCA026D3B",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "C65C806E-4DB4-BEED-1D72-3C90950BF51F",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_6.Transition to In Air Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_6.Transition to In Air Loop.json",
+   "node_name": "AnimStateNode_6",
+   "state_name": "Transition to In Air Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_7.In Air Loop",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_7.In Air Loop.json",
+   "node_name": "AnimStateNode_7",
+   "state_name": "In Air Loop",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_9.               ",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_9.               .json",
+   "node_name": "AnimStateNode_9",
+   "state_name": "",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "626D607C-43CB-F076-53A8-AFABC2012E46",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "0A516875-4520-8DB3-0C01-B7BFFD55FA8C",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "7A0864B2-44B4-C350-5763-EE8321B46895",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_10.         ",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_10.         .json",
+   "node_name": "AnimStateNode_10",
+   "state_name": "",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_5.Idle Break",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateNode_5.Idle Break.json",
+   "node_name": "AnimStateNode_5",
+   "state_name": "Idle Break",
+   "node_properties": {
+    "stateEntered": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateLeft": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "stateFullyBlended": {
+     "triggerTimeOffset": 0,
+     "endTriggerTimeOffset": 0,
+     "triggerWeightThreshold": 0.000009999999747378752,
+     "notifyName": "None",
+     "notify": "None",
+     "notifyStateClass": "None",
+     "duration": 0,
+     "endLink": {
+      "linkedMontage": "None",
+      "slotIndex": 0,
+      "segmentIndex": -1,
+      "linkMethod": "Absolute",
+      "cachedLinkMethod": "Absolute",
+      "segmentBeginTime": 0,
+      "segmentLength": 0,
+      "linkValue": 0,
+      "linkedSequence": "None"
+     },
+     "bConvertedFromBranchingPoint": false,
+     "montageTickType": "Queued",
+     "notifyTriggerChance": 1,
+     "notifyFilterType": "NoFiltering",
+     "notifyFilterLOD": 0,
+     "bCanBeFilteredViaRequest": true,
+     "bTriggerOnDedicatedServer": true,
+     "bTriggerOnFollower": false,
+     "notifyColor": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 1
+     },
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "trackIndex": 0,
+     "linkedMontage": "None",
+     "slotIndex": 0,
+     "segmentIndex": -1,
+     "linkMethod": "Absolute",
+     "cachedLinkMethod": "Absolute",
+     "segmentBeginTime": 0,
+     "segmentLength": 0,
+     "linkValue": 0,
+     "linkedSequence": "None"
+    },
+    "bAlwaysResetOnEntry": true,
+    "errorMsg": ""
+   },
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_StateResult_0",
+      "type": "Misc.|OutputAnimationPose",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "Result",
+        "direction": "input",
+        "index": 0,
+        "type": "Pose Link Structure",
+        "default_value": "(LinkID=-1,SourceLinkID=-1)",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  }
+ ],
+ "transitions": [
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_0.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_0.Transition.json",
+   "node_name": "AnimStateTransitionNode_0",
+   "notify_name": "Transition: Idle to Locomotion",
+   "direction_from_notify": {
+    "from": "Idle",
+    "to": "Locomotion"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 2,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|IsMoving",
+      "position": {
+       "x": -256,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_1.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_1.Transition.json",
+   "node_name": "AnimStateTransitionNode_1",
+   "notify_name": "Transition: Locomotion To Idle",
+   "direction_from_notify": {
+    "from": "Locomotion",
+    "to": "Idle"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 3,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CallFunction_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|IsMoving",
+      "position": {
+       "x": -368,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_1",
+      "type": "Math|Boolean|NOTBoolean",
+      "position": {
+       "x": -224,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_2.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_2.Transition.json",
+   "node_name": "AnimStateTransitionNode_2",
+   "notify_name": "Transition: Animation Finished",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 2,
+   "crossfade_duration": 0,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 5,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_1",
+      "type": "StateMachine(Experimental)|AnimGraph|IsAnimationAlmostComplete",
+      "position": {
+       "x": -464,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_2",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -368,
+       "y": 96
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -672,
+       "y": 80
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_2:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -192,
+       "y": 48
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_3.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_3.Transition.json",
+   "node_name": "AnimStateTransitionNode_3",
+   "notify_name": "Transition: No Valid Anim",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 2,
+   "crossfade_duration": 0,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 5,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_0",
+      "type": "|GetNoValidAnim",
+      "position": {
+       "x": -336,
+       "y": -16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "NoValidAnim",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ORBoolean",
+      "position": {
+       "x": -176,
+       "y": 16
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_VariableGet_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetBlendStackInputs",
+      "position": {
+       "x": -624,
+       "y": 64
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "BlendStackInputs",
+        "direction": "output",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_BreakStruct_0",
+      "type": "Utilities|Struct|BreakSBlendStackInputs",
+      "position": {
+       "x": -448,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "S_BlendStackInputs",
+        "direction": "input",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure (by ref)",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "Loop_10_8449993743CEC16731CC8FAB59BD2480",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "NoValidAnim",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Loop_10_8449993743CEC16731CC8FAB59BD2480",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "S_BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure (by ref)"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_4.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_4.Transition.json",
+   "node_name": "AnimStateTransitionNode_4",
+   "notify_name": "Transition: State Changed",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 7,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetStance",
+      "position": {
+       "x": -576,
+       "y": -16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Stance",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumInequality_1",
+      "type": "Utilities|Enum|NotEqual(Enum)",
+      "position": {
+       "x": -416,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_VariableGet_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_2",
+      "type": "|GetStance_LastFrame",
+      "position": {
+       "x": -592,
+       "y": 32
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Stance_LastFrame",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_1:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -208,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_EnumInequality_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_11:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -736,
+       "y": 80
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_11:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_11",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -432,
+       "y": 96
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "Stance",
+       "type": "E_Stance Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_Stance Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "E_Stance Enum"
+      },
+      "to": {
+       "node": "K2Node_VariableGet_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "Stance_LastFrame",
+       "type": "E_Stance Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_11",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_11",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_12.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_12.Transition.json",
+   "node_name": "AnimStateTransitionNode_12",
+   "notify_name": "Pivot!",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 12,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -256,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_1:out[0]"
+        ]
+       },
+       {
+        "name": "C",
+        "direction": "input",
+        "index": 2,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_0",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -928,
+       "y": 112
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_0",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -624,
+       "y": 128
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "0.500000",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetBlendStackInputs",
+      "position": {
+       "x": -1344,
+       "y": 224
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "BlendStackInputs",
+        "direction": "output",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_BreakStruct_0",
+      "type": "Utilities|Struct|BreakSBlendStackInputs",
+      "position": {
+       "x": -1168,
+       "y": 192
+      },
+      "input_pins": [
+       {
+        "name": "S_BlendStackInputs",
+        "direction": "input",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure (by ref)",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+        "direction": "output",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_CallArrayFunction_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_0",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -928,
+       "y": 208
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "Pivot",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "Math|Boolean|NOTBoolean",
+      "position": {
+       "x": -640,
+       "y": 224
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_1",
+      "type": "Math|Boolean|ORBoolean",
+      "position": {
+       "x": -432,
+       "y": 176
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[2]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -784,
+       "y": -16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_1",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -480,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_1",
+      "type": "MovementAnalysis|IsPivoting",
+      "position": {
+       "x": -448,
+       "y": -80
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 2,
+       "pin": "C",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_AnimGetter_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "S_BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure (by ref)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_19.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_19.Transition.json",
+   "node_name": "AnimStateTransitionNode_19",
+   "notify_name": "Transition: State Changed",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 14,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_8",
+      "type": "|GetStance",
+      "position": {
+       "x": -800,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Stance",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumInequality_1",
+      "type": "Utilities|Enum|NotEqual(Enum)",
+      "position": {
+       "x": -640,
+       "y": 16
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_8:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_VariableGet_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_2",
+      "type": "|GetStance_LastFrame",
+      "position": {
+       "x": -816,
+       "y": 48
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Stance_LastFrame",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Stance Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_1:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_9",
+      "type": "|GetMovementDirection",
+      "position": {
+       "x": -832,
+       "y": -96
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "MovementDirection",
+        "direction": "output",
+        "index": 0,
+        "type": "E_MovementDirection Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_4",
+      "type": "|GetMovementDirectionLastFrame",
+      "position": {
+       "x": -880,
+       "y": -48
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "MovementDirectionLastFrame",
+        "direction": "output",
+        "index": 0,
+        "type": "E_MovementDirection Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumInequality_0",
+      "type": "Utilities|Enum|NotEqual(Enum)",
+      "position": {
+       "x": -640,
+       "y": -80
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_MovementDirection Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_9:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_MovementDirection Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_VariableGet_4:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_6",
+      "type": "Math|Boolean|ORBoolean",
+      "position": {
+       "x": -432,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_EnumInequality_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_EnumInequality_1:out[0]"
+        ]
+       },
+       {
+        "name": "C",
+        "direction": "input",
+        "index": 2,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_EnumInequality_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_5",
+      "type": "|GetGait",
+      "position": {
+       "x": -800,
+       "y": 96
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Gait",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Gait Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_2:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumInequality_2",
+      "type": "Utilities|Enum|NotEqual(Enum)",
+      "position": {
+       "x": -640,
+       "y": 112
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_Gait Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_5:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_Gait Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_VariableGet_6:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:in[2]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_6",
+      "type": "|GetGait_LastFrame",
+      "position": {
+       "x": -800,
+       "y": 144
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "Gait_LastFrame",
+        "direction": "output",
+        "index": 0,
+        "type": "E_Gait Enum",
+        "default_value": "NewEnumerator0",
+        "connections": [
+         "K2Node_EnumInequality_2:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_2",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -432,
+       "y": 224
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_1:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -736,
+       "y": 208
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_2:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_1",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -240,
+       "y": 128
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_8",
+       "direction": "output",
+       "index": 0,
+       "pin": "Stance",
+       "type": "E_Stance Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_Stance Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "E_Stance Enum"
+      },
+      "to": {
+       "node": "K2Node_VariableGet_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "Stance_LastFrame",
+       "type": "E_Stance Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_9",
+       "direction": "output",
+       "index": 0,
+       "pin": "MovementDirection",
+       "type": "E_MovementDirection Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_MovementDirection Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_4",
+       "direction": "output",
+       "index": 0,
+       "pin": "MovementDirectionLastFrame",
+       "type": "E_MovementDirection Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "E_MovementDirection Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "input",
+       "index": 2,
+       "pin": "C",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_5",
+       "direction": "output",
+       "index": 0,
+       "pin": "Gait",
+       "type": "E_Gait Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumInequality_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_Gait Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_EnumInequality_2",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "E_Gait Enum"
+      },
+      "to": {
+       "node": "K2Node_VariableGet_6",
+       "direction": "output",
+       "index": 0,
+       "pin": "Gait_LastFrame",
+       "type": "E_Gait Enum"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_20.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_20.Transition.json",
+   "node_name": "AnimStateTransitionNode_20",
+   "notify_name": "Transition: Pivot",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 11,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_PromotableOperator_0",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -352,
+       "y": 64
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_Select_2:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_2:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -672,
+       "y": 16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_2",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -208,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetBlendStackInputs",
+      "position": {
+       "x": -1600,
+       "y": 224
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "BlendStackInputs",
+        "direction": "output",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_BreakStruct_0",
+      "type": "Utilities|Struct|BreakSBlendStackInputs",
+      "position": {
+       "x": -1424,
+       "y": 208
+      },
+      "input_pins": [
+       {
+        "name": "S_BlendStackInputs",
+        "direction": "input",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure (by ref)",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+        "direction": "output",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_CallArrayFunction_0:in[0]",
+         "K2Node_CallArrayFunction_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_0",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -1152,
+       "y": 176
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "Pivot",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_1",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -1152,
+       "y": 256
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "Start",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ORBoolean",
+      "position": {
+       "x": -848,
+       "y": 224
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_Select_2:in[2]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_Select_2",
+      "type": "Utilities|Select",
+      "position": {
+       "x": -672,
+       "y": 96
+      },
+      "input_pins": [
+       {
+        "name": "Option 0",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "0.0",
+        "connections": []
+       },
+       {
+        "name": "Option 1",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "0.500000",
+        "connections": []
+       },
+       {
+        "name": "Index",
+        "direction": "input",
+        "index": 2,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_PromotableOperator_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|IsPivoting",
+      "position": {
+       "x": -368,
+       "y": -64
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_2:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_Select_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (double-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_2",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "S_BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure (by ref)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_Select_2",
+       "direction": "input",
+       "index": 2,
+       "pin": "Index",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_14.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_14.Transition.json",
+   "node_name": "AnimStateTransitionNode_14",
+   "notify_name": "Transition: Grounded to In Air",
+   "direction_from_notify": {
+    "from": "Grounded",
+    "to": "In Air"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 3,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_EnumEquality_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_0",
+      "type": "|GetMovementMode",
+      "position": {
+       "x": -544,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "MovementMode",
+        "direction": "output",
+        "index": 0,
+        "type": "E_MovementMode Enum",
+        "default_value": "NewEnumerator4",
+        "connections": [
+         "K2Node_EnumEquality_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumEquality_0",
+      "type": "Utilities|Enum|Equal(Enum)",
+      "position": {
+       "x": -384,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_MovementMode Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_MovementMode Enum",
+        "default_value": "NewEnumerator5",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_EnumEquality_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "MovementMode",
+       "type": "E_MovementMode Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumEquality_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_MovementMode Enum"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_15.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_15.Transition.json",
+   "node_name": "AnimStateTransitionNode_15",
+   "notify_name": "None",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 3,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_EnumEquality_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_0",
+      "type": "|GetMovementMode",
+      "position": {
+       "x": -544,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "MovementMode",
+        "direction": "output",
+        "index": 0,
+        "type": "E_MovementMode Enum",
+        "default_value": "NewEnumerator4",
+        "connections": [
+         "K2Node_EnumEquality_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_EnumEquality_0",
+      "type": "Utilities|Enum|Equal(Enum)",
+      "position": {
+       "x": -384,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "E_MovementMode Enum",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "E_MovementMode Enum",
+        "default_value": "NewEnumerator4",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_EnumEquality_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "MovementMode",
+       "type": "E_MovementMode Enum"
+      },
+      "to": {
+       "node": "K2Node_EnumEquality_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "E_MovementMode Enum"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_26.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_26.Transition.json",
+   "node_name": "AnimStateTransitionNode_26",
+   "notify_name": "Transition: Turn In Place",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 9,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|ShouldTurnInPlace",
+      "position": {
+       "x": -448,
+       "y": -32
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -240,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_Select_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_2",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -688,
+       "y": 96
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "0.750000",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_Select_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_0",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -992,
+       "y": 80
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_2:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetBlendStackInputs",
+      "position": {
+       "x": -1280,
+       "y": 208
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "BlendStackInputs",
+        "direction": "output",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_BreakStruct_0",
+      "type": "Utilities|Struct|BreakSBlendStackInputs",
+      "position": {
+       "x": -1104,
+       "y": 176
+      },
+      "input_pins": [
+       {
+        "name": "S_BlendStackInputs",
+        "direction": "input",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure (by ref)",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+        "direction": "output",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_CallArrayFunction_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_0",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -848,
+       "y": 192
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "TurnInPlace",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_Select_0:in[2]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_Select_0",
+      "type": "Utilities|Select",
+      "position": {
+       "x": -480,
+       "y": 80
+      },
+      "input_pins": [
+       {
+        "name": "Option 0",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "true",
+        "connections": []
+       },
+       {
+        "name": "Option 1",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_2:out[0]"
+        ]
+       },
+       {
+        "name": "Index",
+        "direction": "input",
+        "index": 2,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_Select_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_2",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_Select_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "Option 1",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "S_BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure (by ref)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_Select_0",
+       "direction": "input",
+       "index": 2,
+       "pin": "Index",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_18.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_18.Transition.json",
+   "node_name": "AnimStateTransitionNode_18",
+   "notify_name": "None",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "true",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": [],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_21.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_21.Transition.json",
+   "node_name": "AnimStateTransitionNode_21",
+   "notify_name": "Transition: \"Broke\" rotation",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 2,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 16,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_5:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_PromotableOperator_10",
+      "type": "Math|Float|float<float",
+      "position": {
+       "x": -752,
+       "y": -48
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "0.500000",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_6",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -560,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_10:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_11:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_5:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_11",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -752,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_1:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_0",
+      "type": "|GetTargetRotation",
+      "position": {
+       "x": -1152,
+       "y": -176
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "TargetRotation",
+        "direction": "output",
+        "index": 0,
+        "type": "Rotator",
+        "default_value": "0, 0, 0",
+        "connections": [
+         "K2Node_CallFunction_2:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_3",
+      "type": "|GetTargetRotationOnTransitionStart",
+      "position": {
+       "x": -1264,
+       "y": -128
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "TargetRotationOnTransitionStart",
+        "direction": "output",
+        "index": 0,
+        "type": "Rotator",
+        "default_value": "0, 0, 0",
+        "connections": [
+         "K2Node_CallFunction_2:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_2",
+      "type": "Math|Rotator|Delta(Rotator)",
+      "position": {
+       "x": -992,
+       "y": -192
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Rotator",
+        "default_value": "0, 0, 0",
+        "connections": [
+         "K2Node_VariableGet_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Rotator",
+        "default_value": "0, 0, 0",
+        "connections": [
+         "K2Node_VariableGet_3:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue_Roll",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": []
+       },
+       {
+        "name": "ReturnValue_Pitch",
+        "direction": "output",
+        "index": 1,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": []
+       },
+       {
+        "name": "ReturnValue_Yaw",
+        "direction": "output",
+        "index": 2,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_CallFunction_4:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_4",
+      "type": "Math|Float|Absolute(Float)",
+      "position": {
+       "x": -736,
+       "y": -96
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_CallFunction_2:out[2]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_0",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -560,
+       "y": -96
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_CallFunction_4:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "60.000000",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_5:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_5",
+      "type": "Math|Boolean|ANDBoolean",
+      "position": {
+       "x": -256,
+       "y": 16
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_PromotableOperator_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_6:out[0]"
+        ]
+       },
+       {
+        "name": "C",
+        "direction": "input",
+        "index": 2,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_AnimGetter_1",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -1056,
+       "y": -32
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_10:in[0]",
+         "K2Node_PromotableOperator_11:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetBlendStackInputs",
+      "position": {
+       "x": -1296,
+       "y": 144
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "BlendStackInputs",
+        "direction": "output",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_BreakStruct_0",
+      "type": "Utilities|Struct|BreakSBlendStackInputs",
+      "position": {
+       "x": -1120,
+       "y": 128
+      },
+      "input_pins": [
+       {
+        "name": "S_BlendStackInputs",
+        "direction": "input",
+        "index": 0,
+        "type": "S Blend Stack Inputs Structure (by ref)",
+        "default_value": "",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+        "direction": "output",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_CallArrayFunction_0:in[0]",
+         "K2Node_CallArrayFunction_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_0",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -864,
+       "y": 112
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "Pivot",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallArrayFunction_1",
+      "type": "Utilities|Array|ContainsItem",
+      "position": {
+       "x": -864,
+       "y": 192
+      },
+      "input_pins": [
+       {
+        "name": "TargetArray",
+        "direction": "input",
+        "index": 0,
+        "type": "Array of Names",
+        "default_value": "",
+        "connections": [
+         "K2Node_BreakStruct_0:out[0]"
+        ]
+       },
+       {
+        "name": "ItemToFind",
+        "direction": "input",
+        "index": 1,
+        "type": "Name (by ref)",
+        "default_value": "Start",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_0:in[1]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CommutativeAssociativeBinaryOperator_0",
+      "type": "Math|Boolean|ORBoolean",
+      "position": {
+       "x": -560,
+       "y": 160
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallArrayFunction_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CommutativeAssociativeBinaryOperator_5:in[2]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_5",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_10",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_10",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_11",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_6",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_5",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_11",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_AnimGetter_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "TargetRotation",
+       "type": "Rotator"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_2",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Rotator"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_3",
+       "direction": "output",
+       "index": 0,
+       "pin": "TargetRotationOnTransitionStart",
+       "type": "Rotator"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_2",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Rotator"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_2",
+       "direction": "output",
+       "index": 2,
+       "pin": "ReturnValue_Yaw",
+       "type": "Float (single-precision)"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_4",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_4",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (double-precision)"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_5",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_5",
+       "direction": "input",
+       "index": 2,
+       "pin": "C",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure"
+      },
+      "to": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "S_BlendStackInputs",
+       "type": "S Blend Stack Inputs Structure (by ref)"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_BreakStruct_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "Tags_19_18D941324A799DF19CBC80B5DC420349",
+       "type": "Array of Names"
+      },
+      "to": {
+       "node": "K2Node_CallArrayFunction_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "TargetArray",
+       "type": "Array of Names"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallArrayFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CommutativeAssociativeBinaryOperator_0",
+       "direction": "input",
+       "index": 1,
+       "pin": "B",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_25.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_25.Transition.json",
+   "node_name": "AnimStateTransitionNode_25",
+   "notify_name": "None",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "true",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": [],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_6.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_6.Transition.json",
+   "node_name": "AnimStateTransitionNode_6",
+   "notify_name": "Transition: Idle Break",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 3,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_PromotableOperator_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_AnimGetter_0",
+      "type": "Animation|StateMachines|CurrentStateTime(StateController)",
+      "position": {
+       "x": -576,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Float (single-precision)",
+        "default_value": "0.0",
+        "connections": [
+         "K2Node_PromotableOperator_0:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_PromotableOperator_0",
+      "type": "Math|Float|float>float",
+      "position": {
+       "x": -256,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Float (double-precision)",
+        "default_value": "",
+        "connections": [
+         "K2Node_AnimGetter_0:out[0]"
+        ]
+       },
+       {
+        "name": "B",
+        "direction": "input",
+        "index": 1,
+        "type": "Float (double-precision)",
+        "default_value": "3.000000",
+        "connections": []
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_AnimGetter_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Float (single-precision)"
+      },
+      "to": {
+       "node": "K2Node_PromotableOperator_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Float (double-precision)"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_16.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_16.Transition.json",
+   "node_name": "AnimStateTransitionNode_16",
+   "notify_name": "Transition: In Air to Locomotion",
+   "direction_from_notify": {
+    "from": "In Air",
+    "to": "Locomotion"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 2,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|IsMoving",
+      "position": {
+       "x": -256,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_17.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_17.Transition.json",
+   "node_name": "AnimStateTransitionNode_17",
+   "notify_name": "Transition: In Air to Idle",
+   "direction_from_notify": {
+    "from": "In Air",
+    "to": "Idle"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 3,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_CallFunction_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_CallFunction_0",
+      "type": "MovementAnalysis|IsMoving",
+      "position": {
+       "x": -336,
+       "y": 0
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_1:in[0]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "K2Node_CallFunction_1",
+      "type": "Math|Boolean|NOTBoolean",
+      "position": {
+       "x": -192,
+       "y": 32
+      },
+      "input_pins": [
+       {
+        "name": "A",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "K2Node_CallFunction_0:out[0]"
+        ]
+       }
+      ],
+      "output_pins": [
+       {
+        "name": "ReturnValue",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      }
+     },
+     {
+      "kind": "data",
+      "from": {
+       "node": "K2Node_CallFunction_0",
+       "direction": "output",
+       "index": 0,
+       "pin": "ReturnValue",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_CallFunction_1",
+       "direction": "input",
+       "index": 0,
+       "pin": "A",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_23.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_23.Transition.json",
+   "node_name": "AnimStateTransitionNode_23",
+   "notify_name": "None",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 2,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_VariableGet_1:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_1",
+      "type": "|GetNotifyTransition_Re-Transition",
+      "position": {
+       "x": -256,
+       "y": 16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "NotifyTransition_Re-Transition",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_VariableGet_1",
+       "direction": "output",
+       "index": 0,
+       "pin": "NotifyTransition_Re-Transition",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  },
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_10.Transition",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateTransitionNode_10.Transition.json",
+   "node_name": "AnimStateTransitionNode_10",
+   "notify_name": "None",
+   "direction_from_notify": {
+    "from": "UNKNOWN",
+    "to": "UNKNOWN"
+   },
+   "priority_order": 1,
+   "crossfade_duration": 0.20000000298023224,
+   "blend_mode": "HermiteCubic",
+   "custom_blend_curve": "None",
+   "logic_type": "TLT_StandardBlend",
+   "automatic_rule": {
+    "bAutomaticRuleBasedOnSequencePlayerInState": false,
+    "automaticRuleTriggerTime": -1
+   },
+   "bidirectional": false,
+   "disabled": false,
+   "inertialization_self": false,
+   "min_time_before_reentry": -1,
+   "rule_graph": {
+    "node_count": 2,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "False",
+        "connections": [
+         "K2Node_VariableGet_3:out[0]"
+        ]
+       }
+      ],
+      "output_pins": []
+     },
+     {
+      "id": "K2Node_VariableGet_3",
+      "type": "|GetNotifyTransition_ToLoop",
+      "position": {
+       "x": -224,
+       "y": 16
+      },
+      "input_pins": [],
+      "output_pins": [
+       {
+        "name": "NotifyTransition_ToLoop",
+        "direction": "output",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "false",
+        "connections": [
+         "AnimGraphNode_TransitionResult_0:in[0]"
+        ]
+       }
+      ]
+     }
+    ],
+    "links": [
+     {
+      "kind": "data",
+      "from": {
+       "node": "AnimGraphNode_TransitionResult_0",
+       "direction": "input",
+       "index": 0,
+       "pin": "bCanEnterTransition",
+       "type": "Boolean"
+      },
+      "to": {
+       "node": "K2Node_VariableGet_3",
+       "direction": "output",
+       "index": 0,
+       "pin": "NotifyTransition_ToLoop",
+       "type": "Boolean"
+      }
+     }
+    ],
+    "dsl": null,
+    "dsl_error": null
+   }
+  }
+ ],
+ "conduits": [
+  {
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACF_MMTemplate_ABP.ACF_MMTemplate_ABP:AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateConduitNode_0.Conduit",
+   "file": "Graphs/AnimGraph.AnimGraphNode_StateMachine_1.State Controller.AnimStateConduitNode_0.Conduit.json",
+   "node_name": "AnimGraph",
+   "graph": {
+    "node_count": 1,
+    "nodes": [
+     {
+      "id": "AnimGraphNode_TransitionResult_0",
+      "type": "Misc.|Result",
+      "position": {
+       "x": 0,
+       "y": 0
+      },
+      "input_pins": [
+       {
+        "name": "bCanEnterTransition",
+        "direction": "input",
+        "index": 0,
+        "type": "Boolean",
+        "default_value": "true",
+        "connections": []
+       }
+      ],
+      "output_pins": []
+     }
+    ],
+    "links": []
+   }
+  }
+ ]
+}
