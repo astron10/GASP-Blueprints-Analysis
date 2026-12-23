@@ -1,0 +1,186 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateBrakingDeceleration",
+  "name": "CalculateBrakingDeceleration",
+  "type": "FunctionGraph"
+ },
+ "node_count": 4,
+ "dsl": "(fn CalculateBrakingDeceleration ()\n  (return (select (Movement|HasMovementInputVector) 500.000000 2000.000000)))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|CalculateBrakingDeceleration",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_1",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 592,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_Select_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CallFunction_2",
+   "type": "Movement|HasMovementInputVector",
+   "position": {
+    "x": 64,
+    "y": 160
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_Select_0:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Select_0",
+   "type": "Utilities|Select",
+   "position": {
+    "x": 320,
+    "y": 64
+   },
+   "input_pins": [
+    {
+     "name": "Option 0",
+     "direction": "input",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "2000.000000",
+     "connections": []
+    },
+    {
+     "name": "Option 1",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "500.000000",
+     "connections": []
+    },
+    {
+     "name": "Index",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_CallFunction_2:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_1:in[1]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "Index",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  }
+ ]
+}

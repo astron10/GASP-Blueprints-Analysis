@@ -1,0 +1,700 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:PlayAudioEvent",
+  "name": "PlayAudioEvent",
+  "type": "FunctionGraph"
+ },
+ "node_count": 10,
+ "dsl": "(fn PlayAudioEvent (Value VolumeMultiplier PitchMultiplier)\n  (bind _output_get (Variables|Default|SetEffects (Actor|GetComponentByClass (Components|GetOwner) \"/AscentCombatFramework/Blueprints/Game/ACFEffectsManagerComponentBP.ACFEffectsManagerComponentBP_C\")))\n  (Effects|TriggerFootstep _output_get)\n  (Audio|PlaySoundAtLocation (Class|DABPFoleyAudioBank|GetSoundfromFoleyEvent (Variables|Audio|GetFoleyAudioBank) Value) (Transformation|GetWorldLocation (Variables|Default|GetMesh)) \"0, 0, 0\" VolumeMultiplier PitchMultiplier))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|PlayAudioEvent",
+   "position": {
+    "x": -240,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[0]"
+     ]
+    },
+    {
+     "name": "Value",
+     "direction": "output",
+     "index": 1,
+     "type": "Gameplay Tag Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[1]"
+     ]
+    },
+    {
+     "name": "VolumeMultiplier",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "1.000000",
+     "connections": [
+      "K2Node_CallFunction_3:in[4]"
+     ]
+    },
+    {
+     "name": "PitchMultiplier",
+     "direction": "output",
+     "index": 3,
+     "type": "Float (single-precision)",
+     "default_value": "1.000000",
+     "connections": [
+      "K2Node_CallFunction_3:in[5]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_2",
+   "type": "|GetSoundFromFoleyEvent",
+   "position": {
+    "x": 624,
+    "y": 64
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "DABP Foley Audio Bank Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    },
+    {
+     "name": "Event",
+     "direction": "input",
+     "index": 1,
+     "type": "Gameplay Tag Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "Sound",
+     "direction": "output",
+     "index": 0,
+     "type": "Sound Base Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:in[1]"
+     ]
+    },
+    {
+     "name": "Success",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_3",
+   "type": "Audio|PlaySoundAtLocation",
+   "position": {
+    "x": 896,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:out[0]"
+     ]
+    },
+    {
+     "name": "Sound",
+     "direction": "input",
+     "index": 1,
+     "type": "Sound Base Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:out[0]"
+     ]
+    },
+    {
+     "name": "Location",
+     "direction": "input",
+     "index": 2,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_6:out[0]"
+     ]
+    },
+    {
+     "name": "Rotation",
+     "direction": "input",
+     "index": 3,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "VolumeMultiplier",
+     "direction": "input",
+     "index": 4,
+     "type": "Float (single-precision)",
+     "default_value": "1.000000",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[2]"
+     ]
+    },
+    {
+     "name": "PitchMultiplier",
+     "direction": "input",
+     "index": 5,
+     "type": "Float (single-precision)",
+     "default_value": "1.000000",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[3]"
+     ]
+    },
+    {
+     "name": "StartTime",
+     "direction": "input",
+     "index": 6,
+     "type": "Float (single-precision)",
+     "default_value": "0.000000",
+     "connections": []
+    },
+    {
+     "name": "AttenuationSettings",
+     "direction": "input",
+     "index": 7,
+     "type": "Sound Attenuation Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "ConcurrencySettings",
+     "direction": "input",
+     "index": 8,
+     "type": "Sound Concurrency Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "OwningActor",
+     "direction": "input",
+     "index": 9,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "InitialParams",
+     "direction": "input",
+     "index": 10,
+     "type": "Initial Active Sound Params Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_6",
+   "type": "Transformation|GetWorldLocation",
+   "position": {
+    "x": 592,
+    "y": 176
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Scene Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_7:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_3:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_7",
+   "type": "|GetMesh",
+   "position": {
+    "x": 448,
+    "y": 224
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "Mesh",
+     "direction": "output",
+     "index": 0,
+     "type": "Skeletal Mesh Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_6:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetFoleyAudioBank",
+   "position": {
+    "x": 736,
+    "y": 272
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "FoleyAudioBank",
+     "direction": "output",
+     "index": 0,
+     "type": "DABP Foley Audio Bank Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_0",
+   "type": "Components|GetOwner",
+   "position": {
+    "x": -16,
+    "y": 384
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_1",
+   "type": "Actor|GetComponentByClass",
+   "position": {
+    "x": -48,
+    "y": 224
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_0:out[0]"
+     ]
+    },
+    {
+     "name": "ComponentClass",
+     "direction": "input",
+     "index": 1,
+     "type": "Actor Component Class Reference",
+     "default_value": "/AscentCombatFramework/Blueprints/Game/ACFEffectsManagerComponentBP.ACFEffectsManagerComponentBP_C",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFEffects Manager Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_0",
+   "type": "|SetEffects",
+   "position": {
+    "x": 16,
+    "y": 16
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "Effects",
+     "direction": "input",
+     "index": 1,
+     "type": "ACFEffects Manager Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "ACFEffects Manager Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_4",
+   "type": "Effects|TriggerFootstep",
+   "position": {
+    "x": 288,
+    "y": -16
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:out[0]"
+     ]
+    },
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 1,
+     "type": "ACFEffects Manager Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:out[1]"
+     ]
+    },
+    {
+     "name": "Feet",
+     "direction": "input",
+     "index": 2,
+     "type": "EFeets Enum",
+     "default_value": "NewEnumerator0",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "Value",
+    "type": "Gameplay Tag Structure"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "Event",
+    "type": "Gameplay Tag Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 2,
+    "pin": "VolumeMultiplier",
+    "type": "Float (single-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 4,
+    "pin": "VolumeMultiplier",
+    "type": "Float (single-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 3,
+    "pin": "PitchMultiplier",
+    "type": "Float (single-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 5,
+    "pin": "PitchMultiplier",
+    "type": "Float (single-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "DABP Foley Audio Bank Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "FoleyAudioBank",
+    "type": "DABP Foley Audio Bank Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "Sound",
+    "type": "Sound Base Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 1,
+    "pin": "Sound",
+    "type": "Sound Base Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 2,
+    "pin": "Location",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Scene Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_7",
+    "direction": "output",
+    "index": 0,
+    "pin": "Mesh",
+    "type": "Skeletal Mesh Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "ACFEffects Manager Component BP Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "Effects",
+    "type": "ACFEffects Manager Component BP Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "Output_Get",
+    "type": "ACFEffects Manager Component BP Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 1,
+    "pin": "self",
+    "type": "ACFEffects Manager Component BP Object Reference"
+   },
+   "kind": "data"
+  }
+ ]
+}

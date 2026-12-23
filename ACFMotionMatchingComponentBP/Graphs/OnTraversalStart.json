@@ -1,0 +1,239 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:OnTraversalStart",
+  "name": "OnTraversalStart",
+  "type": "FunctionGraph"
+ },
+ "node_count": 4,
+ "dsl": "(fn OnTraversalStart ()\n  (bind _charactermovement (Variables|Components|GetCharacterMovement))\n  (|SetbIgnoreClientMovementErrorChecksAndCorrection true _charactermovement)\n  (|SetbServerAcceptClientAuthoritativePosition true _charactermovement))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|OnTraversalStart",
+   "position": {
+    "x": -16,
+    "y": -16
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": 64,
+    "y": 96
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[2]",
+      "K2Node_VariableSet_1:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_0",
+   "type": "|SetbIgnoreClientMovementErrorChecksAndCorrection",
+   "position": {
+    "x": 304,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "bIgnoreClientMovementErrorChecksAndCorrection",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    },
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 2,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_1",
+   "type": "|SetbServerAcceptClientAuthoritativePosition",
+   "position": {
+    "x": 304,
+    "y": 160
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:out[0]"
+     ]
+    },
+    {
+     "name": "bServerAcceptClientAuthoritativePosition",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    },
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 2,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 2,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  }
+ ]
+}

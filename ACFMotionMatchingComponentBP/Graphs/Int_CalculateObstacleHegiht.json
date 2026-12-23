@@ -1,0 +1,363 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Int_CalculateObstacleHegiht",
+  "name": "Int_CalculateObstacleHegiht",
+  "type": "FunctionGraph"
+ },
+ "node_count": 5,
+ "dsl": "(fn Int_CalculateObstacleHegiht (OwnerLocation CapsuleHalfHeight FrontEdgeLocation)\n  (return (Math|Float|Absolute(Float) (Math|Vector|vector-vector (Math|Vector|vector-vector OwnerLocation 0.0 0.0 CapsuleHalfHeight) FrontEdgeLocation))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|Int_CalculateObstacleHegiht",
+   "position": {
+    "x": 5248,
+    "y": -304
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[0]"
+     ]
+    },
+    {
+     "name": "OwnerLocation",
+     "direction": "output",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_39:in[0]"
+     ]
+    },
+    {
+     "name": "CapsuleHalfHeight",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_39:in[3]"
+     ]
+    },
+    {
+     "name": "FrontEdgeLocation",
+     "direction": "output",
+     "index": 3,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_38:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_0",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 6064,
+    "y": -304
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_65:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_PromotableOperator_38",
+   "type": "Math|Vector|vector-vector",
+   "position": {
+    "x": 5616,
+    "y": -304
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_39:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[3]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue_X",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "ReturnValue_Y",
+     "direction": "output",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "ReturnValue_Z",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_65:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_65",
+   "type": "Math|Float|Absolute(Float)",
+   "position": {
+    "x": 5776,
+    "y": -256
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_PromotableOperator_38:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_FunctionResult_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_39",
+   "type": "Math|Vector|vector-vector",
+   "position": {
+    "x": 5408,
+    "y": -352
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    },
+    {
+     "name": "B_X",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "B_Y",
+     "direction": "input",
+     "index": 2,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "B_Z",
+     "direction": "input",
+     "index": 3,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_38:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "OwnerLocation",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_39",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 2,
+    "pin": "CapsuleHalfHeight",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_39",
+    "direction": "input",
+    "index": 3,
+    "pin": "B_Z",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 3,
+    "pin": "FrontEdgeLocation",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_38",
+    "direction": "input",
+    "index": 1,
+    "pin": "B",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_65",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_38",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_39",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_38",
+    "direction": "output",
+    "index": 2,
+    "pin": "ReturnValue_Z",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_65",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Traversal_ServerImplementation",
+  "name": "Traversal_ServerImplementation",
+  "type": "FunctionGraph"
+ },
+ "node_count": 3,
+ "dsl": "(fn Traversal_ServerImplementation (TraversalRep)\n  (|SetwithNotifyTraversalResult TraversalRep)\n  (CallFunction|PerformTraversalAction))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|Traversal_ServerImplementation",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[0]"
+     ]
+    },
+    {
+     "name": "TraversalRep",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_0",
+   "type": "|SetwithNotifyTraversalResult",
+   "position": {
+    "x": 384,
+    "y": 16
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "TraversalResult",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_1",
+   "type": "|PerformTraversalAction",
+   "position": {
+    "x": 640,
+    "y": -16
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:out[0]"
+     ]
+    },
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 1,
+     "type": "Self Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "TraversalRep",
+    "type": "S Traversal Check Result Structure"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "TraversalResult",
+    "type": "S Traversal Check Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  }
+ ]
+}

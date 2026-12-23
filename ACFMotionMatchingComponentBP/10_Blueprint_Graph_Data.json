@@ -1,0 +1,490 @@
+{
+ "export_info": {
+  "source_asset": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+  "engine_version": "5.8.2-56702186+++UE5+Release-5.8",
+  "plugin": "AscentCombatFramework (designed for 5.6.0, loaded in 5.8)",
+  "export_tool": "Unreal MCP (manual streamable-HTTP MCP client) + ProgrammaticToolset batch scripts",
+  "export_date": "2026-12-23T13:03:26.505Z",
+  "parent_class": "/Script/Engine.ActorComponent",
+  "graph_count": 28,
+  "function_count": 27,
+  "event_count": 19,
+  "event_dispatcher_count": 0,
+  "variable_count": 31,
+  "node_count_total": 822,
+  "pin_count_total": 2528,
+  "exec_link_count": 260,
+  "data_link_count": 682,
+  "link_count_total": 942
+ },
+ "graphs": [
+  {
+   "name": "OnRep_TraversalResult",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:OnRep_TraversalResult",
+   "node_count": 2,
+   "file": "Graphs/OnRep_TraversalResult.json"
+  },
+  {
+   "name": "PlayAudioEvent",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:PlayAudioEvent",
+   "node_count": 10,
+   "file": "Graphs/PlayAudioEvent.json"
+  },
+  {
+   "name": "GetTraversalCheckInputs",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GetTraversalCheckInputs",
+   "node_count": 17,
+   "file": "Graphs/GetTraversalCheckInputs.json"
+  },
+  {
+   "name": "OnTraversalStart",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:OnTraversalStart",
+   "node_count": 4,
+   "file": "Graphs/OnTraversalStart.json"
+  },
+  {
+   "name": "OnTraversalEnd",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:OnTraversalEnd",
+   "node_count": 4,
+   "file": "Graphs/OnTraversalEnd.json"
+  },
+  {
+   "name": "Traversal_ServerImplementation",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Traversal_ServerImplementation",
+   "node_count": 3,
+   "file": "Graphs/Traversal_ServerImplementation.json"
+  },
+  {
+   "name": "UpdateWarpTargets",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdateWarpTargets",
+   "node_count": 67,
+   "file": "Graphs/UpdateWarpTargets.json"
+  },
+  {
+   "name": "TryTraversalAction",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:TryTraversalAction",
+   "node_count": 264,
+   "file": "Graphs/TryTraversalAction.json"
+  },
+  {
+   "name": "CanSprint",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CanSprint",
+   "node_count": 20,
+   "file": "Graphs/CanSprint.json"
+  },
+  {
+   "name": "HasMovementInputVector",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:HasMovementInputVector",
+   "node_count": 5,
+   "file": "Graphs/HasMovementInputVector.json"
+  },
+  {
+   "name": "UpdatedMovementSimulated",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdatedMovementSimulated",
+   "node_count": 18,
+   "file": "Graphs/UpdatedMovementSimulated.json"
+  },
+  {
+   "name": "UpdateReferences",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdateReferences",
+   "node_count": 19,
+   "file": "Graphs/UpdateReferences.json"
+  },
+  {
+   "name": "CalculateMaxCrouchSpeed",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateMaxCrouchSpeed",
+   "node_count": 21,
+   "file": "Graphs/CalculateMaxCrouchSpeed.json"
+  },
+  {
+   "name": "CalculateMaxSpeed",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateMaxSpeed",
+   "node_count": 25,
+   "file": "Graphs/CalculateMaxSpeed.json"
+  },
+  {
+   "name": "CalculateGroundFriction",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateGroundFriction",
+   "node_count": 8,
+   "file": "Graphs/CalculateGroundFriction.json"
+  },
+  {
+   "name": "CalculateBrakingFriction",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateBrakingFriction",
+   "node_count": 6,
+   "file": "Graphs/CalculateBrakingFriction.json"
+  },
+  {
+   "name": "CalculateBrakingDeceleration",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateBrakingDeceleration",
+   "node_count": 4,
+   "file": "Graphs/CalculateBrakingDeceleration.json"
+  },
+  {
+   "name": "CalculateMaxAcceleration",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateMaxAcceleration",
+   "node_count": 8,
+   "file": "Graphs/CalculateMaxAcceleration.json"
+  },
+  {
+   "name": "GetDesiredGait",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GetDesiredGait",
+   "node_count": 44,
+   "file": "Graphs/GetDesiredGait.json"
+  },
+  {
+   "name": "UpdateRotation_PreCMC",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdateRotation_PreCMC",
+   "node_count": 23,
+   "file": "Graphs/UpdateRotation_PreCMC.json"
+  },
+  {
+   "name": "UpdateMovement_PreCMC",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdateMovement_PreCMC",
+   "node_count": 21,
+   "file": "Graphs/UpdateMovement_PreCMC.json"
+  },
+  {
+   "name": "GetMovementInputScaleValue",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GetMovementInputScaleValue",
+   "node_count": 7,
+   "file": "Graphs/GetMovementInputScaleValue.json"
+  },
+  {
+   "name": "SyncACFData",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:SyncACFData",
+   "node_count": 8,
+   "file": "Graphs/SyncACFData.json"
+  },
+  {
+   "name": "Int_CalculateObstacleHegiht",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Int_CalculateObstacleHegiht",
+   "node_count": 5,
+   "file": "Graphs/Int_CalculateObstacleHegiht.json"
+  },
+  {
+   "name": "Int_SelectActionTypeAndMontages",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Int_SelectActionTypeAndMontages",
+   "node_count": 11,
+   "file": "Graphs/Int_SelectActionTypeAndMontages.json"
+  },
+  {
+   "name": "GenericTryTravesal",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GenericTryTravesal",
+   "node_count": 64,
+   "file": "Graphs/GenericTryTravesal.json"
+  },
+  {
+   "name": "SelectActionType",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:SelectActionType",
+   "node_count": 28,
+   "file": "Graphs/SelectActionType.json"
+  },
+  {
+   "name": "EventGraph",
+   "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:EventGraph",
+   "node_count": 106,
+   "file": "Graphs/EventGraph.json"
+  }
+ ],
+ "variables": [
+  "CharacterMovement",
+  "TraversalResult",
+  "DoingTraversalAction",
+  "IgnoreCorrectionsDelay",
+  "WasMovingOnGroundLastFrame_Simulated",
+  "LastUpdateVelocity",
+  "StrafeSpeedMapCurve",
+  "Gait",
+  "WalkSpeeds",
+  "RunSpeeds",
+  "SprintSpeeds",
+  "CrouchSpeeds",
+  "JustLanded",
+  "LandVelocity",
+  "UsingAttributeBasedRootMotion",
+  "CharacterInputState",
+  "MotionWarping",
+  "CharOwner",
+  "MovementStickMode",
+  "AnalogWalk/RunThreshold",
+  "FoleyAudioBank",
+  "Mesh",
+  "CapsuleComponent",
+  "InputVector",
+  "Draw Debug ",
+  "Debug Duration",
+  "TryVaultEverything",
+  "ACF_VaultComponent_BP",
+  "SkipBack",
+  "ShowDebug",
+  "TraversalHeightTreshaold"
+ ],
+ "functions": [
+  {
+   "name": "OnRep_TraversalResult",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "PlayAudioEvent",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "GetTraversalCheckInputs",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "OnTraversalStart",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "OnTraversalEnd",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Traversal_ServerImplementation",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdateWarpTargets",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "TryTraversalAction",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CanSprint",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "HasMovementInputVector",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdatedMovementSimulated",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdateReferences",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateMaxCrouchSpeed",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateMaxSpeed",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateGroundFriction",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateBrakingFriction",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateBrakingDeceleration",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "CalculateMaxAcceleration",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "GetDesiredGait",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdateRotation_PreCMC",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdateMovement_PreCMC",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "GetMovementInputScaleValue",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "SyncACFData",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Int_CalculateObstacleHegiht",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Int_SelectActionTypeAndMontages",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "GenericTryTravesal",
+   "description": "",
+   "bIsImplemented": true
+  },
+  {
+   "name": "SelectActionType",
+   "description": "",
+   "bIsImplemented": true
+  }
+ ],
+ "events": [
+  {
+   "name": "HandleLanded",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "PerformTraversalAction",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "OnJumped",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Custom OnLanded Event",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Custom OnJumped Event",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "OnCharacterMovementUpdated_Event",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Traversal_Server",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "UpdateInputState_Server",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "OnWalkingOffLedge",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "SetWantsWalk",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Sprint",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "TriggerTraversal",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "StartTraversal",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "Aim",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "SetInput",
+   "description": "An event with customizable name and parameters.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "ReceiveTick",
+   "description": "Event called every frame if tick is enabled",
+   "bIsImplemented": true
+  },
+  {
+   "name": "ReceiveEndPlay",
+   "description": "Blueprint implementable event for when the component ends play, generally via destruction or its Actor's EndPlay.",
+   "bIsImplemented": false
+  },
+  {
+   "name": "ReceiveBeginPlay",
+   "description": "Blueprint implementable event for when the component is beginning play, called before its owning actor's BeginPlay\nor when the component is dynamically created if the Actor has already BegunPlay.",
+   "bIsImplemented": true
+  },
+  {
+   "name": "ReceiveAsyncPhysicsTick",
+   "description": "Event called every async physics tick if bAsyncPhysicsTickEnabled is true",
+   "bIsImplemented": false
+  }
+ ],
+ "dispatchers": [],
+ "dependencies": [
+  "/Script/PhysicsCore",
+  "/Script/GameplayTags",
+  "/Script/AnimGraph",
+  "/Script/AnimGraphRuntime",
+  "/Engine/EditorBlueprintResources/StandardMacros",
+  "/Script/AscentCombatFramework",
+  "/Script/CharacterController",
+  "/Script/MotionWarping",
+  "/AscentCombatFramework/Blueprints/Components/ACFVaultComponentBP",
+  "/AscentCombatFramework/Blueprints/Game/ACFEffectsManagerComponentBP",
+  "/Script/AnimationWarpingRuntime",
+  "/AscentCombatFramework/CharacterController/ACF_VaultFunctionLibrary_BP",
+  "/AscentCombatFramework/Blueprints/Game/EFeets",
+  "/Game/FullSample/GASP/LevelPrototyping/LevelBlock_Traversable",
+  "/Game/FullSample/GASP/Blueprints/Data/S_TraversalCheckResult",
+  "/Script/PoseSearch",
+  "/Script/Chooser",
+  "/Script/ChooserUncooked",
+  "/Game/FullSample/GASP/Audio/Foley/DABP_FoleyAudioBank",
+  "/Game/FullSample/GASP/Audio/Foley/DefaultFoleyEventAudioBank",
+  "/Game/FullSample/GASP/Blueprints/Data/BPI_InteractionTransform",
+  "/Game/FullSample/GASP/Blueprints/Data/CharacterInputState",
+  "/Game/FullSample/GASP/Blueprints/Data/Curve_StrafeSpeedMap",
+  "/Game/FullSample/GASP/Blueprints/Data/E_AnalogStickBehavior",
+  "/Game/FullSample/GASP/Blueprints/Data/E_Gait",
+  "/Game/FullSample/GASP/Blueprints/Data/E_TraversalActionType",
+  "/Game/FullSample/GASP/Blueprints/Data/S_TraversalCheckInputs",
+  "/Game/FullSample/GASP/Blueprints/Data/S_TraversalChooserInputs",
+  "/Game/FullSample/GASP/Blueprints/Data/S_TraversalChooserOutputs",
+  "/Game/FullSample/GASP/UEFN_Mannequin/Animations/Traversal/CHT_TraversalAnims"
+ ]
+}

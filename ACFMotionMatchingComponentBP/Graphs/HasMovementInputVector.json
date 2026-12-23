@@ -1,0 +1,235 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:HasMovementInputVector",
+  "name": "HasMovementInputVector",
+  "type": "FunctionGraph"
+ },
+ "node_count": 5,
+ "dsl": "(fn HasMovementInputVector ()\n  (return (Math|Vector|NotEqual(Vector) (Pawn|Input|GetPendingMovementInputVector (Variables|Components|GetCharOwner)) 0 0)))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|HasMovementInputVector",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_0",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 640,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_PromotableOperator_2:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CallFunction_23",
+   "type": "Pawn|Input|GetPendingMovementInputVector",
+   "position": {
+    "x": 0,
+    "y": 80
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Pawn Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_PromotableOperator_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_2",
+   "type": "Math|Vector|NotEqual(Vector)",
+   "position": {
+    "x": 304,
+    "y": 96
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_23:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "ErrorTolerance",
+     "direction": "input",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": -80,
+    "y": 208
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_23:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Pawn Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  }
+ ]
+}

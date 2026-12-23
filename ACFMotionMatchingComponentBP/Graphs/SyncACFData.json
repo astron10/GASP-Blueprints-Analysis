@@ -1,0 +1,433 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:SyncACFData",
+  "name": "SyncACFData",
+  "type": "FunctionGraph"
+ },
+ "node_count": 8,
+ "dsl": "(fn SyncACFData ()\n  (|Set (ACF|IsSprinting (Variables|Components|GetCharacterMovement)) (Utilities|Enum|Equal(Enum) (ACF|GetTargetLocomotionState (Variables|Components|GetCharacterMovement)) \"EWalk\") true true))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|SyncACFData",
+   "position": {
+    "x": 32,
+    "y": 400
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_5:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_5",
+   "type": "|Set",
+   "position": {
+    "x": 976,
+    "y": 416
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "CharacterInputState_WantsToSprint_1_840C190D4B23289C5C46E0B5A4C5C936",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_CallFunction_7:out[0]"
+     ]
+    },
+    {
+     "name": "CharacterInputState_WantsToWalk_3_78963B154975E3BDE244A3BE438473E3",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_EnumEquality_0:out[0]"
+     ]
+    },
+    {
+     "name": "CharacterInputState_WantsToStrafe_5_64E842184F7691CD179DFCBA7158A4D9",
+     "direction": "input",
+     "index": 3,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    },
+    {
+     "name": "CharacterInputState_WantsToAim_7_3A4AA0AA4DE529A3B213E68BECD246F8",
+     "direction": "input",
+     "index": 4,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Character Input State Structure",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_5",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": 32,
+    "y": 688
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_6:in[0]",
+      "K2Node_CallFunction_7:in[0]",
+      "K2Node_CallFunction_9:in[0]",
+      "K2Node_CallFunction_10:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_6",
+   "type": "ACF|GetIsAiming",
+   "position": {
+    "x": 416,
+    "y": 880
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_7",
+   "type": "ACF|IsSprinting",
+   "position": {
+    "x": 240,
+    "y": 432
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_VariableSet_5:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_9",
+   "type": "ACF|IsCharacterStrafing",
+   "position": {
+    "x": 368,
+    "y": 752
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_10",
+   "type": "ACF|GetTargetLocomotionState",
+   "position": {
+    "x": 160,
+    "y": 560
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "ELocomotionState Enum",
+     "default_value": "EIdle",
+     "connections": [
+      "K2Node_EnumEquality_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_EnumEquality_0",
+   "type": "Utilities|Enum|Equal(Enum)",
+   "position": {
+    "x": 416,
+    "y": 576
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "ELocomotionState Enum",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_10:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "ELocomotionState Enum",
+     "default_value": "EWalk",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_5:in[2]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "input",
+    "index": 1,
+    "pin": "CharacterInputState_WantsToSprint_1_840C190D4B23289C5C46E0B5A4C5C936",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_7",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "input",
+    "index": 2,
+    "pin": "CharacterInputState_WantsToWalk_3_78963B154975E3BDE244A3BE438473E3",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_EnumEquality_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_7",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_9",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_10",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_10",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "ELocomotionState Enum"
+   },
+   "to": {
+    "node": "K2Node_EnumEquality_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "ELocomotionState Enum"
+   },
+   "kind": "data"
+  }
+ ]
+}

@@ -1,0 +1,1009 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CanSprint",
+  "name": "CanSprint",
+  "type": "FunctionGraph"
+ },
+ "node_count": 20,
+ "dsl": "(fn CanSprint ()\n  (return (Utilities|Struct|BreakCharacterInputState (Variables|Input|GetCharacterInputState))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|CanSprint",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_0",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 1664,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_BreakStruct_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CommutativeAssociativeBinaryOperator_1",
+   "type": "Math|Boolean|ANDBoolean",
+   "position": {
+    "x": 1504,
+    "y": 208
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_BreakStruct_0:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_Select_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_2",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": 800,
+    "y": 576
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_3",
+   "type": "|GetbOrientRotationToMovement",
+   "position": {
+    "x": 976,
+    "y": 576
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_2:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "bOrientRotationToMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_Select_0:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Select_0",
+   "type": "Utilities|Select",
+   "position": {
+    "x": 1312,
+    "y": 432
+   },
+   "input_pins": [
+    {
+     "name": "Option 0",
+     "direction": "input",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_PromotableOperator_1:out[0]"
+     ]
+    },
+    {
+     "name": "Option 1",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    },
+    {
+     "name": "Index",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_VariableGet_3:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_CommutativeAssociativeBinaryOperator_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_1",
+   "type": "Transformation|GetActorRotation",
+   "position": {
+    "x": 448,
+    "y": 288
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_2",
+   "type": "Math|Rotator|Delta(Rotator)",
+   "position": {
+    "x": 704,
+    "y": 336
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_1:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_53:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue_Roll",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "ReturnValue_Pitch",
+     "direction": "output",
+     "index": 1,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "ReturnValue_Yaw",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_5:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_53",
+   "type": "Math|Conversions|RotationFromXVector",
+   "position": {
+    "x": 480,
+    "y": 432
+   },
+   "input_pins": [
+    {
+     "name": "InVec",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_Select_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_2:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_5",
+   "type": "Math|Float|Absolute(Float)",
+   "position": {
+    "x": 960,
+    "y": 416
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_2:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_PromotableOperator_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_1",
+   "type": "Math|Float|float<float",
+   "position": {
+    "x": 1136,
+    "y": 416
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_5:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "50.000000",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_Select_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_4",
+   "type": "|GetCharacterInputState",
+   "position": {
+    "x": 976,
+    "y": 160
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterInputState",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Input State Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_BreakStruct_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_BreakStruct_0",
+   "type": "Utilities|Struct|BreakCharacterInputState",
+   "position": {
+    "x": 1168,
+    "y": 144
+   },
+   "input_pins": [
+    {
+     "name": "CharacterInputState",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Input State Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_4:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "WantsToSprint_1_840C190D4B23289C5C46E0B5A4C5C936",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_CommutativeAssociativeBinaryOperator_1:in[0]",
+      "K2Node_FunctionResult_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": -256,
+    "y": 432
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_0",
+   "type": "Pawn|Components|CharacterMovement|GetCurrentAcceleration",
+   "position": {
+    "x": -64,
+    "y": 384
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_Select_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_23",
+   "type": "Pawn|Input|GetPendingMovementInputVector",
+   "position": {
+    "x": -48,
+    "y": 464
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Pawn Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_Select_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_4",
+   "type": "Pawn|IsLocallyControlled",
+   "position": {
+    "x": -16,
+    "y": 576
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Pawn Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_Select_1:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Select_1",
+   "type": "Utilities|Select",
+   "position": {
+    "x": 256,
+    "y": 432
+   },
+   "input_pins": [
+    {
+     "name": "Option 0",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_0:out[0]"
+     ]
+    },
+    {
+     "name": "Option 1",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_23:out[0]"
+     ]
+    },
+    {
+     "name": "Index",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_CallFunction_4:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_53:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_5",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": -160,
+    "y": 576
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[0]",
+      "K2Node_CallFunction_23:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_1",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": 288,
+    "y": 288
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "WantsToSprint_1_840C190D4B23289C5C46E0B5A4C5C936",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "WantsToSprint_1_840C190D4B23289C5C46E0B5A4C5C936",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CommutativeAssociativeBinaryOperator_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "B",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "bOrientRotationToMovement",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "Index",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "Option 0",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Rotator"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Rotator"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "B",
+    "type": "Rotator"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_53",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Rotator"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 2,
+    "pin": "ReturnValue_Yaw",
+    "type": "Float (single-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_5",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_53",
+    "direction": "input",
+    "index": 0,
+    "pin": "InVec",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_Select_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterInputState",
+    "type": "Character Input State Structure"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "CharacterInputState",
+    "type": "Character Input State Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_Select_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "Option 0",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Pawn Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_Select_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "Option 1",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Pawn Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_Select_1",
+    "direction": "input",
+    "index": 2,
+    "pin": "Index",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  }
+ ]
+}

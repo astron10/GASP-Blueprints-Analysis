@@ -1,0 +1,300 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:CalculateBrakingFriction",
+  "name": "CalculateBrakingFriction",
+  "type": "FunctionGraph"
+ },
+ "node_count": 6,
+ "dsl": "(fn CalculateBrakingFriction ()\n  (return (Math|Float|SelectFloat 3.000000 0.0 (Math|Vector|Equal(Vector) (Pawn|Components|CharacterMovement|GetCurrentAcceleration (Variables|Components|GetCharacterMovement)) 0 0))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|CalculateBrakingFriction",
+   "position": {
+    "x": 0,
+    "y": 0
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_1",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 592,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CallFunction_0",
+   "type": "Math|Float|SelectFloat",
+   "position": {
+    "x": 352,
+    "y": 64
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "3.000000",
+     "connections": []
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "bPickA",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_PromotableOperator_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_FunctionResult_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_14",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": 288,
+    "y": 400
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_3",
+   "type": "Pawn|Components|CharacterMovement|GetCurrentAcceleration",
+   "position": {
+    "x": 288,
+    "y": 320
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_14:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_PromotableOperator_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_1",
+   "type": "Math|Vector|Equal(Vector)",
+   "position": {
+    "x": 288,
+    "y": 208
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "ErrorTolerance",
+     "direction": "input",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_0:in[2]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "bPickA",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_14",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  }
+ ]
+}

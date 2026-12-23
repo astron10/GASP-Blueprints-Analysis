@@ -1,0 +1,4241 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GenericTryTravesal",
+  "name": "GenericTryTravesal",
+  "type": "FunctionGraph"
+ },
+ "node_count": 64,
+ "dsl": "(fn GenericTryTravesal (StructRef)\n  (bind _impactpoint (Collision|BreakHitResult (Class|ACFVaultFunctionLibraryBP|FindVaultableFrontEdge (Variables|Components|GetCharOwner) (|GetACF_VaultComponent_BP) (Variables|Default|GetVautltable) (Variables|Default|GetShowDebug))))\n  (bind _charowner (Variables|Components|GetCharOwner))\n  (|SetACF_VaultComponent_BP (Actor|GetComponentByClass _charowner \"/AscentCombatFramework/Blueprints/Components/ACFVaultComponentBP.ACFVaultComponentBP_C\"))\n  (Variables|Default|SetActorLocation (Transformation|GetActorLocation _charowner))\n  (Variables|Default|SetActorForwardVector (Transformation|GetActorForwardVector _charowner))\n  (Variables|Default|SetShowDebug (> (Variables|Debug|GetDrawDebug) 0))\n  (bind (_outhit_bblockinghit _outhit_impactpoint _outhit_hitactor) (Collision|CapsuleTraceByChannel (Variables|Default|GetActorLocation) (Math|Vector|vector+vector (Variables|Default|GetActorLocation) (Math|Vector|vector*vector (Variables|Default|GetActorForwardVector) (Variables|Default|GetTraceForwardDistance))) 30.000000 60.000000 \"TraceTypeQuery1\" false 0 (select (Variables|Default|GetShowDebug) \"ForOneFrame\" \"None\") true \"(R=0.000000,G=0.000000,B=0.000000,A=1.000000)\" \"(R=0.000000,G=0.000000,B=0.000000,A=1.000000)\" (Variables|Default|GetDrawDebugDuration)))\n  (if _outhit_bblockinghit\n    (Variables|Default|SetVautltable _outhit_hitactor)\n    (bind (_bvalid _topedgehit) (Class|ACFVaultFunctionLibraryBP|FindVaultableFrontEdge (Variables|Components|GetCharOwner) (|GetACF_VaultComponent_BP) (Variables|Default|GetVautltable) (Variables|Default|GetShowDebug)))\n    (if _bvalid\n      (Variables|Default|SetFrontEdge _topedgehit)\n      (Variables|Default|SetVaultdir (Math|Vector|ProjectVectorOnToPlane (Math|Vector|GetForwardVector (Math|Rotator|FindLookAtRotation (Variables|Default|GetActorLocation) _impactpoint)) \"0.000000,0.000000,1.000000\"))\n      (Utilities|Struct|SetmembersinSTraversalCheckResult (Variables|Default|GetOutTraversal) (Collision|BreakHitResult _topedgehit) (Math|Vector|vector-vector (Collision|BreakHitResult _topedgehit) \"0.000000,0.000000,40.000000\") (Math|Vector|Normalize (Math|Vector|ProjectVectorOnToPlane (Math|Vector|GetForwardVector (Math|Rotator|FindLookAtRotation _impactpoint (Variables|Default|GetActorLocation))) \"0.000000,0.000000,1.000000\")) (Collision|BreakHitResult _topedgehit))\n      (else\n        (return 0 false)))\n    (bind (_bfoundbackedge _backedgetracehit) (Class|ACFVaultFunctionLibraryBP|FindVaultableBackEdge (Variables|Components|GetCharOwner) (Variables|Default|GetFrontEdge) (Variables|Default|GetVaultdir) 500.000000 (Variables|Default|GetShowDebug)))\n    (Utilities|Struct|SetmembersinSTraversalCheckResult (Variables|Default|GetOutTraversal) _bfoundbackedge (Collision|BreakHitResult _backedgetracehit) (Math|Vector|Normalize (Math|Vector|ProjectVectorOnToPlane (Math|Vector|GetForwardVector (Math|Rotator|FindLookAtRotation (Variables|Default|GetActorLocation) (Collision|BreakHitResult _backedgetracehit))) \"0.000000,0.000000,1.000000\")))\n    (return (Variables|Default|GetOutTraversal) true)\n    (else\n      (return 0 false))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|GenericTryTravesal",
+   "position": {
+    "x": 320,
+    "y": -2416
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[0]"
+     ]
+    },
+    {
+     "name": "StructRef",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_17",
+   "type": "Collision|CapsuleTraceByChannel",
+   "position": {
+    "x": 1824,
+    "y": -2416
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:out[0]"
+     ]
+    },
+    {
+     "name": "Start",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_23:out[0]"
+     ]
+    },
+    {
+     "name": "End",
+     "direction": "input",
+     "index": 2,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_PromotableOperator_0:out[0]"
+     ]
+    },
+    {
+     "name": "Radius",
+     "direction": "input",
+     "index": 3,
+     "type": "Float (single-precision)",
+     "default_value": "30.000000",
+     "connections": []
+    },
+    {
+     "name": "HalfHeight",
+     "direction": "input",
+     "index": 4,
+     "type": "Float (single-precision)",
+     "default_value": "60.000000",
+     "connections": []
+    },
+    {
+     "name": "TraceChannel",
+     "direction": "input",
+     "index": 5,
+     "type": "ETraceTypeQuery Enum",
+     "default_value": "TraceTypeQuery1",
+     "connections": []
+    },
+    {
+     "name": "bTraceComplex",
+     "direction": "input",
+     "index": 6,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    },
+    {
+     "name": "ActorsToIgnore",
+     "direction": "input",
+     "index": 7,
+     "type": "Array of Actor Object References",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "DrawDebugType",
+     "direction": "input",
+     "index": 8,
+     "type": "EDrawDebugTrace Enum",
+     "default_value": "None",
+     "connections": [
+      "K2Node_Select_0:out[0]"
+     ]
+    },
+    {
+     "name": "bIgnoreSelf",
+     "direction": "input",
+     "index": 9,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    },
+    {
+     "name": "TraceColor",
+     "direction": "input",
+     "index": 10,
+     "type": "Linear Color Structure",
+     "default_value": "(R=0.000000,G=0.000000,B=0.000000,A=1.000000)",
+     "connections": []
+    },
+    {
+     "name": "TraceHitColor",
+     "direction": "input",
+     "index": 11,
+     "type": "Linear Color Structure",
+     "default_value": "(R=0.000000,G=0.000000,B=0.000000,A=1.000000)",
+     "connections": []
+    },
+    {
+     "name": "DrawTime",
+     "direction": "input",
+     "index": 12,
+     "type": "Float (single-precision)",
+     "default_value": "5.000000",
+     "connections": [
+      "K2Node_VariableGet_17:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_4:in[0]"
+     ]
+    },
+    {
+     "name": "OutHit_bBlockingHit",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_IfThenElse_4:in[1]"
+     ]
+    },
+    {
+     "name": "OutHit_bInitialOverlap",
+     "direction": "output",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    },
+    {
+     "name": "OutHit_Time",
+     "direction": "output",
+     "index": 3,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_Distance",
+     "direction": "output",
+     "index": 4,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_Location",
+     "direction": "output",
+     "index": 5,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_ImpactPoint",
+     "direction": "output",
+     "index": 6,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_Knot_10:in[0]"
+     ]
+    },
+    {
+     "name": "OutHit_Normal",
+     "direction": "output",
+     "index": 7,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_ImpactNormal",
+     "direction": "output",
+     "index": 8,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_PhysMat",
+     "direction": "output",
+     "index": 9,
+     "type": "Physical Material Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "OutHit_HitActor",
+     "direction": "output",
+     "index": 10,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_3:in[1]"
+     ]
+    },
+    {
+     "name": "OutHit_HitComponent",
+     "direction": "output",
+     "index": 11,
+     "type": "Primitive Component Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "OutHit_HitBoneName",
+     "direction": "output",
+     "index": 12,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "OutHit_BoneName",
+     "direction": "output",
+     "index": 13,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "OutHit_HitItem",
+     "direction": "output",
+     "index": 14,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_ElementIndex",
+     "direction": "output",
+     "index": 15,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_FaceIndex",
+     "direction": "output",
+     "index": 16,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_TraceStart",
+     "direction": "output",
+     "index": 17,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "OutHit_TraceEnd",
+     "direction": "output",
+     "index": 18,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 19,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_0",
+   "type": "Math|Vector|vector+vector",
+   "position": {
+    "x": 1648,
+    "y": -2288
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_85:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_1",
+   "type": "Math|Vector|vector*vector",
+   "position": {
+    "x": 1472,
+    "y": -2240
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_24:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_IfThenElse_4",
+   "type": "Utilities|FlowControl|Branch",
+   "position": {
+    "x": 2288,
+    "y": -2416
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:out[0]"
+     ]
+    },
+    {
+     "name": "Condition",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": [
+      "K2Node_CallFunction_17:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_3:in[0]"
+     ]
+    },
+    {
+     "name": "else",
+     "direction": "output",
+     "index": 1,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_23",
+   "type": "|GetActorLocation",
+   "position": {
+    "x": 1632,
+    "y": -2368
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorLocation",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_17:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_85",
+   "type": "|GetActorLocation",
+   "position": {
+    "x": 1472,
+    "y": -2320
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorLocation",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_PromotableOperator_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_24",
+   "type": "|GetActorForwardVector",
+   "position": {
+    "x": 1280,
+    "y": -2256
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorForwardVector",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_PromotableOperator_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_17",
+   "type": "|GetDrawDebugDuration",
+   "position": {
+    "x": 1616,
+    "y": -1920
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "DrawDebugDuration",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_CallFunction_17:in[12]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_10",
+   "type": "|RerouteNode",
+   "position": {
+    "x": 2272,
+    "y": -2224
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:out[6]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_34",
+   "type": "Collision|BreakHitResult",
+   "position": {
+    "x": 3472,
+    "y": -3280
+   },
+   "input_pins": [
+    {
+     "name": "Hit",
+     "direction": "input",
+     "index": 0,
+     "type": "Hit Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "bBlockingHit",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[2]"
+     ]
+    },
+    {
+     "name": "bInitialOverlap",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    },
+    {
+     "name": "Time",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "Distance",
+     "direction": "output",
+     "index": 3,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "Location",
+     "direction": "output",
+     "index": 4,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_Knot_0:in[0]"
+     ]
+    },
+    {
+     "name": "ImpactPoint",
+     "direction": "output",
+     "index": 5,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_5:in[0]",
+      "K2Node_CallFunction_47:in[1]"
+     ]
+    },
+    {
+     "name": "Normal",
+     "direction": "output",
+     "index": 6,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "ImpactNormal",
+     "direction": "output",
+     "index": 7,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "PhysMat",
+     "direction": "output",
+     "index": 8,
+     "type": "Physical Material Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "HitActor",
+     "direction": "output",
+     "index": 9,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "HitComponent",
+     "direction": "output",
+     "index": 10,
+     "type": "Primitive Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[5]"
+     ]
+    },
+    {
+     "name": "HitBoneName",
+     "direction": "output",
+     "index": 11,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "BoneName",
+     "direction": "output",
+     "index": 12,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "HitItem",
+     "direction": "output",
+     "index": 13,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "ElementIndex",
+     "direction": "output",
+     "index": 14,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "FaceIndex",
+     "direction": "output",
+     "index": 15,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "TraceStart",
+     "direction": "output",
+     "index": 16,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "TraceEnd",
+     "direction": "output",
+     "index": 17,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_35",
+   "type": "Collision|BreakHitResult",
+   "position": {
+    "x": 3312,
+    "y": -2080
+   },
+   "input_pins": [
+    {
+     "name": "Hit",
+     "direction": "input",
+     "index": 0,
+     "type": "Hit Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "bBlockingHit",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    },
+    {
+     "name": "bInitialOverlap",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    },
+    {
+     "name": "Time",
+     "direction": "output",
+     "index": 2,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "Distance",
+     "direction": "output",
+     "index": 3,
+     "type": "Float (single-precision)",
+     "default_value": "0.0",
+     "connections": []
+    },
+    {
+     "name": "Location",
+     "direction": "output",
+     "index": 4,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_SetFieldsInStruct_1:in[3]"
+     ]
+    },
+    {
+     "name": "ImpactPoint",
+     "direction": "output",
+     "index": 5,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_40:in[1]"
+     ]
+    },
+    {
+     "name": "Normal",
+     "direction": "output",
+     "index": 6,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "ImpactNormal",
+     "direction": "output",
+     "index": 7,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "PhysMat",
+     "direction": "output",
+     "index": 8,
+     "type": "Physical Material Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "HitActor",
+     "direction": "output",
+     "index": 9,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "HitComponent",
+     "direction": "output",
+     "index": 10,
+     "type": "Primitive Component Object Reference",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "HitBoneName",
+     "direction": "output",
+     "index": 11,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "BoneName",
+     "direction": "output",
+     "index": 12,
+     "type": "Name",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "HitItem",
+     "direction": "output",
+     "index": 13,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "ElementIndex",
+     "direction": "output",
+     "index": 14,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "FaceIndex",
+     "direction": "output",
+     "index": 15,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": []
+    },
+    {
+     "name": "TraceStart",
+     "direction": "output",
+     "index": 16,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    },
+    {
+     "name": "TraceEnd",
+     "direction": "output",
+     "index": 17,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_5",
+   "type": "Math|Rotator|FindLookAtRotation",
+   "position": {
+    "x": 4048,
+    "y": -3104
+   },
+   "input_pins": [
+    {
+     "name": "Start",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_34:out[5]"
+     ]
+    },
+    {
+     "name": "Target",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_11:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_9:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_11",
+   "type": "|GetActorLocation",
+   "position": {
+    "x": 3920,
+    "y": -2944
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorLocation",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_5:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_9",
+   "type": "Math|Vector|GetForwardVector",
+   "position": {
+    "x": 4320,
+    "y": -3120
+   },
+   "input_pins": [
+    {
+     "name": "InRot",
+     "direction": "input",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_21:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_40",
+   "type": "Math|Rotator|FindLookAtRotation",
+   "position": {
+    "x": 3680,
+    "y": -1776
+   },
+   "input_pins": [
+    {
+     "name": "Start",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_22:out[0]"
+     ]
+    },
+    {
+     "name": "Target",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_35:out[5]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_46:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_22",
+   "type": "|GetActorLocation",
+   "position": {
+    "x": 3632,
+    "y": -1872
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorLocation",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_40:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_46",
+   "type": "Math|Vector|GetForwardVector",
+   "position": {
+    "x": 3888,
+    "y": -1872
+   },
+   "input_pins": [
+    {
+     "name": "InRot",
+     "direction": "input",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_40:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_18:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_22",
+   "type": "Transformation|GetActorLocation",
+   "position": {
+    "x": 576,
+    "y": -2208
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_4:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableSet_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_1",
+   "type": "|SetActorLocation",
+   "position": {
+    "x": 864,
+    "y": -2400
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:out[0]"
+     ]
+    },
+    {
+     "name": "ActorLocation",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_22:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_2:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_2",
+   "type": "|SetActorForwardVector",
+   "position": {
+    "x": 1120,
+    "y": -2400
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:out[0]"
+     ]
+    },
+    {
+     "name": "ActorForwardVector",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_1",
+   "type": "Transformation|GetActorForwardVector",
+   "position": {
+    "x": 896,
+    "y": -2128
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_4:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableSet_2:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetTraceForwardDistance",
+   "position": {
+    "x": 1200,
+    "y": -2144
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "TraceForwardDistance",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_PromotableOperator_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_2",
+   "type": "|FindVaultableFrontEdge",
+   "position": {
+    "x": 2688,
+    "y": -2864
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:out[0]"
+     ]
+    },
+    {
+     "name": "VaultingCharacter",
+     "direction": "input",
+     "index": 1,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_7:out[0]"
+     ]
+    },
+    {
+     "name": "OverlapVolume",
+     "direction": "input",
+     "index": 2,
+     "type": "Box Collision Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_1:out[0]"
+     ]
+    },
+    {
+     "name": "VaultableActor",
+     "direction": "input",
+     "index": 3,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_2:out[0]"
+     ]
+    },
+    {
+     "name": "bDrawDebug",
+     "direction": "input",
+     "index": 4,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_VariableGet_14:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_0:in[0]"
+     ]
+    },
+    {
+     "name": "bValid",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_IfThenElse_0:in[1]"
+     ]
+    },
+    {
+     "name": "TopEdgeHit",
+     "direction": "output",
+     "index": 2,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_5:in[1]",
+      "K2Node_CallFunction_34:in[0]"
+     ]
+    },
+    {
+     "name": "FrontFaceHit",
+     "direction": "output",
+     "index": 3,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_ExecutionSequence_0",
+   "type": "Utilities|FlowControl|Sequence",
+   "position": {
+    "x": 2688,
+    "y": -2416
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_3:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then_0",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[0]"
+     ]
+    },
+    {
+     "name": "then_1",
+     "direction": "output",
+     "index": 1,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[0]"
+     ]
+    },
+    {
+     "name": "then_2",
+     "direction": "output",
+     "index": 2,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_1",
+   "type": "|GetACF_VaultComponent_BP",
+   "position": {
+    "x": 2480,
+    "y": -2768
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ACF_VaultComponent_BP",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFVault Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_3",
+   "type": "|SetVautltable",
+   "position": {
+    "x": 2480,
+    "y": -2400
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_4:out[0]"
+     ]
+    },
+    {
+     "name": "Vautltable",
+     "direction": "input",
+     "index": 1,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:out[10]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_2",
+   "type": "|GetVautltable",
+   "position": {
+    "x": 2624,
+    "y": -2640
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "Vautltable",
+     "direction": "output",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_6",
+   "type": "|GetOutTraversal",
+   "position": {
+    "x": 4368,
+    "y": -2496
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "OutTraversal",
+     "direction": "output",
+     "index": 0,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_4",
+   "type": "|FindVaultableBackEdge",
+   "position": {
+    "x": 2864,
+    "y": -2256
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:out[1]"
+     ]
+    },
+    {
+     "name": "VaultingCharacter",
+     "direction": "input",
+     "index": 1,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_8:out[0]"
+     ]
+    },
+    {
+     "name": "VaultableFrontEdge",
+     "direction": "input",
+     "index": 2,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    },
+    {
+     "name": "VaultingDirection",
+     "direction": "input",
+     "index": 3,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_12:out[0]"
+     ]
+    },
+    {
+     "name": "MaxVaultOverDistance",
+     "direction": "input",
+     "index": 4,
+     "type": "Float (double-precision)",
+     "default_value": "500.000000",
+     "connections": []
+    },
+    {
+     "name": "bDrawDebug",
+     "direction": "input",
+     "index": 5,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_VariableGet_13:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_1:in[0]"
+     ]
+    },
+    {
+     "name": "bFoundBackEdge",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_SetFieldsInStruct_1:in[2]"
+     ]
+    },
+    {
+     "name": "BackEdgeTraceHit",
+     "direction": "output",
+     "index": 2,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_35:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_5",
+   "type": "|SetFrontEdge",
+   "position": {
+    "x": 3264,
+    "y": -2832
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_0:out[0]"
+     ]
+    },
+    {
+     "name": "FrontEdge",
+     "direction": "input",
+     "index": 1,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_6:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_5",
+   "type": "|GetFrontEdge",
+   "position": {
+    "x": 2688,
+    "y": -2144
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "FrontEdge",
+     "direction": "output",
+     "index": 0,
+     "type": "Hit Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_3",
+   "type": "|GetOutTraversal",
+   "position": {
+    "x": 4400,
+    "y": -1920
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "OutTraversal",
+     "direction": "output",
+     "index": 0,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_2",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 3920,
+    "y": -960
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:out[2]"
+     ]
+    },
+    {
+     "name": "FinalTraversal",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_10:out[0]"
+     ]
+    },
+    {
+     "name": "Success",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": []
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_VariableGet_10",
+   "type": "|GetOutTraversal",
+   "position": {
+    "x": 3584,
+    "y": -784
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "OutTraversal",
+     "direction": "output",
+     "index": 0,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_2:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_47",
+   "type": "Math|Rotator|FindLookAtRotation",
+   "position": {
+    "x": 3760,
+    "y": -2432
+   },
+   "input_pins": [
+    {
+     "name": "Start",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_86:out[0]"
+     ]
+    },
+    {
+     "name": "Target",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector (by ref)",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_34:out[5]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_6:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_86",
+   "type": "|GetActorLocation",
+   "position": {
+    "x": 3568,
+    "y": -2496
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ActorLocation",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_47:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_6",
+   "type": "Math|Vector|GetForwardVector",
+   "position": {
+    "x": 3792,
+    "y": -2576
+   },
+   "input_pins": [
+    {
+     "name": "InRot",
+     "direction": "input",
+     "index": 0,
+     "type": "Rotator",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_47:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_19:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_6",
+   "type": "|Setvaultdir",
+   "position": {
+    "x": 4160,
+    "y": -2832
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_5:out[0]"
+     ]
+    },
+    {
+     "name": "vaultdir",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_19:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_12",
+   "type": "|Getvaultdir",
+   "position": {
+    "x": 2848,
+    "y": -1904
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "vaultdir",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_4:in[3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_3",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 2496,
+    "y": -2096
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_4:out[1]"
+     ]
+    },
+    {
+     "name": "FinalTraversal",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "Success",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_FunctionResult_1",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 3344,
+    "y": -2592
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_IfThenElse_0:out[1]"
+     ]
+    },
+    {
+     "name": "FinalTraversal",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "Success",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_IfThenElse_0",
+   "type": "Utilities|FlowControl|Branch",
+   "position": {
+    "x": 2992,
+    "y": -2864
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:out[0]"
+     ]
+    },
+    {
+     "name": "Condition",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "true",
+     "connections": [
+      "K2Node_CallFunction_2:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_5:in[0]"
+     ]
+    },
+    {
+     "name": "else",
+     "direction": "output",
+     "index": 1,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_19",
+   "type": "Math|Vector|ProjectVectorOnToPlane",
+   "position": {
+    "x": 3792,
+    "y": -2720
+   },
+   "input_pins": [
+    {
+     "name": "V",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_6:out[0]"
+     ]
+    },
+    {
+     "name": "PlaneNormal",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,1.000000",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableSet_6:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_21",
+   "type": "Math|Vector|ProjectVectorOnToPlane",
+   "position": {
+    "x": 4576,
+    "y": -3088
+   },
+   "input_pins": [
+    {
+     "name": "V",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_9:out[0]"
+     ]
+    },
+    {
+     "name": "PlaneNormal",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,1.000000",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_23:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_23",
+   "type": "Math|Vector|Normalize",
+   "position": {
+    "x": 4496,
+    "y": -2928
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_21:out[0]"
+     ]
+    },
+    {
+     "name": "Tolerance",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (single-precision)",
+     "default_value": "0.000100",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[4]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_18",
+   "type": "Math|Vector|ProjectVectorOnToPlane",
+   "position": {
+    "x": 3648,
+    "y": -2096
+   },
+   "input_pins": [
+    {
+     "name": "V",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_46:out[0]"
+     ]
+    },
+    {
+     "name": "PlaneNormal",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,1.000000",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_20:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_20",
+   "type": "Math|Vector|Normalize",
+   "position": {
+    "x": 3888,
+    "y": -2000
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_18:out[0]"
+     ]
+    },
+    {
+     "name": "Tolerance",
+     "direction": "input",
+     "index": 1,
+     "type": "Float (single-precision)",
+     "default_value": "0.000100",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_SetFieldsInStruct_1:in[4]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_4",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": 224,
+    "y": -2048
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_22:in[0]",
+      "K2Node_CallFunction_1:in[0]",
+      "K2Node_CallFunction_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_3",
+   "type": "Actor|GetComponentByClass",
+   "position": {
+    "x": 96,
+    "y": -2256
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_4:out[0]"
+     ]
+    },
+    {
+     "name": "ComponentClass",
+     "direction": "input",
+     "index": 1,
+     "type": "Actor Component Class Reference",
+     "default_value": "/AscentCombatFramework/Blueprints/Components/ACFVaultComponentBP.ACFVaultComponentBP_C",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFVault Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_0",
+   "type": "|SetACF_VaultComponent_BP",
+   "position": {
+    "x": 576,
+    "y": -2400
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ACF_VaultComponent_BP",
+     "direction": "input",
+     "index": 1,
+     "type": "ACFVault Component BP Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "ACFVault Component BP Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_7",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": 2336,
+    "y": -2880
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_2:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_8",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": 2672,
+    "y": -2048
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_SetFieldsInStruct_2",
+   "type": "Utilities|Struct|SetmembersinSTraversalCheckResult",
+   "position": {
+    "x": 4864,
+    "y": -2832
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_6:out[0]"
+     ]
+    },
+    {
+     "name": "StructRef",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_6:out[0]"
+     ]
+    },
+    {
+     "name": "HasFrontLedge_34_6C547E244F41599C4D38E1909503CCBA",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_CallFunction_34:out[0]"
+     ]
+    },
+    {
+     "name": "FrontLedgeLocation_50_52B8B8A84F10B0E0A9F287972F2C54D8",
+     "direction": "input",
+     "index": 3,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,0.000000",
+     "connections": [
+      "K2Node_PromotableOperator_3:out[0]"
+     ]
+    },
+    {
+     "name": "FrontLedgeNormal_51_3C4F46204EAF10E382D4D9A8E26ACB5A",
+     "direction": "input",
+     "index": 4,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,0.000000",
+     "connections": [
+      "K2Node_CallFunction_23:out[0]"
+     ]
+    },
+    {
+     "name": "HitComponent_68_EBCBFE6F45F585869177C0B80CF2CBF3",
+     "direction": "input",
+     "index": 5,
+     "type": "Primitive Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_34:out[10]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "StructOut",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_SetFieldsInStruct_1",
+   "type": "Utilities|Struct|SetmembersinSTraversalCheckResult",
+   "position": {
+    "x": 4320,
+    "y": -2240
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_4:out[0]"
+     ]
+    },
+    {
+     "name": "StructRef",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_3:out[0]"
+     ]
+    },
+    {
+     "name": "HasBackLedge_41_8550E97541A4EDBCA44DB0B16F1B51C4",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_CallFunction_4:out[1]"
+     ]
+    },
+    {
+     "name": "BackLedgeLocation_55_EB7453EF477E18645DAD9F8950BCF44F",
+     "direction": "input",
+     "index": 3,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,0.000000",
+     "connections": [
+      "K2Node_CallFunction_35:out[4]"
+     ]
+    },
+    {
+     "name": "BackLedgeNormal_56_F05B9B4A4046704A49754F80A8C7BCE3",
+     "direction": "input",
+     "index": 4,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,0.000000",
+     "connections": [
+      "K2Node_CallFunction_20:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "StructOut",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_9",
+   "type": "|GetDrawDebug",
+   "position": {
+    "x": 1424,
+    "y": -2576
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "Draw Debug ",
+     "direction": "output",
+     "index": 0,
+     "type": "Integer",
+     "default_value": "0",
+     "connections": [
+      "K2Node_PromotableOperator_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_2",
+   "type": "Math|Integer|integer>integer",
+   "position": {
+    "x": 1408,
+    "y": -2496
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Integer",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_9:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Integer",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_7",
+   "type": "|SetShowDebug",
+   "position": {
+    "x": 1424,
+    "y": -2400
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_2:out[0]"
+     ]
+    },
+    {
+     "name": "ShowDebug",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_PromotableOperator_2:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_14",
+   "type": "|GetShowDebug",
+   "position": {
+    "x": 2512,
+    "y": -2656
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ShowDebug",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_CallFunction_2:in[4]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_13",
+   "type": "|GetShowDebug",
+   "position": {
+    "x": 3024,
+    "y": -2368
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ShowDebug",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_CallFunction_4:in[5]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_0",
+   "type": "|RerouteNode",
+   "position": {
+    "x": 4496,
+    "y": -2800
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_34:out[4]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_PromotableOperator_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_PromotableOperator_3",
+   "type": "Math|Vector|vector-vector",
+   "position": {
+    "x": 4544,
+    "y": -2720
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_0:out[0]"
+     ]
+    },
+    {
+     "name": "B",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector",
+     "default_value": "0.000000,0.000000,40.000000",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "",
+     "connections": [
+      "K2Node_SetFieldsInStruct_2:in[3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_15",
+   "type": "|GetShowDebug",
+   "position": {
+    "x": 1216,
+    "y": -1920
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "ShowDebug",
+     "direction": "output",
+     "index": 0,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_Select_0:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Select_0",
+   "type": "Utilities|Select",
+   "position": {
+    "x": 1376,
+    "y": -2112
+   },
+   "input_pins": [
+    {
+     "name": "Option 0",
+     "direction": "input",
+     "index": 0,
+     "type": "EDrawDebugTrace Enum",
+     "default_value": "None",
+     "connections": []
+    },
+    {
+     "name": "Option 1",
+     "direction": "input",
+     "index": 1,
+     "type": "EDrawDebugTrace Enum",
+     "default_value": "ForOneFrame",
+     "connections": []
+    },
+    {
+     "name": "Index",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "false",
+     "connections": [
+      "K2Node_VariableGet_15:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "EDrawDebugTrace Enum",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_17:in[8]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "input",
+    "index": 1,
+    "pin": "Start",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_23",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "input",
+    "index": 2,
+    "pin": "End",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "input",
+    "index": 8,
+    "pin": "DrawDebugType",
+    "type": "EDrawDebugTrace Enum"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "EDrawDebugTrace Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "input",
+    "index": 12,
+    "pin": "DrawTime",
+    "type": "Float (single-precision)"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_17",
+    "direction": "output",
+    "index": 0,
+    "pin": "DrawDebugDuration",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_4",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "output",
+    "index": 1,
+    "pin": "OutHit_bBlockingHit",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_4",
+    "direction": "input",
+    "index": 1,
+    "pin": "Condition",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "output",
+    "index": 6,
+    "pin": "OutHit_ImpactPoint",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_Knot_10",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_17",
+    "direction": "output",
+    "index": 10,
+    "pin": "OutHit_HitActor",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_3",
+    "direction": "input",
+    "index": 1,
+    "pin": "Vautltable",
+    "type": "Actor Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_85",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "B",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_24",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorForwardVector",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "B",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "TraceForwardDistance",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_IfThenElse_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_IfThenElse_4",
+    "direction": "output",
+    "index": 1,
+    "pin": "else",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "input",
+    "index": 0,
+    "pin": "Hit",
+    "type": "Hit Result Structure (by ref)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 2,
+    "pin": "TopEdgeHit",
+    "type": "Hit Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "output",
+    "index": 0,
+    "pin": "bBlockingHit",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 2,
+    "pin": "HasFrontLedge_34_6C547E244F41599C4D38E1909503CCBA",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "output",
+    "index": 4,
+    "pin": "Location",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_Knot_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "output",
+    "index": 5,
+    "pin": "ImpactPoint",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_5",
+    "direction": "input",
+    "index": 0,
+    "pin": "Start",
+    "type": "Vector (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "output",
+    "index": 5,
+    "pin": "ImpactPoint",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_47",
+    "direction": "input",
+    "index": 1,
+    "pin": "Target",
+    "type": "Vector (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_34",
+    "direction": "output",
+    "index": 10,
+    "pin": "HitComponent",
+    "type": "Primitive Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 5,
+    "pin": "HitComponent_68_EBCBFE6F45F585869177C0B80CF2CBF3",
+    "type": "Primitive Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_35",
+    "direction": "input",
+    "index": 0,
+    "pin": "Hit",
+    "type": "Hit Result Structure (by ref)"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "output",
+    "index": 2,
+    "pin": "BackEdgeTraceHit",
+    "type": "Hit Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_35",
+    "direction": "output",
+    "index": 4,
+    "pin": "Location",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_1",
+    "direction": "input",
+    "index": 3,
+    "pin": "BackLedgeLocation_55_EB7453EF477E18645DAD9F8950BCF44F",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_35",
+    "direction": "output",
+    "index": 5,
+    "pin": "ImpactPoint",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_40",
+    "direction": "input",
+    "index": 1,
+    "pin": "Target",
+    "type": "Vector (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_5",
+    "direction": "input",
+    "index": 1,
+    "pin": "Target",
+    "type": "Vector (by ref)"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_11",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Rotator"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_9",
+    "direction": "input",
+    "index": 0,
+    "pin": "InRot",
+    "type": "Rotator"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_9",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_21",
+    "direction": "input",
+    "index": 0,
+    "pin": "V",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_40",
+    "direction": "input",
+    "index": 0,
+    "pin": "Start",
+    "type": "Vector (by ref)"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_22",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_40",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Rotator"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_46",
+    "direction": "input",
+    "index": 0,
+    "pin": "InRot",
+    "type": "Rotator"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_46",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_18",
+    "direction": "input",
+    "index": 0,
+    "pin": "V",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_22",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_22",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "ActorForwardVector",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then_0",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "VaultingCharacter",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_7",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 2,
+    "pin": "OverlapVolume",
+    "type": "Box Collision Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ACF_VaultComponent_BP",
+    "type": "ACFVault Component BP Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 3,
+    "pin": "VaultableActor",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "Vautltable",
+    "type": "Actor Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "input",
+    "index": 4,
+    "pin": "bDrawDebug",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_14",
+    "direction": "output",
+    "index": 0,
+    "pin": "ShowDebug",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 1,
+    "pin": "bValid",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "Condition",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_2",
+    "direction": "output",
+    "index": 2,
+    "pin": "TopEdgeHit",
+    "type": "Hit Result Structure"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "input",
+    "index": 1,
+    "pin": "FrontEdge",
+    "type": "Hit Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "then_1",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "output",
+    "index": 2,
+    "pin": "then_2",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutTraversal",
+    "type": "S Traversal Check Result Structure"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "StructRef",
+    "type": "S Traversal Check Result Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 1,
+    "pin": "VaultingCharacter",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_8",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 2,
+    "pin": "VaultableFrontEdge",
+    "type": "Hit Result Structure"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "FrontEdge",
+    "type": "Hit Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 3,
+    "pin": "VaultingDirection",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_12",
+    "direction": "output",
+    "index": 0,
+    "pin": "vaultdir",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "input",
+    "index": 5,
+    "pin": "bDrawDebug",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_13",
+    "direction": "output",
+    "index": 0,
+    "pin": "ShowDebug",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_4",
+    "direction": "output",
+    "index": 1,
+    "pin": "bFoundBackEdge",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_1",
+    "direction": "input",
+    "index": 2,
+    "pin": "HasBackLedge_41_8550E97541A4EDBCA44DB0B16F1B51C4",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_6",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutTraversal",
+    "type": "S Traversal Check Result Structure"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "StructRef",
+    "type": "S Traversal Check Result Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_2",
+    "direction": "input",
+    "index": 1,
+    "pin": "FinalTraversal",
+    "type": "S Traversal Check Result Structure"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_10",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutTraversal",
+    "type": "S Traversal Check Result Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_47",
+    "direction": "input",
+    "index": 0,
+    "pin": "Start",
+    "type": "Vector (by ref)"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_86",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActorLocation",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_47",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Rotator"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "input",
+    "index": 0,
+    "pin": "InRot",
+    "type": "Rotator"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_19",
+    "direction": "input",
+    "index": 0,
+    "pin": "V",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_6",
+    "direction": "input",
+    "index": 1,
+    "pin": "vaultdir",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_19",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_IfThenElse_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "else",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_21",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_23",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 4,
+    "pin": "FrontLedgeNormal_51_3C4F46204EAF10E382D4D9A8E26ACB5A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_18",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_20",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_20",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_SetFieldsInStruct_1",
+    "direction": "input",
+    "index": 4,
+    "pin": "BackLedgeNormal_56_F05B9B4A4046704A49754F80A8C7BCE3",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "ACFVault Component BP Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ACF_VaultComponent_BP",
+    "type": "ACFVault Component BP Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_SetFieldsInStruct_2",
+    "direction": "input",
+    "index": 3,
+    "pin": "FrontLedgeLocation_50_52B8B8A84F10B0E0A9F287972F2C54D8",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_9",
+    "direction": "output",
+    "index": 0,
+    "pin": "Draw Debug ",
+    "type": "Integer"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Integer"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_PromotableOperator_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "input",
+    "index": 1,
+    "pin": "ShowDebug",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Knot_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_PromotableOperator_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_15",
+    "direction": "output",
+    "index": 0,
+    "pin": "ShowDebug",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "Index",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  }
+ ]
+}

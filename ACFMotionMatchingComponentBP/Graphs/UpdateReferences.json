@@ -1,0 +1,1076 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:UpdateReferences",
+  "name": "UpdateReferences",
+  "type": "FunctionGraph"
+ },
+ "node_count": 19,
+ "dsl": "(fn UpdateReferences ()\n  (bind _asacfcharacter (Utilities|Casting|CastToACFCharacter (Components|GetOwner)))\n  (Variables|Components|SetCharOwner _asacfcharacter)\n  (Variables|Components|SetCharacterMovement (|GetLocomotionComp _asacfcharacter))\n  (Variables|Default|SetMotionWarping (Actor|GetComponentByClass _asacfcharacter \"/Script/MotionWarping.MotionWarpingComponent\"))\n  (Variables|Default|SetMesh (Variables|Default|GetMesh _asacfcharacter))\n  (Variables|Default|SetCapsuleComponent (Variables|Default|GetCapsuleComponent _asacfcharacter)))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|UpdateReferences",
+   "position": {
+    "x": -1120,
+    "y": -96
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_6",
+   "type": "Components|GetOwner",
+   "position": {
+    "x": -576,
+    "y": 128
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_8",
+   "type": "|SetCharacterMovement",
+   "position": {
+    "x": 352,
+    "y": -80
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:out[0]"
+     ]
+    },
+    {
+     "name": "CharacterMovement",
+     "direction": "input",
+     "index": 1,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_CallFunction_3",
+   "type": "Actor|GetComponentByClass",
+   "position": {
+    "x": 288,
+    "y": 80
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Actor Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_3:out[0]"
+     ]
+    },
+    {
+     "name": "ComponentClass",
+     "direction": "input",
+     "index": 1,
+     "type": "Actor Component Class Reference",
+     "default_value": "/Script/MotionWarping.MotionWarpingComponent",
+     "connections": []
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Motion Warping Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_1",
+   "type": "|SetMotionWarping",
+   "position": {
+    "x": 608,
+    "y": -80
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_8:out[0]"
+     ]
+    },
+    {
+     "name": "MotionWarping",
+     "direction": "input",
+     "index": 1,
+     "type": "Motion Warping Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_4:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Motion Warping Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_7",
+   "type": "|SetCharOwner",
+   "position": {
+    "x": 48,
+    "y": -80
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[0]"
+     ]
+    },
+    {
+     "name": "CharOwner",
+     "direction": "input",
+     "index": 1,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_8:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_4",
+   "type": "|SetMesh",
+   "position": {
+    "x": 864,
+    "y": -80
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_1:out[0]"
+     ]
+    },
+    {
+     "name": "Mesh",
+     "direction": "input",
+     "index": 1,
+     "type": "Skeletal Mesh Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_9:in[0]"
+     ]
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Skeletal Mesh Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_1",
+   "type": "|GetMesh",
+   "position": {
+    "x": 608,
+    "y": 48
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "Mesh",
+     "direction": "output",
+     "index": 0,
+     "type": "Skeletal Mesh Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_4:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableSet_9",
+   "type": "|SetCapsuleComponent",
+   "position": {
+    "x": 1072,
+    "y": -80
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_4:out[0]"
+     ]
+    },
+    {
+     "name": "CapsuleComponent",
+     "direction": "input",
+     "index": 1,
+     "type": "Capsule Collision Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_3:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "Output_Get",
+     "direction": "output",
+     "index": 1,
+     "type": "Capsule Collision Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_3",
+   "type": "|GetCapsuleComponent",
+   "position": {
+    "x": 944,
+    "y": 96
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_2:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "CapsuleComponent",
+     "direction": "output",
+     "index": 0,
+     "type": "Capsule Collision Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_9:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_ExecutionSequence_0",
+   "type": "Utilities|FlowControl|Sequence",
+   "position": {
+    "x": -832,
+    "y": -96
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then_0",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:in[0]"
+     ]
+    },
+    {
+     "name": "then_1",
+     "direction": "output",
+     "index": 1,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_2",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": -960,
+    "y": 448
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_4",
+   "type": "|GetCharOwner",
+   "position": {
+    "x": -944,
+    "y": 576
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharOwner",
+     "direction": "output",
+     "index": 0,
+     "type": "Character Object Reference",
+     "default_value": "",
+     "connections": []
+    }
+   ]
+  },
+  {
+   "id": "K2Node_DynamicCast_1",
+   "type": "Utilities|Casting|CastToACFCharacter",
+   "position": {
+    "x": -400,
+    "y": -96
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_ExecutionSequence_0:out[0]"
+     ]
+    },
+    {
+     "name": "Object",
+     "direction": "input",
+     "index": 1,
+     "type": "Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_6:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:in[0]"
+     ]
+    },
+    {
+     "name": "CastFailed",
+     "direction": "output",
+     "index": 1,
+     "type": "Exec",
+     "default_value": "",
+     "connections": []
+    },
+    {
+     "name": "AsACFCharacter",
+     "direction": "output",
+     "index": 2,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_5:in[0]",
+      "K2Node_Knot_3:in[0]",
+      "K2Node_Knot_2:in[0]",
+      "K2Node_Knot_1:in[0]",
+      "K2Node_Knot_0:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_5",
+   "type": "|GetLocomotionComp",
+   "position": {
+    "x": -144,
+    "y": 176
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "LocomotionComp",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_8:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_0",
+   "type": "|RerouteNode",
+   "position": {
+    "x": -48,
+    "y": -32
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableSet_7:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_1",
+   "type": "|RerouteNode",
+   "position": {
+    "x": -16,
+    "y": 0
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_2",
+   "type": "|RerouteNode",
+   "position": {
+    "x": 0,
+    "y": 48
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_3:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_3",
+   "type": "|RerouteNode",
+   "position": {
+    "x": -16,
+    "y": 96
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_DynamicCast_1:out[2]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_3:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "Object",
+    "type": "Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_8",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_8",
+    "direction": "input",
+    "index": 1,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "output",
+    "index": 0,
+    "pin": "LocomotionComp",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_8",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Actor Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Motion Warping Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "input",
+    "index": 1,
+    "pin": "MotionWarping",
+    "type": "Motion Warping Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_4",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_7",
+    "direction": "input",
+    "index": 1,
+    "pin": "CharOwner",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_4",
+    "direction": "input",
+    "index": 1,
+    "pin": "Mesh",
+    "type": "Skeletal Mesh Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "Mesh",
+    "type": "Skeletal Mesh Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_4",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_VariableSet_9",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableSet_9",
+    "direction": "input",
+    "index": 1,
+    "pin": "CapsuleComponent",
+    "type": "Capsule Collision Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_3",
+    "direction": "output",
+    "index": 0,
+    "pin": "CapsuleComponent",
+    "type": "Capsule Collision Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_ExecutionSequence_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then_0",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 2,
+    "pin": "AsACFCharacter",
+    "type": "ACFCharacter Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_5",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 2,
+    "pin": "AsACFCharacter",
+    "type": "ACFCharacter Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_3",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 2,
+    "pin": "AsACFCharacter",
+    "type": "ACFCharacter Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 2,
+    "pin": "AsACFCharacter",
+    "type": "ACFCharacter Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_DynamicCast_1",
+    "direction": "output",
+    "index": 2,
+    "pin": "AsACFCharacter",
+    "type": "ACFCharacter Object Reference"
+   },
+   "to": {
+    "node": "K2Node_Knot_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "ACFCharacter Object Reference"
+   },
+   "kind": "data"
+  }
+ ]
+}

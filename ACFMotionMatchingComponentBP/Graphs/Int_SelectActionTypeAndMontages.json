@@ -1,0 +1,873 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:Int_SelectActionTypeAndMontages",
+  "name": "Int_SelectActionTypeAndMontages",
+  "type": "FunctionGraph"
+ },
+ "node_count": 11,
+ "dsl": "(fn Int_SelectActionTypeAndMontages (S_TraversalCheckResult)\n  (bind (_s_traversalchooseroutputs _result) (Animation|EvaluateChooser:CHT_TraversalAnims (Utilities|Struct|MakeSTraversalChooserInputs (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Utilities|Struct|BreakSTraversalCheckResult S_TraversalCheckResult) (Class|ACFMMTemplateABP|GetMovementMode (Variables|Components|GetCharacterMovement)) (Variables|Movement|GetGait) (Math|Vector|VectorLengthXY (Transformation|GetVelocity (Variables|Components|GetCharacterMovement)))))\n    (:execute\n      (return (Utilities|Struct|BreakSTraversalChooserOutputs _s_traversalchooseroutputs) _result))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|Int_SelectActionTypeAndMontages",
+   "position": {
+    "x": 1216,
+    "y": 384
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_EvaluateChooser2_0:in[0]"
+     ]
+    },
+    {
+     "name": "S_TraversalCheckResult",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_BreakStruct_12:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_0",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 3232,
+    "y": 384
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_EvaluateChooser2_0:out[0]"
+     ]
+    },
+    {
+     "name": "ActionType",
+     "direction": "input",
+     "index": 1,
+     "type": "E_TraversalActionType Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_BreakStruct_1:out[0]"
+     ]
+    },
+    {
+     "name": "Result",
+     "direction": "input",
+     "index": 2,
+     "type": "Array of Anim Montage Object References",
+     "default_value": "",
+     "connections": [
+      "K2Node_EvaluateChooser2_0:out[2]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CallFunction_36",
+   "type": "Math|Vector|VectorLengthXY",
+   "position": {
+    "x": 1840,
+    "y": 832
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_VariableGet_9:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Float (double-precision)",
+     "default_value": "0.0",
+     "connections": [
+      "K2Node_MakeStruct_0:in[9]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_9",
+   "type": "|GetVelocity",
+   "position": {
+    "x": 1632,
+    "y": 864
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_8:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "Velocity",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector",
+     "default_value": "0, 0, 0",
+     "connections": [
+      "K2Node_CallFunction_36:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_8",
+   "type": "|GetCharacterMovement",
+   "position": {
+    "x": 1504,
+    "y": 736
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "CharacterMovement",
+     "direction": "output",
+     "index": 0,
+     "type": "ACFCharacter Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_9:in[0]",
+      "K2Node_VariableGet_2:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_6",
+   "type": "|GetGait",
+   "position": {
+    "x": 1888,
+    "y": 784
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "Gait",
+     "direction": "output",
+     "index": 0,
+     "type": "E_Gait Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_MakeStruct_0:in[8]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_MakeStruct_0",
+   "type": "Utilities|Struct|MakeSTraversalChooserInputs",
+   "position": {
+    "x": 2080,
+    "y": 464
+   },
+   "input_pins": [
+    {
+     "name": "ActionType_3_18E96CC94880BFEFDC529CA9084C7794",
+     "direction": "input",
+     "index": 0,
+     "type": "E_TraversalActionType Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_BreakStruct_12:out[0]"
+     ]
+    },
+    {
+     "name": "HasFrontLedge_19_52F8C45A46BED06CD777A5A6EFBB34F4",
+     "direction": "input",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_BreakStruct_12:out[1]"
+     ]
+    },
+    {
+     "name": "HasBackLedge_20_9D55861C4948BF48E881ECA3E3805530",
+     "direction": "input",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_BreakStruct_12:out[2]"
+     ]
+    },
+    {
+     "name": "HasBackFloor_21_F68D405E481F582DB3E2AA9355C0C405",
+     "direction": "input",
+     "index": 3,
+     "type": "Boolean",
+     "default_value": "False",
+     "connections": [
+      "K2Node_BreakStruct_12:out[3]"
+     ]
+    },
+    {
+     "name": "ObstacleHeight_6_E759F92D423D05AD1DDE4CA66F6F1500",
+     "direction": "input",
+     "index": 4,
+     "type": "Float (double-precision)",
+     "default_value": "0.000000",
+     "connections": [
+      "K2Node_BreakStruct_12:out[4]"
+     ]
+    },
+    {
+     "name": "ObstacleDepth_14_BD8858FC4AED728E870ED28C69562B88",
+     "direction": "input",
+     "index": 5,
+     "type": "Float (double-precision)",
+     "default_value": "0.000000",
+     "connections": [
+      "K2Node_BreakStruct_12:out[5]"
+     ]
+    },
+    {
+     "name": "BackLedgeHeight_28_5615150C48092DA79C69C89831F5B95C",
+     "direction": "input",
+     "index": 6,
+     "type": "Float (double-precision)",
+     "default_value": "0.000000",
+     "connections": [
+      "K2Node_BreakStruct_12:out[6]"
+     ]
+    },
+    {
+     "name": "MovementMode_24_44989D3F44E046AE98C6A9BBD4F50600",
+     "direction": "input",
+     "index": 7,
+     "type": "EMovementMode Enum",
+     "default_value": "MOVE_None",
+     "connections": [
+      "K2Node_VariableGet_2:out[0]"
+     ]
+    },
+    {
+     "name": "Gait_15_00BB4D6246CE4D99490807AAB3792C91",
+     "direction": "input",
+     "index": 8,
+     "type": "E_Gait Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_VariableGet_6:out[0]"
+     ]
+    },
+    {
+     "name": "Speed_12_7B2F6B2946E5852C3FB47E80642F1F46",
+     "direction": "input",
+     "index": 9,
+     "type": "Float (double-precision)",
+     "default_value": "0.000000",
+     "connections": [
+      "K2Node_CallFunction_36:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "S_TraversalChooserInputs",
+     "direction": "output",
+     "index": 0,
+     "type": "S Traversal Chooser Inputs Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_EvaluateChooser2_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_EvaluateChooser2_0",
+   "type": "Animation|EvaluateChooser:CHT_TraversalAnims",
+   "position": {
+    "x": 2448,
+    "y": 384
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "S_TraversalChooserInputs",
+     "direction": "input",
+     "index": 1,
+     "type": "S Traversal Chooser Inputs Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "execute",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[0]"
+     ]
+    },
+    {
+     "name": "S_TraversalChooserOutputs",
+     "direction": "output",
+     "index": 1,
+     "type": "S Traversal Chooser Outputs Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_BreakStruct_1:in[0]"
+     ]
+    },
+    {
+     "name": "Result",
+     "direction": "output",
+     "index": 2,
+     "type": "Array of Anim Montage Object References",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_BreakStruct_12",
+   "type": "Utilities|Struct|BreakSTraversalCheckResult",
+   "position": {
+    "x": 1696,
+    "y": 464
+   },
+   "input_pins": [
+    {
+     "name": "S_TraversalCheckResult",
+     "direction": "input",
+     "index": 0,
+     "type": "S Traversal Check Result Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ActionType_2_96B748004D5339073D1AB49946EAF925",
+     "direction": "output",
+     "index": 0,
+     "type": "E_TraversalActionType Enum",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[0]"
+     ]
+    },
+    {
+     "name": "HasFrontLedge_34_6C547E244F41599C4D38E1909503CCBA",
+     "direction": "output",
+     "index": 1,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[1]"
+     ]
+    },
+    {
+     "name": "HasBackLedge_41_8550E97541A4EDBCA44DB0B16F1B51C4",
+     "direction": "output",
+     "index": 2,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[2]"
+     ]
+    },
+    {
+     "name": "HasBackFloor_25_AC42C42F4DD2BFF32A30BDAB394529DE",
+     "direction": "output",
+     "index": 3,
+     "type": "Boolean",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[3]"
+     ]
+    },
+    {
+     "name": "ObstacleHeight_63_0A6EB46D4C92C5D9173661B88701D23F",
+     "direction": "output",
+     "index": 4,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[4]"
+     ]
+    },
+    {
+     "name": "ObstacleDepth_17_34DBDE1142FC8B90DA8440A77C6664CB",
+     "direction": "output",
+     "index": 5,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[5]"
+     ]
+    },
+    {
+     "name": "BackLedgeHeight_64_FA78930E475E1B89F0CCC5BC6F6043A3",
+     "direction": "output",
+     "index": 6,
+     "type": "Float (double-precision)",
+     "default_value": "",
+     "connections": [
+      "K2Node_MakeStruct_0:in[6]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_2",
+   "type": "|GetMovementMode",
+   "position": {
+    "x": 1792,
+    "y": 736
+   },
+   "input_pins": [
+    {
+     "name": "self",
+     "direction": "input",
+     "index": 0,
+     "type": "Character Movement Component Object Reference",
+     "default_value": "",
+     "connections": [
+      "K2Node_VariableGet_8:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "MovementMode",
+     "direction": "output",
+     "index": 0,
+     "type": "EMovementMode Enum",
+     "default_value": "MOVE_None",
+     "connections": [
+      "K2Node_MakeStruct_0:in[7]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_BreakStruct_1",
+   "type": "Utilities|Struct|BreakSTraversalChooserOutputs",
+   "position": {
+    "x": 2672,
+    "y": 576
+   },
+   "input_pins": [
+    {
+     "name": "S_TraversalChooserOutputs",
+     "direction": "input",
+     "index": 0,
+     "type": "S Traversal Chooser Outputs Structure (by ref)",
+     "default_value": "",
+     "connections": [
+      "K2Node_EvaluateChooser2_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ActionType_3_18E96CC94880BFEFDC529CA9084C7794",
+     "direction": "output",
+     "index": 0,
+     "type": "E_TraversalActionType Enum",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[1]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_EvaluateChooser2_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "S_TraversalCheckResult",
+    "type": "S Traversal Check Result Structure (by ref)"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "input",
+    "index": 0,
+    "pin": "S_TraversalCheckResult",
+    "type": "S Traversal Check Result Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_EvaluateChooser2_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ActionType",
+    "type": "E_TraversalActionType Enum"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActionType_3_18E96CC94880BFEFDC529CA9084C7794",
+    "type": "E_TraversalActionType Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "Result",
+    "type": "Array of Anim Montage Object References"
+   },
+   "to": {
+    "node": "K2Node_EvaluateChooser2_0",
+    "direction": "output",
+    "index": 2,
+    "pin": "Result",
+    "type": "Array of Anim Montage Object References"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_36",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_9",
+    "direction": "output",
+    "index": 0,
+    "pin": "Velocity",
+    "type": "Vector"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_36",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 9,
+    "pin": "Speed_12_7B2F6B2946E5852C3FB47E80642F1F46",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_9",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_8",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_8",
+    "direction": "output",
+    "index": 0,
+    "pin": "CharacterMovement",
+    "type": "ACFCharacter Movement Component Object Reference"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_2",
+    "direction": "input",
+    "index": 0,
+    "pin": "self",
+    "type": "Character Movement Component Object Reference"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_VariableGet_6",
+    "direction": "output",
+    "index": 0,
+    "pin": "Gait",
+    "type": "E_Gait Enum"
+   },
+   "to": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 8,
+    "pin": "Gait_15_00BB4D6246CE4D99490807AAB3792C91",
+    "type": "E_Gait Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "ActionType_3_18E96CC94880BFEFDC529CA9084C7794",
+    "type": "E_TraversalActionType Enum"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 0,
+    "pin": "ActionType_2_96B748004D5339073D1AB49946EAF925",
+    "type": "E_TraversalActionType Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "HasFrontLedge_19_52F8C45A46BED06CD777A5A6EFBB34F4",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 1,
+    "pin": "HasFrontLedge_34_6C547E244F41599C4D38E1909503CCBA",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "HasBackLedge_20_9D55861C4948BF48E881ECA3E3805530",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 2,
+    "pin": "HasBackLedge_41_8550E97541A4EDBCA44DB0B16F1B51C4",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 3,
+    "pin": "HasBackFloor_21_F68D405E481F582DB3E2AA9355C0C405",
+    "type": "Boolean"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 3,
+    "pin": "HasBackFloor_25_AC42C42F4DD2BFF32A30BDAB394529DE",
+    "type": "Boolean"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 4,
+    "pin": "ObstacleHeight_6_E759F92D423D05AD1DDE4CA66F6F1500",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 4,
+    "pin": "ObstacleHeight_63_0A6EB46D4C92C5D9173661B88701D23F",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 5,
+    "pin": "ObstacleDepth_14_BD8858FC4AED728E870ED28C69562B88",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 5,
+    "pin": "ObstacleDepth_17_34DBDE1142FC8B90DA8440A77C6664CB",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 6,
+    "pin": "BackLedgeHeight_28_5615150C48092DA79C69C89831F5B95C",
+    "type": "Float (double-precision)"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_12",
+    "direction": "output",
+    "index": 6,
+    "pin": "BackLedgeHeight_64_FA78930E475E1B89F0CCC5BC6F6043A3",
+    "type": "Float (double-precision)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "input",
+    "index": 7,
+    "pin": "MovementMode_24_44989D3F44E046AE98C6A9BBD4F50600",
+    "type": "EMovementMode Enum"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_2",
+    "direction": "output",
+    "index": 0,
+    "pin": "MovementMode",
+    "type": "EMovementMode Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_MakeStruct_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "S_TraversalChooserInputs",
+    "type": "S Traversal Chooser Inputs Structure"
+   },
+   "to": {
+    "node": "K2Node_EvaluateChooser2_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "S_TraversalChooserInputs",
+    "type": "S Traversal Chooser Inputs Structure (by ref)"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_EvaluateChooser2_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "S_TraversalChooserOutputs",
+    "type": "S Traversal Chooser Outputs Structure"
+   },
+   "to": {
+    "node": "K2Node_BreakStruct_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "S_TraversalChooserOutputs",
+    "type": "S Traversal Chooser Outputs Structure (by ref)"
+   },
+   "kind": "data"
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "blueprint": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP",
+ "graph": {
+  "refPath": "/Game/FullSample/GASP/Blueprints/ACFMotionMatchingComponentBP.ACFMotionMatchingComponentBP:GetMovementInputScaleValue",
+  "name": "GetMovementInputScaleValue",
+  "type": "FunctionGraph"
+ },
+ "node_count": 7,
+ "dsl": "(fn GetMovementInputScaleValue (Input)\n  (return (select (Variables|Input|GetMovementStickMode) (Math|Vector2D|Normalize2D Input) (Math|Vector2D|Normalize2D Input))))\n",
+ "nodes": [
+  {
+   "id": "K2Node_FunctionEntry_0",
+   "type": "|GetMovementInputScaleValue",
+   "position": {
+    "x": 32,
+    "y": 128
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "then",
+     "direction": "output",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[0]"
+     ]
+    },
+    {
+     "name": "Input",
+     "direction": "output",
+     "index": 1,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:in[0]",
+      "K2Node_Knot_1:in[0]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_FunctionResult_0",
+   "type": "|ReturnNode",
+   "position": {
+    "x": 928,
+    "y": 128
+   },
+   "input_pins": [
+    {
+     "name": "execute",
+     "direction": "input",
+     "index": 0,
+     "type": "Exec",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[0]"
+     ]
+    },
+    {
+     "name": "ReturnValue",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Select_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": []
+  },
+  {
+   "id": "K2Node_CallFunction_1",
+   "type": "Math|Vector2D|Normalize2D",
+   "position": {
+    "x": 336,
+    "y": 192
+   },
+   "input_pins": [
+    {
+     "name": "A",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Select_0:in[0]",
+      "K2Node_Select_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Select_0",
+   "type": "Utilities|Select",
+   "position": {
+    "x": 544,
+    "y": 192
+   },
+   "input_pins": [
+    {
+     "name": "NewEnumerator0",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:out[0]"
+     ]
+    },
+    {
+     "name": "NewEnumerator1",
+     "direction": "input",
+     "index": 1,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_CallFunction_1:out[0]"
+     ]
+    },
+    {
+     "name": "NewEnumerator2",
+     "direction": "input",
+     "index": 2,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_0:out[0]"
+     ]
+    },
+    {
+     "name": "NewEnumerator3",
+     "direction": "input",
+     "index": 3,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_0:out[0]"
+     ]
+    },
+    {
+     "name": "Index",
+     "direction": "input",
+     "index": 4,
+     "type": "E_AnalogStickBehavior Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_VariableGet_0:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "ReturnValue",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionResult_0:in[1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_0",
+   "type": "|RerouteNode",
+   "position": {
+    "x": 480,
+    "y": 288
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_1:out[0]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Select_0:in[2]",
+      "K2Node_Select_0:in[3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_VariableGet_0",
+   "type": "|GetMovementStickMode",
+   "position": {
+    "x": 544,
+    "y": 368
+   },
+   "input_pins": [],
+   "output_pins": [
+    {
+     "name": "MovementStickMode",
+     "direction": "output",
+     "index": 0,
+     "type": "E_AnalogStickBehavior Enum",
+     "default_value": "NewEnumerator0",
+     "connections": [
+      "K2Node_Select_0:in[4]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K2Node_Knot_1",
+   "type": "|RerouteNode",
+   "position": {
+    "x": 336,
+    "y": 288
+   },
+   "input_pins": [
+    {
+     "name": "InputPin",
+     "direction": "input",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_FunctionEntry_0:out[1]"
+     ]
+    }
+   ],
+   "output_pins": [
+    {
+     "name": "OutputPin",
+     "direction": "output",
+     "index": 0,
+     "type": "Vector 2D Structure",
+     "default_value": "",
+     "connections": [
+      "K2Node_Knot_0:in[0]"
+     ]
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "then",
+    "type": "Exec"
+   },
+   "to": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "execute",
+    "type": "Exec"
+   },
+   "kind": "exec"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "Input",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "A",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionEntry_0",
+    "direction": "output",
+    "index": 1,
+    "pin": "Input",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Knot_1",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_FunctionResult_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "ReturnValue",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "NewEnumerator0",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_CallFunction_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "ReturnValue",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 1,
+    "pin": "NewEnumerator1",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 2,
+    "pin": "NewEnumerator2",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Knot_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 3,
+    "pin": "NewEnumerator3",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Knot_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Select_0",
+    "direction": "input",
+    "index": 4,
+    "pin": "Index",
+    "type": "E_AnalogStickBehavior Enum"
+   },
+   "to": {
+    "node": "K2Node_VariableGet_0",
+    "direction": "output",
+    "index": 0,
+    "pin": "MovementStickMode",
+    "type": "E_AnalogStickBehavior Enum"
+   },
+   "kind": "data"
+  },
+  {
+   "from": {
+    "node": "K2Node_Knot_0",
+    "direction": "input",
+    "index": 0,
+    "pin": "InputPin",
+    "type": "Vector 2D Structure"
+   },
+   "to": {
+    "node": "K2Node_Knot_1",
+    "direction": "output",
+    "index": 0,
+    "pin": "OutputPin",
+    "type": "Vector 2D Structure"
+   },
+   "kind": "data"
+  }
+ ]
+}
