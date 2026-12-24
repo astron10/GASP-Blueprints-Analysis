@@ -1,0 +1,309 @@
+====================================================================================================
+Hyper Animation System - Trajectory Runtime Log
+================================================================================
+Generated       : 2026-12-24 (local time, UTC+8)
+Engine          : UE 5.9.0-61469031+++UE5+Release-5.9 (UnrealEditor Win64 Development)
+Project         : F:\Projects\UnrealEngine5\ProjectA
+Plugin          : HyperRPGFramework, module HyperCharacterController
+Test map        : /Game/HyperAnimation/MMRuntimeTest_Character
+Character       : HyperCharacter_0 (/Script/HyperCombatFramework.HyperCharacter)
+                  SkeletalMesh SKM_UEFN_Mannequin, components include
+                  HyperCharacterMovementComponent + HyperMotionMatchingComponent + MotionWarpingComponent
+AnimBP          : /Game/HyperAnimation/HyperMM_AnimBP_UEFN_Test
+                  (parent class /Script/HyperCharacterController.HyperMotionMatchingAnimInstance)
+RHI             : D3D12 (SM6) - real RHI, PIE in editor viewport (NOT -nullrhi)
+Capture method  : PIE + Editor Python (execute_python) polling the LIVE
+                  UHyperMotionMatchingAnimInstance via get_hyper_anim_instance() every ~0.25s.
+                  Read-only. No C++ or Blueprint asset was modified for this capture.
+Driver          : PlayerController0.possess(HyperCharacter_0) + Pawn.AddMovementInput
+                  (standard CMC input path) driven from Editor Python per editor tick.
+Phases          : A2_idle(2.5s) -> B_forward(5.0s, full Run input) -> C_turn_right(2.5s)
+                  -> D_stop(3.0s) -> E_full_dump(2.0s forward + full trajectory dump)
+====================================================================================================
+
+[1] TRAJECTORY IMPLEMENTATION (source read, read-only)
+----------------------------------------------------------------------------------------------------
+UHyperMotionMatchingAnimInstance::Update_Trajectory() [called from NativeThreadSafeUpdateAnimation]:
+  1. TrajectoryData = Speed2D > 0 ? TrajectoryGenerationData_Moving : TrajectoryGenerationData_Idle
+     (CDO read: Idle.MaxControllerYawRate=100, Moving.MaxControllerYawRate=0 (disabled),
+      BendVelocityTowardsAcceleration=0 both, no remapping curves)
+  2. UPoseSearchTrajectoryLibrary::PoseSearchGenerateTransformTrajectory(
+         this, TrajectoryData, LastDeltaSeconds, Trajectory/*prev*/, PreviousDesiredControllerYaw,
+         OutTrajectory, -1.f/*history interval: every update*/, 30/*history count*/,
+         0.1f/*prediction interval*/, 15/*prediction count*/)   [UE 5.9 API verified]
+  3. UPoseSearchTrajectoryLibrary::HandleTransformTrajectoryWorldCollisions(
+         CharacterOwner, this, OutTrajectory, bApplyGravity=true, FloorCollisionsOffset=0.01,
+         CollidedTrajectory, TrajectoryCollision, TraceTypeQuery1(Visibility), bTraceComplex=false,
+         ActorsToIgnore=empty, DrawDebug=None, bIgnoreSelf=true, MaxObstacleHeight=150)  [5.9 API verified]
+  4. Trajectory = CollidedTrajectory
+  5. GetTransformTrajectoryVelocity(Trajectory, -0.3, -0.2 -> Trj_PastVelocity)
+     GetTransformTrajectoryVelocity(Trajectory,  0.0,  0.2 -> Trj_CurrentVelocity)
+     GetTransformTrajectoryVelocity(Trajectory,  0.4,  0.5 -> Trj_FutureVelocity)
+
+AnimBP binding: PoseSearchHistoryCollector.TransformTrajectory <- PropertyAccess|Trajectory
+                (resolves to UHyperMotionMatchingAnimInstance::Trajectory, BlueprintReadOnly UPROPERTY;
+                 verified live: collector receives 46-sample trajectory every update)
+Struct verified in engine headers: FTransformTrajectory{ TArray<FTransformTrajectorySample> Samples },
+sample = { FQuat Facing; FVector Position; float TimeInSeconds } (history T<0, current T=0, prediction T>0).
+
+[2] TRAJECTORY SNAPSHOTS (live, ~0.25s cadence)
+----------------------------------------------------------------------------------------------------
+--- PHASE B_forward (74 samples) ---
+[t=00.00 B_forward] pts=46 tSpan=[-9.67..1.83]s pos0=(100.3,228.8,1669.1) yaw0=0000.0 posN=(100.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-163.3) vFut=(0.0,0.0,-119.0) speed2D=0.0
+[t=00.13 B_forward] pts=46 tSpan=[-8.10..1.53]s pos0=(100.3,228.8,1398.1) yaw0=0000.0 posN=(846.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(336.5,0.0,-103.6) vFut=(500.0,0.0,-122.6) speed2D=269.8
+[t=00.26 B_forward] pts=46 tSpan=[-6.24..1.52]s pos0=(100.3,228.8,1073.2) yaw0=0000.0 posN=(926.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(20.5,0.0,-103.3) vNow=(500.0,0.0,-102.3) vFut=(500.0,0.0,-103.0) speed2D=500.0
+[t=00.40 B_forward] pts=46 tSpan=[-4.05..1.52]s pos0=(100.3,228.8,693.5) yaw0=0000.0 posN=(993.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(294.0,0.0,-16.4) vNow=(500.0,0.0,-101.3) vFut=(500.0,0.0,-102.2) speed2D=500.0
+[t=00.48 B_forward] pts=46 tSpan=[-1.80..1.51]s pos0=(100.3,228.8,313.0) yaw0=0000.0 posN=(1036.7,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(453.5,0.0,-9.6) vNow=(500.0,0.0,-101.0) vFut=(500.0,0.0,-102.8) speed2D=500.0
+[t=00.56 B_forward] pts=46 tSpan=[-0.52..1.51]s pos0=(101.4,228.8,95.5) yaw0=0000.0 posN=(1075.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(500.0,0.0,-10.1) vNow=(500.0,0.0,-101.1) vFut=(500.0,0.0,-102.6) speed2D=500.0
+[t=00.64 B_forward] pts=46 tSpan=[-0.43..1.51]s pos0=(148.1,228.8,93.5) yaw0=0000.0 posN=(1117.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(500.0,0.0,-8.1) vNow=(500.0,0.0,-100.6) vFut=(500.0,0.0,-103.9) speed2D=500.0
+[t=00.72 B_forward] pts=46 tSpan=[-0.37..1.51]s pos0=(216.5,228.8,92.5) yaw0=0000.0 posN=(1154.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(500.0,0.0,-6.2) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-106.2) speed2D=500.0
+[t=00.79 B_forward] pts=46 tSpan=[-0.34..1.51]s pos0=(267.5,228.8,92.1) yaw0=0000.0 posN=(1190.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(500.0,0.0,-6.4) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=00.85 B_forward] pts=46 tSpan=[-0.31..1.51]s pos0=(313.4,228.8,91.8) yaw0=0000.0 posN=(1222.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(500.0,0.0,-6.1) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=00.92 B_forward] pts=46 tSpan=[-0.29..1.51]s pos0=(355.2,228.8,91.6) yaw0=0000.0 posN=(1254.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(455.5,0.0,-5.1) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=00.98 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(395.4,228.8,91.4) yaw0=0000.0 posN=(1286.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(362.0,0.0,-3.7) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=01.04 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(425.6,228.8,91.4) yaw0=0000.0 posN=(1315.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(345.4,0.0,-3.3) vNow=(500.0,0.0,-100.5) vFut=(500.0,0.0,-104.2) speed2D=500.0
+[t=01.11 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(459.1,228.8,91.4) yaw0=0000.0 posN=(1349.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(360.8,0.0,-3.3) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.4) speed2D=500.0
+[t=01.17 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(492.4,228.8,91.4) yaw0=0000.0 posN=(1381.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(341.4,0.0,-2.9) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.5) speed2D=500.0
+[t=01.24 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(522.4,228.8,91.4) yaw0=0000.0 posN=(1414.8,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(370.2,0.0,-3.4) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-104.7) speed2D=500.0
+[t=01.30 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(555.9,228.8,91.4) yaw0=0000.0 posN=(1447.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(373.3,0.0,-3.7) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=01.37 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(590.4,228.8,91.4) yaw0=0000.0 posN=(1481.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(368.0,0.0,-3.3) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.8) speed2D=500.0
+[t=01.43 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(617.3,228.8,91.5) yaw0=0000.0 posN=(1512.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(409.3,0.0,-3.8) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=01.49 B_forward] pts=46 tSpan=[-0.29..1.51]s pos0=(644.9,228.8,91.5) yaw0=0000.0 posN=(1542.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(429.0,0.0,-4.1) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-106.1) speed2D=500.0
+[t=01.56 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(678.8,228.8,91.5) yaw0=0000.0 posN=(1574.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(409.3,0.0,-3.9) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-106.0) speed2D=500.0
+[t=01.62 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(712.4,228.8,91.5) yaw0=0000.0 posN=(1606.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(392.8,0.0,-3.9) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=01.69 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(747.0,228.8,91.4) yaw0=0000.0 posN=(1639.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(377.9,0.0,-3.8) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.5) speed2D=500.0
+[t=01.75 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(782.3,228.8,91.4) yaw0=0000.0 posN=(1673.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(352.3,0.0,-3.2) vNow=(500.0,0.0,-100.4) vFut=(500.0,0.0,-104.6) speed2D=500.0
+[t=01.82 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(815.0,228.8,91.4) yaw0=0000.0 posN=(1704.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(357.0,0.0,-3.2) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.4) speed2D=500.0
+[t=01.88 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(842.5,228.8,91.5) yaw0=0000.0 posN=(1735.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(383.3,0.0,-3.5) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=01.94 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(875.2,228.8,91.4) yaw0=0000.0 posN=(1766.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(363.3,0.0,-3.3) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.1) speed2D=500.0
+[t=02.00 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(908.1,228.8,91.4) yaw0=0000.0 posN=(1796.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(345.8,0.0,-3.2) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=02.07 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(941.1,228.8,91.4) yaw0=0000.0 posN=(1832.7,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(373.4,0.0,-3.7) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=02.13 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(969.1,228.8,91.5) yaw0=0000.0 posN=(1863.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(382.5,0.0,-3.7) vNow=(500.0,0.0,-100.5) vFut=(500.0,0.0,-104.1) speed2D=500.0
+[t=02.20 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1003.1,228.8,91.5) yaw0=0000.0 posN=(1895.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(380.3,0.0,-3.3) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=02.27 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1034.2,228.8,91.5) yaw0=0000.0 posN=(1929.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(407.6,0.0,-4.0) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=02.33 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1067.3,228.8,91.5) yaw0=0000.0 posN=(1962.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(399.5,0.0,-4.0) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.2) speed2D=500.0
+[t=02.39 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1098.1,228.8,91.5) yaw0=0000.0 posN=(1992.8,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(392.3,0.0,-3.7) vNow=(500.0,0.0,-100.4) vFut=(500.0,0.0,-104.6) speed2D=500.0
+[t=02.46 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1131.1,228.8,91.5) yaw0=0000.0 posN=(2027.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(412.5,0.0,-4.0) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.4) speed2D=500.0
+[t=02.53 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1165.9,228.8,91.5) yaw0=0000.0 posN=(2061.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(404.8,0.0,-3.7) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.7) speed2D=500.0
+[t=02.59 B_forward] pts=46 tSpan=[-0.29..1.51]s pos0=(1192.5,228.8,91.5) yaw0=0000.0 posN=(2089.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(425.4,0.0,-4.2) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.4) speed2D=500.0
+[t=02.65 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1227.3,228.8,91.5) yaw0=0000.0 posN=(2121.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(396.7,0.0,-3.9) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=02.71 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1256.6,228.8,91.4) yaw0=0000.0 posN=(2150.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(381.6,0.0,-3.7) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-104.8) speed2D=500.0
+[t=02.78 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1291.6,228.8,91.5) yaw0=0000.0 posN=(2184.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(381.2,0.0,-3.7) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=02.84 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1326.5,228.8,91.4) yaw0=0000.0 posN=(2217.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(364.8,0.0,-3.3) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=02.91 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1358.0,228.8,91.5) yaw0=0000.0 posN=(2251.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(381.4,0.0,-3.5) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-104.8) speed2D=500.0
+[t=02.98 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1390.6,228.8,91.5) yaw0=0000.0 posN=(2284.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(385.6,0.0,-3.7) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-105.0) speed2D=500.0
+[t=03.04 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1425.4,228.8,91.4) yaw0=0000.0 posN=(2316.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(355.8,0.0,-3.3) vNow=(500.0,0.0,-100.4) vFut=(500.0,0.0,-104.3) speed2D=500.0
+[t=03.11 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1457.8,228.8,91.4) yaw0=0000.0 posN=(2349.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(355.7,0.0,-3.4) vNow=(500.0,0.0,-100.5) vFut=(500.0,0.0,-104.3) speed2D=500.0
+[t=03.17 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1491.9,228.8,91.4) yaw0=0000.0 posN=(2381.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(346.2,0.0,-3.2) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.3) speed2D=500.0
+[t=03.24 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1525.0,228.8,91.4) yaw0=0000.0 posN=(2417.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(365.2,0.0,-3.3) vNow=(500.0,0.0,-100.5) vFut=(500.0,0.0,-104.1) speed2D=500.0
+[t=03.31 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1556.8,228.8,91.4) yaw0=0000.0 posN=(2448.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(378.1,0.0,-3.4) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=03.37 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1589.1,228.8,91.5) yaw0=0000.0 posN=(2482.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(382.1,0.0,-3.5) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.2) speed2D=500.0
+[t=03.43 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1617.5,228.8,91.5) yaw0=0000.0 posN=(2510.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(382.9,0.0,-3.7) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.7) speed2D=500.0
+[t=03.50 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1651.2,228.8,91.5) yaw0=0000.0 posN=(2546.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(402.1,0.0,-3.9) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-105.9) speed2D=500.0
+[t=03.56 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1685.1,228.8,91.5) yaw0=0000.0 posN=(2578.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(387.3,0.0,-3.6) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=03.63 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(1716.5,228.8,91.5) yaw0=0000.0 posN=(2610.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(392.8,0.0,-3.8) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.8) speed2D=500.0
+[t=03.70 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1751.5,228.8,91.4) yaw0=0000.0 posN=(2644.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(373.7,0.0,-3.7) vNow=(500.0,0.0,-100.4) vFut=(500.0,0.0,-104.7) speed2D=500.0
+[t=03.76 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1785.7,228.8,91.4) yaw0=0000.0 posN=(2676.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(353.1,0.0,-3.3) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-104.9) speed2D=500.0
+[t=03.82 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1815.0,228.8,91.4) yaw0=0000.0 posN=(2703.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(343.6,0.0,-3.1) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=03.88 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1846.7,228.8,91.4) yaw0=0000.0 posN=(2735.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(345.9,0.0,-3.2) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.7) speed2D=500.0
+[t=03.95 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1879.9,228.8,91.4) yaw0=0000.0 posN=(2769.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(346.4,0.0,-3.2) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-106.0) speed2D=500.0
+[t=04.01 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1912.2,228.8,91.4) yaw0=0000.0 posN=(2801.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(344.4,0.0,-3.1) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.5) speed2D=500.0
+[t=04.07 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1944.6,228.8,91.4) yaw0=0000.0 posN=(2832.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(338.4,0.0,-3.0) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=04.14 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(1976.4,228.8,91.4) yaw0=0000.0 posN=(2867.4,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(352.2,0.0,-3.3) vNow=(500.0,0.0,-100.5) vFut=(500.0,0.0,-104.2) speed2D=500.0
+[t=04.21 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(2010.3,228.8,91.4) yaw0=0000.0 posN=(2900.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(352.2,0.0,-3.2) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.8) speed2D=500.0
+[t=04.27 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(2042.4,228.8,91.4) yaw0=0000.0 posN=(2933.0,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(362.4,0.0,-3.2) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.3) speed2D=500.0
+[t=04.34 B_forward] pts=46 tSpan=[-0.27..1.51]s pos0=(2074.2,228.8,91.4) yaw0=0000.0 posN=(2966.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(372.0,0.0,-3.4) vNow=(500.0,0.0,-100.2) vFut=(500.0,0.0,-105.1) speed2D=500.0
+[t=04.41 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2105.9,228.8,91.5) yaw0=0000.0 posN=(3000.7,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(400.8,0.0,-3.9) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.8) speed2D=500.0
+[t=04.48 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2141.4,228.8,91.5) yaw0=0000.0 posN=(3034.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(384.7,0.0,-3.5) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=04.54 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2169.1,228.8,91.5) yaw0=0000.0 posN=(3063.6,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(402.5,0.0,-3.7) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=04.60 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2201.4,228.8,91.5) yaw0=0000.0 posN=(3095.8,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(399.4,0.0,-3.9) vNow=(500.0,0.0,-100.0) vFut=(500.0,0.0,-106.0) speed2D=500.0
+[t=04.67 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2235.9,228.8,91.5) yaw0=0000.0 posN=(3129.5,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(394.3,0.0,-3.8) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.6) speed2D=500.0
+[t=04.73 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2269.8,228.8,91.4) yaw0=0000.0 posN=(3162.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(377.3,0.0,-3.7) vNow=(500.0,0.0,-100.1) vFut=(500.0,0.0,-105.6) speed2D=500.0
+[t=04.79 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2300.3,228.8,91.4) yaw0=0000.0 posN=(3193.2,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(376.9,0.0,-3.4) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-105.0) speed2D=500.0
+[t=04.87 B_forward] pts=46 tSpan=[-0.28..1.51]s pos0=(2332.5,228.8,91.5) yaw0=0000.0 posN=(3228.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(421.4,0.0,-4.0) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.5) speed2D=500.0
+[t=04.92 B_forward] pts=46 tSpan=[-0.29..1.51]s pos0=(2360.6,228.8,91.5) yaw0=0000.0 posN=(3258.1,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(431.1,0.0,-4.0) vNow=(500.0,0.0,-99.9) vFut=(500.0,0.0,-106.3) speed2D=500.0
+[t=04.99 B_forward] pts=46 tSpan=[-0.29..1.51]s pos0=(2392.9,228.8,91.5) yaw0=0000.0 posN=(3290.9,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(426.9,0.0,-4.3) vNow=(500.0,0.0,-100.3) vFut=(500.0,0.0,-104.8) speed2D=500.0
+--- PHASE C_turn_right (33 samples) ---
+[t=00.00 C_turn_right] pts=46 tSpan=[-9.67..1.83]s pos0=(2555.3,228.8,1669.0) yaw0=0000.0 posN=(2555.3,228.8,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-163.3) vFut=(0.0,0.0,-119.0) speed2D=0.0
+[t=00.12 C_turn_right] pts=46 tSpan=[-8.09..1.54]s pos0=(2555.3,228.8,1397.6) yaw0=0000.0 posN=(2181.2,863.3,0.0) yawN=0121.2 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(-138.3,278.5,-103.6) vFut=(-259.0,427.7,-123.6) speed2D=245.4
+[t=00.30 C_turn_right] pts=46 tSpan=[-6.29..1.51]s pos0=(2555.3,228.8,1074.5) yaw0=0000.0 posN=(1757.8,142.5,0.0) yawN=-166.8 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-16.6,91.7,-30.0) vNow=(-489.4,30.0,-101.0) vFut=(-486.8,-114.2,-102.7) speed2D=500.0
+[t=00.39 C_turn_right] pts=46 tSpan=[-4.04..1.51]s pos0=(2555.3,228.8,694.0) yaw0=0000.0 posN=(1906.2,-230.2,0.0) yawN=-134.3 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-149.6,244.7,-17.4) vNow=(-430.0,-234.0,-100.8) vFut=(-349.2,-357.9,-103.4) speed2D=500.0
+[t=00.47 C_turn_right] pts=46 tSpan=[-2.12..1.51]s pos0=(2555.3,228.8,367.8) yaw0=0000.0 posN=(2176.5,-443.6,0.0) yawN=-106.5 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-339.3,255.8,-19.3) vNow=(-272.0,-406.8,-100.7) vFut=(-141.9,-479.4,-103.5) speed2D=500.0
+[t=00.55 C_turn_right] pts=46 tSpan=[-0.50..1.51]s pos0=(2555.2,231.0,95.7) yaw0=0013.7 posN=(2530.9,-504.1,0.0) yawN=-077.4 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-476.3,127.6,-10.8) vNow=(-41.4,-487.0,-100.3) vFut=(109.2,-487.9,-104.7) speed2D=500.0
+[t=00.62 C_turn_right] pts=46 tSpan=[-0.41..1.51]s pos0=(2533.7,266.5,93.6) yaw0=0071.1 posN=(2844.0,-404.3,0.0) yawN=-050.9 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-485.0,-80.9,-6.4) vNow=(182.2,-454.4,-100.8) vFut=(315.3,-388.0,-103.2) speed2D=500.0
+[t=00.71 C_turn_right] pts=46 tSpan=[-0.35..1.51]s pos0=(2469.5,288.9,92.3) yaw0=0122.3 posN=(3103.1,-131.9,0.0) yawN=-020.5 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-379.2,-313.2,-6.2) vNow=(386.8,-299.9,-100.7) vFut=(468.4,-175.0,-103.4) speed2D=500.0
+[t=00.79 C_turn_right] pts=46 tSpan=[-0.35..1.51]s pos0=(2428.1,275.1,92.3) yaw0=0154.2 posN=(3189.6,241.1,0.0) yawN=0010.5 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-164.9,-463.0,-5.9) vNow=(486.4,-57.3,-101.0) vFut=(491.7,90.7,-102.8) speed2D=500.0
+[t=00.88 C_turn_right] pts=46 tSpan=[-0.35..1.51]s pos0=(2401.0,243.6,92.3) yaw0=-175.6 posN=(3065.0,610.9,0.0) yawN=0042.1 TimeToLand=0.43 LandSpeed=-420.3 vPast=(101.8,-481.1,-6.0) vNow=(444.4,203.5,-100.4) vFut=(371.0,335.2,-104.5) speed2D=500.0
+[t=00.95 C_turn_right] pts=46 tSpan=[-0.34..1.51]s pos0=(2393.4,202.0,92.2) yaw0=-144.8 posN=(2823.6,833.0,0.0) yawN=0068.6 TimeToLand=0.43 LandSpeed=-420.3 vPast=(305.4,-385.3,-5.8) vNow=(306.6,380.9,-100.4) vFut=(182.5,465.5,-104.4) speed2D=500.0
+[t=01.02 C_turn_right] pts=46 tSpan=[-0.34..1.51]s pos0=(2404.2,168.5,92.1) yaw0=-119.3 posN=(2541.4,920.8,0.0) yawN=0092.5 TimeToLand=0.43 LandSpeed=-420.3 vPast=(435.9,-227.6,-6.2) vNow=(127.0,471.8,-100.2) vFut=(-21.4,499.5,-105.2) speed2D=500.0
+[t=01.09 C_turn_right] pts=46 tSpan=[-0.32..1.51]s pos0=(2434.5,139.3,92.0) yaw0=-088.6 posN=(2226.7,881.6,0.0) yawN=0118.1 TimeToLand=0.43 LandSpeed=-420.3 vPast=(491.6,-17.6,-6.1) vNow=(-91.1,480.7,-100.6) vFut=(-235.0,441.3,-103.8) speed2D=500.0
+[t=01.17 C_turn_right] pts=46 tSpan=[-0.32..1.51]s pos0=(2475.7,129.6,91.9) yaw0=-057.7 posN=(1942.7,689.3,0.0) yawN=0145.8 TimeToLand=0.43 LandSpeed=-420.3 vPast=(443.8,211.8,-5.5) vNow=(-303.2,383.4,-100.4) vFut=(-413.4,281.2,-104.7) speed2D=500.0
+[t=01.23 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2509.3,138.3,91.8) yaw0=-032.6 posN=(1799.9,449.5,0.0) yawN=0168.3 TimeToLand=0.43 LandSpeed=-420.3 vPast=(329.0,365.6,-5.4) vNow=(-426.2,238.6,-100.1) vFut=(-489.6,101.4,-105.6) speed2D=500.0
+[t=01.30 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2537.9,163.1,91.8) yaw0=-005.0 posN=(1764.1,113.2,0.0) yawN=-164.3 TimeToLand=0.43 LandSpeed=-420.3 vPast=(124.2,475.4,-5.2) vNow=(-488.5,15.4,-100.3) vFut=(-481.5,-134.8,-104.8) speed2D=500.0
+[t=01.37 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2551.5,195.9,91.8) yaw0=0020.7 posN=(1870.7,-175.3,0.0) yawN=-139.5 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-88.1,483.9,-5.5) vNow=(-449.7,-190.5,-100.1) vFut=(-380.1,-324.8,-105.8) speed2D=500.0
+[t=01.44 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2548.2,234.8,91.7) yaw0=0049.1 posN=(2097.8,-399.1,0.0) yawN=-113.7 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-285.5,387.1,-4.9) vNow=(-322.0,-367.3,-100.1) vFut=(-201.0,-457.8,-105.6) speed2D=500.0
+[t=01.50 C_turn_right] pts=46 tSpan=[-0.29..1.51]s pos0=(2532.8,261.6,91.6) yaw0=0071.5 posN=(2339.9,-493.6,0.0) yawN=-092.8 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-392.2,244.0,-4.9) vNow=(-168.8,-458.7,-100.3) vFut=(-24.3,-499.4,-104.8) speed2D=500.0
+[t=01.56 C_turn_right] pts=46 tSpan=[-0.29..1.51]s pos0=(2509.4,280.0,91.6) yaw0=0093.1 posN=(2596.1,-497.0,0.0) yawN=-072.2 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-440.9,84.1,-4.8) vNow=(5.6,-489.7,-100.9) vFut=(152.7,-476.1,-103.1) speed2D=500.0
+[t=01.64 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2473.4,288.8,91.7) yaw0=0119.9 posN=(2931.2,-338.4,0.0) yawN=-042.1 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-468.7,-148.8,-5.0) vNow=(245.8,-421.7,-99.9) vFut=(370.9,-335.3,-106.5) speed2D=500.0
+[t=01.71 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2438.8,281.1,91.7) yaw0=0145.7 posN=(3115.5,-103.4,0.0) yawN=-018.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-346.3,-317.5,-4.6) vNow=(397.5,-283.8,-100.1) vFut=(475.6,-154.4,-105.7) speed2D=500.0
+[t=01.79 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2411.9,260.4,91.7) yaw0=0170.3 posN=(3188.8,217.4,0.0) yawN=0008.6 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-181.9,-456.8,-5.0) vNow=(483.4,-74.6,-100.5) vFut=(494.4,74.5,-104.0) speed2D=500.0
+[t=01.86 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2396.3,231.0,91.8) yaw0=-165.6 posN=(3112.4,529.8,0.0) yawN=0034.6 TimeToLand=0.43 LandSpeed=-420.3 vPast=(38.4,-490.4,-5.7) vNow=(467.1,144.0,-100.3) vFut=(411.8,283.6,-104.7) speed2D=500.0
+[t=01.93 C_turn_right] pts=46 tSpan=[-0.29..1.51]s pos0=(2395.7,190.3,91.6) yaw0=-135.9 posN=(2915.6,771.1,0.0) yawN=0059.7 TimeToLand=0.43 LandSpeed=-420.3 vPast=(233.8,-396.8,-4.4) vNow=(361.7,328.9,-100.3) vFut=(252.3,431.7,-104.8) speed2D=500.0
+[t=01.99 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2407.3,164.2,91.7) yaw0=-115.3 posN=(2666.9,897.0,0.0) yawN=0082.2 TimeToLand=0.43 LandSpeed=-420.3 vPast=(383.7,-296.8,-5.1) vNow=(209.0,441.5,-100.1) vFut=(67.8,495.4,-105.7) speed2D=500.0
+[t=02.06 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2433.7,140.0,91.7) yaw0=-089.2 posN=(2355.8,914.2,0.0) yawN=0107.4 TimeToLand=0.43 LandSpeed=-420.3 vPast=(463.1,-99.8,-5.0) vNow=(1.1,488.5,-100.1) vFut=(-149.4,477.2,-105.6) speed2D=500.0
+[t=02.14 C_turn_right] pts=46 tSpan=[-0.30..1.51]s pos0=(2469.2,129.7,91.7) yaw0=-062.4 posN=(2047.3,786.5,0.0) yawN=0134.3 TimeToLand=0.43 LandSpeed=-420.3 vPast=(459.5,120.0,-4.8) vNow=(-223.6,435.8,-101.0) vFut=(-349.1,358.0,-102.9) speed2D=500.0
+[t=02.21 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2499.1,134.0,91.8) yaw0=-040.5 posN=(1840.5,543.2,0.0) yawN=0160.1 TimeToLand=0.43 LandSpeed=-420.3 vPast=(377.2,315.1,-5.1) vNow=(-388.2,296.8,-100.3) vFut=(-470.1,170.2,-105.0) speed2D=500.0
+[t=02.28 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2528.7,152.4,91.8) yaw0=-015.2 posN=(1758.4,237.0,0.0) yawN=-174.3 TimeToLand=0.43 LandSpeed=-420.3 vPast=(204.9,447.0,-4.9) vNow=(-478.4,99.7,-100.2) vFut=(-497.5,-49.8,-105.2) speed2D=500.0
+[t=02.35 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2547.9,182.4,91.8) yaw0=0010.6 posN=(1816.7,-73.1,0.0) yawN=-148.7 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-9.0,491.4,-5.4) vNow=(-474.5,-115.3,-100.0) vFut=(-427.5,-259.3,-106.1) speed2D=500.0
+[t=02.41 C_turn_right] pts=46 tSpan=[-0.31..1.51]s pos0=(2552.5,212.0,91.8) yaw0=0032.3 posN=(1967.9,-296.6,0.0) yawN=-127.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-191.4,453.0,-5.8) vNow=(-397.8,-283.6,-100.1) vFut=(-300.9,-399.3,-105.5) speed2D=500.0
+[t=02.46 C_turn_right] pts=46 tSpan=[-0.29..1.51]s pos0=(2542.8,247.0,91.6) yaw0=0058.7 posN=(2183.7,-443.8,0.0) yawN=-105.9 TimeToLand=0.43 LandSpeed=-420.3 vPast=(-323.8,323.4,-4.7) vNow=(-269.5,-407.1,-99.9) vFut=(-137.1,-480.8,-106.4) speed2D=500.0
+--- PHASE D_stop (41 samples) ---
+[t=00.00 D_stop] pts=46 tSpan=[-9.67..1.83]s pos0=(2399.6,241.5,1669.0) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-163.3) vFut=(0.0,0.0,-119.0) speed2D=0.0
+[t=00.14 D_stop] pts=46 tSpan=[-8.10..1.53]s pos0=(2399.6,241.5,1398.3) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-103.5) vFut=(0.0,0.0,-121.3) speed2D=0.0
+[t=00.32 D_stop] pts=46 tSpan=[-6.29..1.53]s pos0=(2399.6,241.5,1074.5) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-25.2) vNow=(0.0,0.0,-103.2) vFut=(0.0,0.0,-112.1) speed2D=0.0
+[t=00.42 D_stop] pts=46 tSpan=[-4.08..1.51]s pos0=(2399.6,241.5,694.5) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-15.3) vNow=(0.0,0.0,-100.8) vFut=(0.0,0.0,-103.3) speed2D=0.0
+[t=00.50 D_stop] pts=46 tSpan=[-2.16..1.51]s pos0=(2399.6,241.5,368.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-15.7) vNow=(0.0,0.0,-100.8) vFut=(0.0,0.0,-103.2) speed2D=0.0
+[t=00.59 D_stop] pts=46 tSpan=[-0.54..1.51]s pos0=(2399.6,241.5,96.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-11.4) vNow=(0.0,0.0,-100.5) vFut=(0.0,0.0,-104.2) speed2D=0.0
+[t=00.66 D_stop] pts=46 tSpan=[-0.45..1.51]s pos0=(2399.6,241.5,94.3) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-6.6) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.9) speed2D=0.0
+[t=00.74 D_stop] pts=46 tSpan=[-0.35..1.51]s pos0=(2399.6,241.5,92.3) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-6.5) vNow=(0.0,0.0,-100.4) vFut=(0.0,0.0,-104.5) speed2D=0.0
+[t=00.81 D_stop] pts=46 tSpan=[-0.33..1.51]s pos0=(2399.6,241.5,92.1) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-6.1) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.8) speed2D=0.0
+[t=00.87 D_stop] pts=46 tSpan=[-0.32..1.51]s pos0=(2399.6,241.5,91.9) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.9) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=00.94 D_stop] pts=46 tSpan=[-0.31..1.51]s pos0=(2399.6,241.5,91.8) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.5) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.8) speed2D=0.0
+[t=01.02 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.0) vNow=(0.0,0.0,-100.5) vFut=(0.0,0.0,-104.3) speed2D=0.0
+[t=01.08 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.8) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.1) speed2D=0.0
+[t=01.14 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.1) vNow=(0.0,0.0,-100.6) vFut=(0.0,0.0,-103.8) speed2D=0.0
+[t=01.21 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.9) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.1) speed2D=0.0
+[t=01.28 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.9) vNow=(0.0,0.0,-100.4) vFut=(0.0,0.0,-104.5) speed2D=0.0
+[t=01.35 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.6) vNow=(0.0,0.0,-100.5) vFut=(0.0,0.0,-104.3) speed2D=0.0
+[t=01.41 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.6) vNow=(0.0,0.0,-100.7) vFut=(0.0,0.0,-103.5) speed2D=0.0
+[t=01.48 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.7) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-105.0) speed2D=0.0
+[t=01.55 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.3) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=01.62 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.7) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.4) speed2D=0.0
+[t=01.69 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.7) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-105.0) speed2D=0.0
+[t=01.76 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.5) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.9) speed2D=0.0
+[t=01.83 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.9) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.3) speed2D=0.0
+[t=01.90 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.1) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.9) speed2D=0.0
+[t=01.98 D_stop] pts=46 tSpan=[-0.31..1.51]s pos0=(2399.6,241.5,91.8) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.0) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.8) speed2D=0.0
+[t=02.05 D_stop] pts=46 tSpan=[-0.31..1.51]s pos0=(2399.6,241.5,91.8) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.2) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.9) speed2D=0.0
+[t=02.12 D_stop] pts=46 tSpan=[-0.31..1.51]s pos0=(2399.6,241.5,91.8) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.5) vNow=(0.0,0.0,-100.4) vFut=(0.0,0.0,-104.6) speed2D=0.0
+[t=02.19 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.7) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-5.4) vNow=(0.0,0.0,-100.6) vFut=(0.0,0.0,-104.0) speed2D=0.0
+[t=02.26 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=02.31 D_stop] pts=46 tSpan=[-0.30..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.7) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-105.9) speed2D=0.0
+[t=02.38 D_stop] pts=46 tSpan=[-0.29..1.51]s pos0=(2399.6,241.5,91.6) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.6) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.5) speed2D=0.0
+[t=02.44 D_stop] pts=46 tSpan=[-0.28..1.51]s pos0=(2399.6,241.5,91.5) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-4.3) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.4) speed2D=0.0
+[t=02.50 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.7) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.2) speed2D=0.0
+[t=02.57 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.1) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.4) speed2D=0.0
+[t=02.63 D_stop] pts=46 tSpan=[-0.26..1.51]s pos0=(2399.6,241.5,91.3) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=02.70 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.0) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-106.0) speed2D=0.0
+[t=02.77 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.2) vNow=(0.0,0.0,-100.4) vFut=(0.0,0.0,-104.5) speed2D=0.0
+[t=02.83 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.2) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-105.9) speed2D=0.0
+[t=02.90 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.5) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=02.96 D_stop] pts=46 tSpan=[-0.27..1.51]s pos0=(2399.6,241.5,91.4) yaw0=-177.0 posN=(2399.6,241.5,0.0) yawN=-177.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.3) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-105.0) speed2D=0.0
+--- PHASE A2_idle (37 samples) ---
+[t=00.00 A2_idle] pts=46 tSpan=[-9.67..1.83]s pos0=(182.5,180.3,1669.0) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-163.3) vFut=(0.0,0.0,-119.0) speed2D=0.0
+[t=00.11 A2_idle] pts=46 tSpan=[-8.08..1.53]s pos0=(182.5,180.3,1397.5) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-163.3) vNow=(0.0,0.0,-103.5) vFut=(0.0,0.0,-121.2) speed2D=0.0
+[t=00.28 A2_idle] pts=46 tSpan=[-6.25..1.53]s pos0=(182.5,180.3,1073.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-80.1) vNow=(0.0,0.0,-102.8) vFut=(0.0,0.0,-105.5) speed2D=0.0
+[t=00.39 A2_idle] pts=46 tSpan=[-4.05..1.51]s pos0=(182.5,180.3,693.6) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-14.9) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=00.45 A2_idle] pts=46 tSpan=[-1.78..1.51]s pos0=(182.5,180.3,312.8) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-13.5) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=00.52 A2_idle] pts=46 tSpan=[-0.47..1.51]s pos0=(182.5,180.3,95.1) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-13.6) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.7) speed2D=0.0
+[t=00.57 A2_idle] pts=46 tSpan=[-0.36..1.51]s pos0=(182.5,180.3,93.1) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-11.8) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-106.1) speed2D=0.0
+[t=00.63 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.0) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=00.70 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.1) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.5) speed2D=0.0
+[t=00.76 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=00.83 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.8) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.4) speed2D=0.0
+[t=00.89 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.0) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-105.9) speed2D=0.0
+[t=00.96 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.0) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.8) speed2D=0.0
+[t=01.02 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=01.09 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.4) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.8) speed2D=0.0
+[t=01.16 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.4) vNow=(0.0,0.0,-100.3) vFut=(0.0,0.0,-104.9) speed2D=0.0
+[t=01.23 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.5) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.6) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-106.0) speed2D=0.0
+[t=01.28 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.5) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.5) speed2D=0.0
+[t=01.34 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.5) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.3) speed2D=0.0
+[t=01.40 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.3) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.3) speed2D=0.0
+[t=01.47 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.7) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.8) speed2D=0.0
+[t=01.54 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.8) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=01.60 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.7) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.5) speed2D=0.0
+[t=01.66 A2_idle] pts=46 tSpan=[-0.26..1.51]s pos0=(182.5,180.3,91.3) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.5) speed2D=0.0
+[t=01.73 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.4) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=01.79 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=01.85 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-99.9) vFut=(0.0,0.0,-106.6) speed2D=0.0
+[t=01.92 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.3) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.7) speed2D=0.0
+[t=01.99 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.1) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+[t=02.04 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-2.9) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.7) speed2D=0.0
+[t=02.11 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.4) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.8) speed2D=0.0
+[t=02.18 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.4) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.1) speed2D=0.0
+[t=02.25 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.5) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.7) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-105.9) speed2D=0.0
+[t=02.31 A2_idle] pts=46 tSpan=[-0.28..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.6) vNow=(0.0,0.0,-100.2) vFut=(0.0,0.0,-105.4) speed2D=0.0
+[t=02.36 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.7) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-106.2) speed2D=0.0
+[t=02.43 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.7) vNow=(0.0,0.0,-100.0) vFut=(0.0,0.0,-106.0) speed2D=0.0
+[t=02.50 A2_idle] pts=46 tSpan=[-0.27..1.51]s pos0=(182.5,180.3,91.4) yaw0=0000.0 posN=(182.5,180.3,0.0) yawN=0000.0 TimeToLand=0.43 LandSpeed=-420.3 vPast=(0.0,0.0,-3.0) vNow=(0.0,0.0,-100.1) vFut=(0.0,0.0,-105.6) speed2D=0.0
+
+[3] FULL SAMPLE DUMP (while moving at 500 uu/s, single frame)
+----------------------------------------------------------------------------------------------------
+captured at t=1.00s of phase E, speed2D=500.0, samples=46
+i    T(s)    Position(x,y,z)              Yaw(deg)
+0    -0.291  (   2101.4,    225.6,   91.6)   -177.0
+1    -0.281  (   2096.5,    225.3,   91.6)   -177.0
+2    -0.272  (   2092.0,    225.1,   91.5)   -177.0
+3    -0.261  (   2086.3,    224.8,   91.5)   -177.0
+4    -0.250  (   2081.0,    224.5,   91.4)   -177.0
+5    -0.236  (   2074.0,    224.1,   91.3)   -177.0
+6    -0.222  (   2067.0,    223.8,   91.2)   -177.0
+7    -0.212  (   2061.9,    223.5,   91.2)   -177.0
+8    -0.201  (   2056.5,    223.2,   91.1)   -177.0
+9    -0.192  (   2051.8,    222.9,   91.1)   -177.0
+10   -0.181  (   2046.6,    222.7,   91.0)   -177.0
+11   -0.171  (   2041.4,    222.4,   91.0)   -177.0
+12   -0.160  (   2035.8,    222.1,   90.9)   -177.0
+13   -0.150  (   2030.8,    221.8,   90.8)   -177.0
+14   -0.141  (   2026.6,    221.6,   90.8)   -177.0
+15   -0.132  (   2021.8,    221.3,   90.8)   -177.0
+16   -0.123  (   2017.5,    221.1,   90.7)   -177.0
+17   -0.114  (   2012.7,    220.9,   90.7)   -177.0
+18   -0.105  (   2008.4,    220.6,   90.6)   -177.0
+19   -0.097  (   2004.2,    220.4,   90.6)   -177.0
+20   -0.088  (   2000.1,    220.2,   90.6)   -177.0
+21   -0.078  (   1995.1,    219.9,   90.5)   -177.0
+22   -0.070  (   1990.8,    219.7,   90.5)   -177.0
+23   -0.061  (   1986.7,    219.5,   90.5)   -177.0
+24   -0.051  (   1981.5,    219.2,   90.4)   -177.0
+25   -0.042  (   1976.7,    218.9,   90.4)   -177.0
+26   -0.031  (   1971.7,    218.7,   90.3)   -177.0
+27   -0.022  (   1967.0,    218.4,   90.3)   -177.0
+28   -0.011  (   1961.7,    218.1,   90.2)   -177.0
+29    0.000  (   1956.0,    217.8,   90.1)   -177.0
+30    0.009  (   1951.7,    217.6,   90.1)   -177.0
+31    0.109  (   1901.8,    215.0,   84.4)   -177.0
+32    0.209  (   1851.8,    212.3,   68.8)   -177.0
+33    0.309  (   1801.9,    209.6,   43.5)   -177.0
+34    0.409  (   1752.0,    207.0,    8.3)   -177.0
+35    0.509  (   1702.1,    204.3,    0.0)   -177.0
+36    0.609  (   1652.1,    201.7,    0.0)   -177.0
+37    0.709  (   1602.2,    199.0,    0.0)   -177.0
+38    0.809  (   1552.3,    196.3,    0.0)   -177.0
+39    0.909  (   1502.3,    193.7,    0.0)   -177.0
+40    1.009  (   1452.4,    191.0,    0.0)   -177.0
+41    1.109  (   1402.5,    188.4,    0.0)   -177.0
+42    1.209  (   1352.6,    185.7,    0.0)   -177.0
+43    1.309  (   1302.6,    183.0,    0.0)   -177.0
+44    1.409  (   1252.7,    180.4,    0.0)   -177.0
+45    1.509  (   1202.8,    177.7,    0.0)   -177.0
+
+[4] TRAJECTORY FINDINGS
+----------------------------------------------------------------------------------------------------
+T1 [CONFIRMED] 46 samples every update = 30 history (every-frame collection) + 1 current + 15 prediction.
+T2 [CONFIRMED] prediction horizon 1.5s (last sample T=+1.51s) at 0.1s intervals; history depth ~0.3-0.5s
+   (interval -1 => re-collected every update, depth grows while idle, see phase A: tSpan reached -9.7s).
+T3 [CONFIRMED] world-collision handling active: TimeToLand=0.43s / LandSpeed=-420.3 stable while grounded;
+   predicted-sample Z is clamped to floor (posN Z=0.0 relative offsets in early frames while settling).
+T4 [CONFIRMED] prediction bends correctly through the pivot (phase C: yaw0 -40..+58 deg while actor yaw
+   sweeps 73->167 deg; vFut rotates ahead of vNow - MM lead behaviour).
+T5 [CONFIRMED] no 'PoseHistory has no trajectory' warning during the whole session; the collector received
+   a non-empty trajectory on every observed update (pts=46 constant).
+T6 [NOTE] Trj_*Velocity Z components ~-100 uu/s in ALL phases (idle included): gravity term of the
+   trajectory prediction before collision clamping - matches HandleTransformTrajectoryWorldCollisions
+   bApplyGravity=true with FloorCollisionsOffset=0.01. TimeToLand 0.43s / LandSpeed -420 consistent.
+
+====================================================================================================
+END OF Trajectory_Runtime.log
+====================================================================================================

@@ -1,0 +1,289 @@
+====================================================================================================
+Hyper Animation System - Motion Matching Runtime Log
+================================================================================
+Generated       : 2026-12-24 (local time, UTC+8)
+Engine          : UE 5.9.0-61469031+++UE5+Release-5.9 (UnrealEditor Win64 Development)
+Project         : F:\Projects\UnrealEngine5\ProjectA
+Plugin          : HyperRPGFramework, module HyperCharacterController
+Test map        : /Game/HyperAnimation/MMRuntimeTest_Character
+Character       : HyperCharacter_0 (/Script/HyperCombatFramework.HyperCharacter)
+                  SkeletalMesh SKM_UEFN_Mannequin, components include
+                  HyperCharacterMovementComponent + HyperMotionMatchingComponent + MotionWarpingComponent
+AnimBP          : /Game/HyperAnimation/HyperMM_AnimBP_UEFN_Test
+                  (parent class /Script/HyperCharacterController.HyperMotionMatchingAnimInstance)
+RHI             : D3D12 (SM6) - real RHI, PIE in editor viewport (NOT -nullrhi)
+Capture method  : PIE + Editor Python (execute_python) polling the LIVE
+                  UHyperMotionMatchingAnimInstance via get_hyper_anim_instance() every ~0.25s.
+                  Read-only. No C++ or Blueprint asset was modified for this capture.
+Driver          : PlayerController0.possess(HyperCharacter_0) + Pawn.AddMovementInput
+                  (standard CMC input path) driven from Editor Python per editor tick.
+Phases          : A2_idle(2.5s) -> B_forward(5.0s, full Run input) -> C_turn_right(2.5s)
+                  -> D_stop(3.0s) -> E_full_dump(2.0s forward + full trajectory dump)
+====================================================================================================
+
+[1] STATIC CALL-CHAIN VERIFICATION (from plugin source, read-only)
+----------------------------------------------------------------------------------------------------
+UHyperMotionMatchingAnimInstance::NativeThreadSafeUpdateAnimation(DeltaSeconds)
+  -> Update_EssentialValues()   : transform/velocity/acceleration/land from UHyperCharacterMovementComponent
+  -> Update_States()            : MovementMode/RotationMode/MovementState/Gait/Stance
+  -> Update_Trajectory()        : PoseSearchGenerateTransformTrajectory + HandleTransformTrajectoryWorldCollisions
+  -> Update_MovementDirection() : gated by IsMoving()
+  -> Update_TargetRotation()
+  -> Update_CVarDrivenVariables() (no-op in ProjectA)
+  -> Update_Logic()             : traversal curve cache
+
+MotionMatching node callbacks (bound in AnimBP, verified firing at runtime):
+  - Update_MotionMatching(Context, Node):
+      Chooser(bUseDenseDB ? DenseDatabaseChooser : SparseDatabaseChooser) -> EvaluateChooserMulti
+      else FallbackDatabases; then UMotionMatchingAnimNodeLibrary::SetDatabasesToSearch(...)
+  - Update_MotionMatching_PostSelection(Context, Node):
+      GetMotionMatchingSearchResult -> CurrentSelectedDatabase + GetDatabaseTags
+
+UE 5.9 API check (engine headers read):
+  UPoseSearchTrajectoryLibrary::PoseSearchGenerateTransformTrajectory(InAnimInstance, InTrajectoryData,
+      InDeltaTime, InOutTrajectory, InOutDesiredControllerYawLastUpdate, OutTrajectory,
+      InHistorySamplingInterval=0.04, InTrajectoryHistoryCount=10,
+      InPredictionSamplingInterval=0.2, InTrajectoryPredictionCount=8)  [EXISTS in 5.9]
+  UPoseSearchTrajectoryLibrary::HandleTransformTrajectoryWorldCollisions(...)  [EXISTS in 5.9, marked Experimental(5.6)]
+  UMotionMatchingAnimNodeLibrary::SetDatabasesToSearch / GetMotionMatchingSearchResult  [EXISTS in 5.9]
+  HyperMM call parameters: history interval=-1 (collect every update), history count=30,
+      prediction interval=0.1s, prediction count=15 => 30+1+15 = 46 samples, 1.5s prediction horizon.
+
+[2] EXISTING ENGINE-LOG EVIDENCE (verbatim from Saved/Logs/ProjectA.log, PIE session 02:05:09)
+----------------------------------------------------------------------------------------------------
+LogTemp: Display: HyperMM: Component BeginPlay owner=HyperCharacter_0 CMC=CharMoveComp Mesh=CharacterMesh0
+LogTemp: Display: HyperMM: Update_MotionMatching callback called, databases=1
+LogTemp: Display: HyperMM: PostSelection callback called, valid=true selected=PSD_Dense_Stand_Run_Loops
+LogTemp: Display: HyperMM: Component Tick owner=HyperCharacter_0 gait=0 velocity=X=152.884 Y=348.032 Z=210.000
+(the C++ sources cap these logs at 5/5/3 lines per PIE session; they prove both node callbacks fire)
+
+[3] RUNTIME SNAPSHOTS (live AnimInstance properties, ~0.25s cadence)
+----------------------------------------------------------------------------------------------------
+--- PHASE B_forward (74 samples) ---
+[t=00.00 B_forward] loc=(100.3,228.8,90.1) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.13 B_forward] loc=(122.0,228.8,90.1) yaw=0000.0 speed2D=269.8 vel=(269.8,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.26 B_forward] loc=(176.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.40 B_forward] loc=(243.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.48 B_forward] loc=(286.7,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.56 B_forward] loc=(325.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.64 B_forward] loc=(367.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.72 B_forward] loc=(404.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.79 B_forward] loc=(440.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.85 B_forward] loc=(472.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.92 B_forward] loc=(504.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.98 B_forward] loc=(536.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.04 B_forward] loc=(565.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.11 B_forward] loc=(599.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.17 B_forward] loc=(631.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.24 B_forward] loc=(664.8,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.30 B_forward] loc=(697.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.37 B_forward] loc=(731.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.43 B_forward] loc=(762.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.49 B_forward] loc=(792.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.56 B_forward] loc=(824.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.62 B_forward] loc=(856.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.69 B_forward] loc=(889.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.75 B_forward] loc=(923.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.82 B_forward] loc=(954.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.88 B_forward] loc=(985.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.94 B_forward] loc=(1016.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.00 B_forward] loc=(1046.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.07 B_forward] loc=(1082.7,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.13 B_forward] loc=(1113.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.20 B_forward] loc=(1145.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.27 B_forward] loc=(1179.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.33 B_forward] loc=(1212.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.39 B_forward] loc=(1242.8,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.46 B_forward] loc=(1277.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.53 B_forward] loc=(1311.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.59 B_forward] loc=(1339.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.65 B_forward] loc=(1371.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.71 B_forward] loc=(1400.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.78 B_forward] loc=(1434.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.84 B_forward] loc=(1467.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.91 B_forward] loc=(1501.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.98 B_forward] loc=(1534.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.04 B_forward] loc=(1566.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.11 B_forward] loc=(1599.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.17 B_forward] loc=(1631.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.24 B_forward] loc=(1667.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.31 B_forward] loc=(1698.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.37 B_forward] loc=(1732.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.43 B_forward] loc=(1760.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.50 B_forward] loc=(1796.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.56 B_forward] loc=(1828.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.63 B_forward] loc=(1860.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.70 B_forward] loc=(1894.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.76 B_forward] loc=(1926.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.82 B_forward] loc=(1953.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.88 B_forward] loc=(1985.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=03.95 B_forward] loc=(2019.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.01 B_forward] loc=(2051.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.07 B_forward] loc=(2082.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.14 B_forward] loc=(2117.4,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.21 B_forward] loc=(2150.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.27 B_forward] loc=(2183.0,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.34 B_forward] loc=(2216.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.41 B_forward] loc=(2250.7,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.48 B_forward] loc=(2284.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.54 B_forward] loc=(2313.6,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.60 B_forward] loc=(2345.8,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.67 B_forward] loc=(2379.5,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.73 B_forward] loc=(2412.3,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.79 B_forward] loc=(2443.2,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.87 B_forward] loc=(2478.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.92 B_forward] loc=(2508.1,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=04.99 B_forward] loc=(2540.9,228.8,90.1) yaw=0000.0 speed2D=500.0 vel=(500.0,0.0,0.0) acc=(2048.0,0.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+--- PHASE C_turn_right (33 samples) ---
+[t=00.00 C_turn_right] loc=(2555.3,228.8,90.1) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.12 C_turn_right] loc=(2550.3,245.9,90.1) yaw=0043.9 speed2D=245.4 vel=(-95.9,225.9,0.0) acc=(-1061.3,1751.6,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.30 C_turn_right] loc=(2488.7,287.5,90.1) yaw=0108.4 speed2D=500.0 vel=(-486.7,114.4,0.0) acc=(-1993.7,-468.3,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.39 C_turn_right] loc=(2445.1,283.9,90.1) yaw=0140.4 speed2D=500.0 vel=(-474.8,-156.7,0.0) acc=(-1429.7,-1466.4,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.47 C_turn_right] loc=(2413.6,262.4,90.1) yaw=0168.1 speed2D=500.0 vel=(-348.4,-358.7,0.0) acc=(-580.7,-1963.9,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.55 C_turn_right] loc=(2395.3,227.9,90.1) yaw=-163.5 speed2D=500.0 vel=(-135.9,-481.2,0.0) acc=(448.0,-1998.4,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.62 C_turn_right] loc=(2395.4,190.1,90.1) yaw=-136.1 speed2D=500.0 vel=(100.5,-489.8,0.0) acc=(1292.2,-1588.9,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.71 C_turn_right] loc=(2415.5,153.8,90.1) yaw=-105.9 speed2D=500.0 vel=(333.5,-372.5,0.0) acc=(1918.7,-716.2,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.79 C_turn_right] loc=(2452.7,132.1,90.1) yaw=-074.4 speed2D=500.0 vel=(478.8,-144.2,0.0) acc=(2013.9,372.1,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.88 C_turn_right] loc=(2494.6,132.6,90.1) yaw=-043.9 speed2D=500.0 vel=(485.7,118.8,0.0) acc=(1519.1,1373.6,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.95 C_turn_right] loc=(2526.6,150.3,90.1) yaw=-017.4 speed2D=500.0 vel=(380.8,324.0,0.0) acc=(746.8,1907.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.02 C_turn_right] loc=(2545.6,176.5,90.1) yaw=0006.1 speed2D=500.0 vel=(220.3,448.8,0.0) acc=(-88.4,2046.1,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.09 C_turn_right] loc=(2552.5,212.1,90.1) yaw=0032.4 speed2D=500.0 vel=(-1.8,500.0,0.0) acc=(-963.1,1807.4,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.17 C_turn_right] loc=(2542.3,248.2,90.1) yaw=0059.7 speed2D=500.0 vel=(-230.5,443.7,0.0) acc=(-1693.7,1151.4,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.23 C_turn_right] loc=(2522.5,271.4,90.1) yaw=0081.7 speed2D=500.0 vel=(-380.6,324.3,0.0) acc=(-2005.6,414.7,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.30 C_turn_right] loc=(2487.8,287.3,90.1) yaw=0109.5 speed2D=500.0 vel=(-487.7,110.1,0.0) acc=(-1972.0,-552.8,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.37 C_turn_right] loc=(2454.2,286.6,90.1) yaw=0133.9 speed2D=500.0 vel=(-489.6,-101.4,0.0) acc=(-1556.6,-1330.9,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.44 C_turn_right] loc=(2422.3,270.7,90.1) yaw=0159.7 speed2D=500.0 vel=(-396.2,-305.0,0.0) acc=(-822.9,-1875.4,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.50 C_turn_right] loc=(2403.4,248.1,90.1) yaw=-179.0 speed2D=500.0 vel=(-258.4,-428.1,0.0) acc=(-98.7,-2045.6,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.56 C_turn_right] loc=(2394.0,219.8,90.1) yaw=-157.4 speed2D=500.0 vel=(-82.6,-493.1,0.0) acc=(626.3,-1949.9,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.64 C_turn_right] loc=(2398.5,181.1,90.1) yaw=-129.0 speed2D=500.0 vel=(160.7,-473.5,0.0) acc=(1519.8,-1372.8,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.71 C_turn_right] loc=(2416.8,152.8,90.1) yaw=-104.6 speed2D=500.0 vel=(342.7,-364.1,0.0) acc=(1948.1,-632.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.79 C_turn_right] loc=(2449.0,133.3,90.1) yaw=-077.2 speed2D=500.0 vel=(471.7,-165.9,0.0) acc=(2025.0,305.8,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.86 C_turn_right] loc=(2484.2,130.4,90.1) yaw=-051.6 speed2D=500.0 vel=(497.0,54.4,0.0) acc=(1686.3,1162.2,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.93 C_turn_right] loc=(2516.6,142.6,90.1) yaw=-026.5 speed2D=500.0 vel=(426.8,260.5,0.0) acc=(1032.7,1768.6,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.99 C_turn_right] loc=(2538.4,163.9,90.1) yaw=-004.4 speed2D=500.0 vel=(297.7,401.7,0.0) acc=(277.1,2029.2,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.06 C_turn_right] loc=(2551.5,196.1,90.1) yaw=0020.8 speed2D=500.0 vel=(97.9,490.3,0.0) acc=(-612.6,1954.2,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.14 C_turn_right] loc=(2548.1,235.2,90.1) yaw=0049.4 speed2D=500.0 vel=(-147.3,477.8,0.0) acc=(-1430.3,1465.8,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.21 C_turn_right] loc=(2530.5,264.0,90.1) yaw=0073.8 speed2D=500.0 vel=(-332.0,373.9,0.0) acc=(-1925.9,696.7,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.28 C_turn_right] loc=(2501.3,283.5,90.1) yaw=0099.4 speed2D=500.0 vel=(-460.9,193.9,0.0) acc=(-2037.7,-204.7,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.35 C_turn_right] loc=(2467.0,288.6,90.1) yaw=0124.5 speed2D=500.0 vel=(-499.6,-20.1,0.0) acc=(-1750.8,-1062.6,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.41 C_turn_right] loc=(2437.7,280.7,90.1) yaw=0146.5 speed2D=500.0 vel=(-455.6,-206.1,0.0) acc=(-1232.0,-1636.0,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.46 C_turn_right] loc=(2414.7,263.6,90.1) yaw=0167.2 speed2D=500.0 vel=(-353.0,-354.1,0.0) acc=(-560.9,-1969.7,0.0) accAmt=1.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+--- PHASE D_stop (41 samples) ---
+[t=00.00 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.14 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.32 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.42 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.50 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.59 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.66 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.74 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.81 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.87 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.94 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.02 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.08 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.14 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.21 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.28 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.35 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.41 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.48 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.55 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.62 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.69 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.76 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.83 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.90 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.98 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.05 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.12 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.19 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.26 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.31 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.38 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.44 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.50 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.57 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.63 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.70 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.77 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.83 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.90 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.96 D_stop] loc=(2399.6,241.5,90.1) yaw=-177.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+--- PHASE A2_idle (37 samples) ---
+[t=00.00 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.11 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.28 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.39 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.45 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.52 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.57 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.63 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.70 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.76 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.83 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.89 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=00.96 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.02 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.09 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.16 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.23 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.28 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.34 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.40 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.47 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.54 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.60 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.66 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.73 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.79 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.85 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.92 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=01.99 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.04 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.11 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.18 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.25 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.31 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.36 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.43 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+[t=02.50 A2_idle] loc=(182.5,180.3,90.2) yaw=0000.0 speed2D=0.0 vel=(0.0,0.0,0.0) acc=(0.0,0.0,0.0) accAmt=0.00 state=IDLE gait=WALK mode=ON_GROUND stance=STAND rotm=ORIENT_TO_MOVEMENT dir=FRONT db=PSD_Dense_Stand_Run_Loops land=false
+
+[4] FINDINGS (evidence in this log)
+----------------------------------------------------------------------------------------------------
+F1 [BUG - CONFIRMED] MovementState never leaves IDLE while moving at 500 uu/s.
+    Evidence: phase B/C rows show state=IDLE with speed2D=500.0.
+    Root cause (source read, HyperMotionMatchingAnimInstance.cpp):
+      Update_States(): MovementState = IsMoving() ? Moving : Idle
+      IsMoving():      return MovementState == Moving
+    -> self-referential: Idle can never transition to Moving.
+    Downstream: Update_MovementDirection() early-returns when !IsMoving(), so
+    MovementDirection stays FRONT even while pivoting (phase C rows: dir=FRONT, yaw 73->167).
+
+F2 [OBSERVATION] Gait stays WALK during 500 uu/s Run-speed movement.
+    AnimInstance.Gait is copied from UHyperMotionMatchingComponent::GetGait() each update;
+    component Gait remained 0 (WALK) because no sprint/walk input events were sent.
+    (Component Tick log line: gait=0.)
+
+F3 [CONFIRMED - WORKING] Database selection executes and selects PSD_Dense_Stand_Run_Loops
+    on every MM update (db column constant across all phases; PostSelection log line valid=true).
+    DenseDatabaseChooser/SparseDatabaseChooser are None on the AnimBP CDO -> selection uses the
+    FallbackDatabases path (bUseDenseDB=true): /Game/FullSample/GASP/UEFN_Mannequin/Animations/
+    MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Loops.
+
+F4 [UNAVAILABLE] SearchCost is never populated by the C++ implementation (stayed 0.0 all session).
+    MMDatabaseLOD/Chooser-driven LOD not exercised in this test.
+
+F5 [CONFIRMED - WORKING] bIsSandboxCharacterValid=true throughout; BeginPlay wired CMC=CharMoveComp,
+    Mesh=CharacterMesh0; no 'PoseHistory has no trajectory' warning was emitted in this session.
+
+F6 [ENGINE ERRORS, NOT HyperMM] LogPoseSearch: PSD_SM_LocoLoops and PSD_SM_LocoTransitions
+    (two GASP fullsample databases NOT used by this AnimBP) fail to build:
+    'BuildIndex Failed because of invalid Schema'. PSD_Dense_Stand_Run_Loops builds from cache OK.
+
+F7 [ACCELERATION PROFILE] phase B: 0 -> 500 uu/s within ~1.0s (max accel 2048 uu/s^2 reported by
+    CMC), sustained 500 uu/s (RunSpeeds.X=500) with accAmt=1.0 while input held.
+
+====================================================================================================
+END OF MotionMatching_Runtime.log
+====================================================================================================
