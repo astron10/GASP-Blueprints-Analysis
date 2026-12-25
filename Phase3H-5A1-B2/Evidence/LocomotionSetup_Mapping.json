@@ -1,0 +1,13 @@
+{
+ "new_enum": "EHyperGASPLocomotionSetup {MotionMatching=0, StateMachine=1}",
+ "property": "int32 LocomotionSetup default 0",
+ "function": "static bool TryGetLocomotionSetupBranch(int32, EHyperGASPLocomotionSetup&)",
+ "cases": {
+  "0": "true -> MotionMatching",
+  "1": "true -> StateMachine",
+  "2": "false (UNRESOLVED)",
+  "other/negative": "false (UNRESOLVED)"
+ },
+ "not_tied_to": "Gait, MovementMode, StateMachine runtime state",
+ "build": "UBT Succeeded"
+}

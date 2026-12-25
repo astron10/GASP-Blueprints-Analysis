@@ -1,0 +1,11 @@
+{
+ "official_type": "int (CDO locomotion_setup=0)",
+ "source_cvar": "DDCVar.LocomotionSetupCMC",
+ "use": "BlendListByInt_0.ActiveChildIndex=LocomotionSetup; also Conv_IntToBool(LocomotionSetup)->UseExperimentalStateMachine",
+ "branches": {
+  "0": "VERIFIED: BlendPose_0=MotionMatching_0 (MM path)",
+  "1": "VERIFIED: BlendPose_1=TwoWayBlend_2 (StateMachine/BlendStack path)",
+  "other integers": "UNRESOLVED; official enum names not inferred"
+ },
+ "status": "definition for 0/1 verified from local R2/R3 docs; others unresolved"
+}

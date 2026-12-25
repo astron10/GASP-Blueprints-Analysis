@@ -1,0 +1,16 @@
+{
+ "files": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "change": "add EHyperGASPLocomotionSetup enum, LocomotionSetup int property, TryGetLocomotionSetupBranch declaration",
+   "before_sha256": "B29B2CD202C91DD01F407C8EE20830193620E382C6B8E32D314CC7781C9351A0",
+   "after_sha256": "3CAB4234879AB7808CB2AC4AC37DAAFEBAA5CEA046F70943AEC0973568A1E00E"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "change": "add TryGetLocomotionSetupBranch implementation",
+   "before_sha256": "4AEA4050DDD0EBBD9CBDD20F5F95255893ABBE30EB83308F217D60B8AF81DBD9",
+   "after_sha256": "7C1B5E281C01A0C37C2FFC1DD6CF6B842BC59105F1D5EB1EC8BCEB1B5E99C2E7"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-B2_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -1,4 +1,4 @@
+-﻿// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
++// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
+ 
+ #pragma once
+ 
+@@ -30,6 +30,13 @@
+ 
+ class UAnimationAsset;
+ class UBlendProfile;
++/** Phase3H-5A1-B2: named branches for the verified LocomotionSetup integer values 0 and 1. */
++UENUM(BlueprintType)
++enum class EHyperGASPLocomotionSetup : uint8
++{
++	MotionMatching,
++	StateMachine
++};
+ 
+ /** Phase3H-5A1-A: Blueprint-compatible GASP S_BlendStackInputs data contract. */
+ USTRUCT(BlueprintType)
+@@ -76,6 +83,12 @@
+ 	/** Direct mappings verified: OnGround and InAir only. Others return false (UNRESOLVED). */
+ 	UFUNCTION(BlueprintPure, Category = "HyperMM|MovementMode")
+ 	static bool TryConvertGASPMovementModeToHyper(EHyperGASPMovementMode InMode, EHyperMMMovementMode& OutHyperMode);
++	/** Official integer CVar/ActiveChildIndex value; 0=MotionMatching_0, 1=TwoWayBlend_2 (StateMachine). */
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|LocomotionSetup")
++	int32 LocomotionSetup = 0;
++	/** Only verified values 0 and 1 map; other integers are UNRESOLVED and return false. */
++	UFUNCTION(BlueprintPure, Category = "HyperMM|LocomotionSetup")
++	static bool TryGetLocomotionSetupBranch(int32 InLocomotionSetup, EHyperGASPLocomotionSetup& OutBranch);
+ 
+ 	virtual void NativeInitializeAnimation() override;
+ 	virtual void NativeBeginPlay() override;
+@@ -509,4 +522,3 @@
+ 	void RefreshMMTrajectory(float DeltaSeconds);
+ 	float GetYawDifferenceFromRoot() const;
+ };
+-
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-B2_20261226_PreWork\HyperMotionMatchingAnimInstance.cpp
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp
+@@ -639,3 +639,16 @@
+ 	default: return false;
+ 	}
+ }
++
++bool UHyperMotionMatchingAnimInstance::TryGetLocomotionSetupBranch(int32 InLocomotionSetup, EHyperGASPLocomotionSetup& OutBranch)
++{
++	// Official evidence: BlendListByInt ActiveChildIndex=LocomotionSetup (int); BlendPose_0=MotionMatching_0,
++	// BlendPose_1=TwoWayBlend_2. LocomotionSetup comes from CVar DDCVar.LocomotionSetupCMC (int).
++	// Exact semantics for other integers are not established by local evidence and remain UNRESOLVED.
++	switch (InLocomotionSetup)
++	{
++	case 0: OutBranch = EHyperGASPLocomotionSetup::MotionMatching; return true;
++	case 1: OutBranch = EHyperGASPLocomotionSetup::StateMachine; return true;
++	default: return false;
++	}
++}
