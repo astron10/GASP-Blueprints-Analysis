@@ -1,0 +1,29 @@
+actor=<Object '/Game/HyperAnimation/Maps/L_HyperUEFN_CMC_Test.L_HyperUEFN_CMC_Test:PersistentLevel.BP_HyperUEFN_PlayerCharacter_C_0' (0x0000022F9B6FC000) Class 'BP_HyperUEFN_PlayerCharacter_C'>
+SpringArm=<Object '/Game/HyperAnimation/Maps/L_HyperUEFN_CMC_Test.L_HyperUEFN_CMC_Test:PersistentLevel.BP_HyperUEFN_PlayerCharacter_C_0.SpringArm' (0x00000230018E1800) Class 'SpringArmComponent'>
+Camera=<Object '/Game/HyperAnimation/Maps/L_HyperUEFN_CMC_Test.L_HyperUEFN_CMC_Test:PersistentLevel.BP_HyperUEFN_PlayerCharacter_C_0.Camera' (0x000002303E67F000) Class 'CameraComponent'>
+SA.target_arm_length=300.0
+SA.socket_offset=<Struct 'Vector' (0x00000230018E1A98) {x: 0.000000, y: 50.000000, z: 100.000000}>
+SA.target_offset=<Struct 'Vector' (0x00000230018E1AB0) {x: 0.000000, y: 0.000000, z: 0.000000}>
+SA.use_pawn_control_rotation=True
+SA.inherit_pitch=True
+SA.inherit_yaw=True
+SA.inherit_roll=True
+SA.do_collision_test=True
+SA.enable_camera_lag=True
+SA.camera_lag_speed=10.0
+CAM.use_pawn_control_rotation=False
+CAM.field_of_view=90.0
+CAM.relative_rotation=<Struct 'Rotator' (0x000002303E67F198) {pitch: -10.000000, yaw: 0.000000, roll: 0.000000}>
+CAM.relative_location=<Struct 'Vector' (0x000002303E67F180) {x: 0.000000, y: 0.000000, z: 0.000000}>
+CHAR.use_controller_rotation_yaw=False
+CHAR.use_controller_rotation_pitch=False
+CHAR.use_controller_rotation_roll=False
+CMC.orient_rotation_to_movement=False
+CMC.use_controller_desired_rotation=False
+CMC.rotation_rate=<Struct 'Rotator' (0x0000023018A7B710) {pitch: 0.000000, yaw: 360.000000, roll: 0.000000}>
+CMC.max_walk_speed=600.0
+CMC.max_acceleration=2048.0
+CMC.braking_deceleration_walking=2048.0
+ERR Traceback (most recent call last):
+  File "<execute_python>", line 18, in <module>
+AttributeError: 'SpringArmComponent' object has no attribute 'get_relative_rotation'. Did you mean: 'set_relative_rotation'?

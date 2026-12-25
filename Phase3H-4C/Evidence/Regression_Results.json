@@ -1,0 +1,47 @@
+{
+ "mode": "diagnostics only; no new build/PIE after changes (none made)",
+ "items": [
+  {
+   "item": "Camera config audit",
+   "result": "SpringArm use_pawn_control_rotation=true; Camera=false; relative pitch -10; arm300 socket(0,50,100) target0; inherit pitch/yaw/roll=true; collision=true; lag=true 10",
+   "status": "VERIFIED"
+  },
+  {
+   "item": "Root rotation config",
+   "result": "Character useControllerRotationYaw/Pitch/Roll=false; CMC orient_rotation_to_movement=false; rotationRate yaw360; maxWalkSpeed600 maxAccel2048 braking2048",
+   "status": "VERIFIED; explains no follow turn; FIX NOT IMPLEMENTED"
+  },
+  {
+   "item": "Mouse look bug",
+   "result": "4B T05/T06 ControlYaw/Pitch responded; T06 reached clamp70; camera auto ground not reproduced; pitch sign/sensitivity not re-evaluated",
+   "status": "UNRESOLVED"
+  },
+  {
+   "item": "Strafe",
+   "result": "EHyperDirection only 4 cardinal; MovementDirectionBias nonexistent; RotationMode relies on ACF IsCharacterStrafing; no code change",
+   "status": "NOT IMPLEMENTED"
+  },
+  {
+   "item": "MovementDirectionBias",
+   "result": "no field found in current header; no change",
+   "status": "NOT IMPLEMENTED"
+  },
+  {
+   "item": "StrafeOffset curves",
+   "result": "not searched/implemented in this partial run",
+   "status": "UNRESOLVED"
+  },
+  {
+   "item": "Start/Stop slide diagnosis",
+   "result": "existing 4B samples show Start/Walk_Starts->Walk_Loops, Sprint_Starts->Sprint_Loops, Run_Stops; no CMC root motion measurement; no 4C fix",
+   "status": "UNRESOLVED"
+  },
+  {
+   "item": "Crouch from4B",
+   "result": "not successful; ACharacter bCanCrouch value not read",
+   "status": "UNRESOLVED"
+  }
+ ],
+ "build": "not run this phase",
+ "pie": "not run this phase; no source changes"
+}
