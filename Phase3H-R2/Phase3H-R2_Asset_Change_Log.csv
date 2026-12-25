@@ -1,0 +1,7 @@
+﻿asset_path,asset_type,change,before,after,reason,backup_or_rollback
+/Game/Blueprints/SandboxCharacter_CMC_ABP,Official AnimBlueprint,READ_ONLY,official full graph/functions,not modified; only BlueprintDslToolset Read exports,Phase3H-R2 export analysis only,n/a
+/Game/HyperAnimation/Animation/ABP_HyperUEFN_Player,Formal AnimBlueprint,UNCHANGED,Phase3G validated state,not read/modified beyond prior hash; no edit this phase,read-only export analysis; no compatibility implementation,n/a
+Candidate AnimBP,not created,NOT_CREATED,does not exist,does not exist,no implementation in Phase3H-R2 per task,n/a
+C++/ACF Runtime/Skeleton/Mesh/AnimSequence,various,UNCHANGED,existing,not modified,read-only task constraints,n/a
+/Game/HyperAnimation/Animation/CHT_PoseSearchDatabases_Dense_HyperUEFN and fallback=[],ChooserTable/ABP CDO,UNCHANGED,Phase3G validated,not modified,preserve Phase3G; no re-audit,n/a
+Docs/HyperAnimationSystem/Phase3H-R2/* and Evidence/*,Documentation/Export artifacts,NEW_THIS_PHASE,does not exist,reports + 68 function raw JSON/DSL exports + symbol/index logs,read-only analysis deliverables,delete Phase3H-R2 directory if rollback desired
