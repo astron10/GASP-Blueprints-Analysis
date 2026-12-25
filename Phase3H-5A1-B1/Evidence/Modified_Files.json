@@ -1,0 +1,16 @@
+{
+ "files": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "change": "added EHyperGASPMovementMode UENUM and static TryConvert declarations",
+   "before_sha256": "430453211B39564680BDA7589C8E3D6B81610A20C5A5D704FE4A2FE60202F865",
+   "after_sha256": "B29B2CD202C91DD01F407C8EE20830193620E382C6B8E32D314CC7781C9351A0"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "change": "appended TryConvertToGASPMovementMode/TryConvertGASPMovementModeToHyper definitions",
+   "before_sha256": "FE5D000138BA85645095A8E4913C579D3E9FD8A7307FFE4871FA2BAC4F1A9756",
+   "after_sha256": "4AEA4050DDD0EBBD9CBDD20F5F95255893ABBE30EB83308F217D60B8AF81DBD9"
+  }
+ ]
+}

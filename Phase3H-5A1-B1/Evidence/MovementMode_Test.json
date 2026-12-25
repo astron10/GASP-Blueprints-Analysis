@@ -1,0 +1,5 @@
+{
+ "method": "static contract tests compiled; runtime Python enum reflection verified names/values; Try function Python out parameter call not successfully converted",
+ "static_expected": "TryConvertToGASPMovementMode: OnGround true/OnGround; InAir true/InAir; None false (no out). TryConvertGASPMovementModeToHyper: OnGround true; InAir true; Sliding/Traversing/Ragdoll/Flying false",
+ "compile": "UBT_SUCCESS"
+}

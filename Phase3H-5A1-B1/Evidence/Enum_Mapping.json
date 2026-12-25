@@ -1,0 +1,29 @@
+{
+ "official_GASP": {
+  "ON_GROUND": 0,
+  "IN_AIR": 1,
+  "SLIDING": 2,
+  "TRAVERSING": 3,
+  "RAGDOLL": 4,
+  "FLYING": 5
+ },
+ "hyper_existing": {
+  "ON_GROUND": 0,
+  "IN_AIR": 1,
+  "NONE": 2
+ },
+ "to_GASP": {
+  "ON_GROUND": "ON_GROUND (true)",
+  "IN_AIR": "IN_AIR (true)",
+  "NONE": "UNRESOLVED (false)"
+ },
+ "to_Hyper": {
+  "ON_GROUND": "ON_GROUND (true)",
+  "IN_AIR": "IN_AIR (true)",
+  "SLIDING": "UNRESOLVED (false)",
+  "TRAVERSING": "UNRESOLVED (false)",
+  "RAGDOLL": "UNRESOLVED (false)",
+  "FLYING": "UNRESOLVED (false)"
+ },
+ "runtime_reflection": "Enum Python reflection confirmed 6 GASP members and 3 Hyper members; further Try function python invocation not validated in script; compile success verified."
+}

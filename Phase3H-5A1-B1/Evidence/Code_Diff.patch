@@ -1,0 +1,79 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-B1_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -1,4 +1,4 @@
+-// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
++﻿// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
+ 
+ #pragma once
+ 
+@@ -16,6 +16,18 @@
+ #include "AlphaBlend.h"
+ #include "HyperMotionMatchingAnimInstance.generated.h"
+ 
++/** Phase3H-5A1-B1: official GASP MovementMode vocabulary. Existing EHyperMMMovementMode is NOT modified. */
++UENUM(BlueprintType)
++enum class EHyperGASPMovementMode : uint8
++{
++	OnGround,
++	InAir,
++	Sliding,
++	Traversing,
++	Ragdoll,
++	Flying
++};
++
+ class UAnimationAsset;
+ class UBlendProfile;
+ 
+@@ -58,6 +70,12 @@
+ 
+ public:
+ 	UHyperMotionMatchingAnimInstance();
++	/** Contract mapping only; existing runtime MovementMode/Chooser behavior is untouched. */
++	UFUNCTION(BlueprintPure, Category = "HyperMM|MovementMode")
++	static bool TryConvertToGASPMovementMode(EHyperMMMovementMode InMode, EHyperGASPMovementMode& OutGaspMode);
++	/** Direct mappings verified: OnGround and InAir only. Others return false (UNRESOLVED). */
++	UFUNCTION(BlueprintPure, Category = "HyperMM|MovementMode")
++	static bool TryConvertGASPMovementModeToHyper(EHyperGASPMovementMode InMode, EHyperMMMovementMode& OutHyperMode);
+ 
+ 	virtual void NativeInitializeAnimation() override;
+ 	virtual void NativeBeginPlay() override;
+@@ -491,3 +509,4 @@
+ 	void RefreshMMTrajectory(float DeltaSeconds);
+ 	float GetYawDifferenceFromRoot() const;
+ };
++
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-B1_20261226_PreWork\HyperMotionMatchingAnimInstance.cpp
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp
+@@ -1,4 +1,4 @@
+-// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
++﻿// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
+ 
+ #include "Animation/HyperMotionMatchingAnimInstance.h"
+ 
+@@ -617,3 +617,25 @@
+ 	bInputCrouchHeld = bCrouch;
+ 	bInputJumpHeld = bJump;
+ }
++
++bool UHyperMotionMatchingAnimInstance::TryConvertToGASPMovementMode(EHyperMMMovementMode InMode, EHyperGASPMovementMode& OutGaspMode)
++{
++	// Only verified semantic one-to-one mappings succeed. Hyper None is not silently mapped to a GASP mode.
++	switch (InMode)
++	{
++	case EHyperMMMovementMode::OnGround: OutGaspMode = EHyperGASPMovementMode::OnGround; return true;
++	case EHyperMMMovementMode::InAir: OutGaspMode = EHyperGASPMovementMode::InAir; return true;
++	default: return false;
++	}
++}
++
++bool UHyperMotionMatchingAnimInstance::TryConvertGASPMovementModeToHyper(EHyperGASPMovementMode InMode, EHyperMMMovementMode& OutHyperMode)
++{
++	// Sliding/Traversing/Ragdoll/Flying have no verified ACF CMC equivalent: UNRESOLVED, not forced onto OnGround.
++	switch (InMode)
++	{
++	case EHyperGASPMovementMode::OnGround: OutHyperMode = EHyperMMMovementMode::OnGround; return true;
++	case EHyperGASPMovementMode::InAir: OutHyperMode = EHyperMMMovementMode::InAir; return true;
++	default: return false;
++	}
++}
