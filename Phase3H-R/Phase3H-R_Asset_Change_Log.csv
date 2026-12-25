@@ -1,0 +1,8 @@
+﻿asset_path,asset_type,change,before,after,reason,backup_or_rollback
+/Game/HyperAnimation/Animation/ABP_HyperUEFN_Player,AnimBlueprint formal,UNCHANGED,Phase3G validated 4-node MM graph; Dense Chooser copy retargeted; fallback=[]; sha256 4FBBC8AF2A6C11173E10DA07115A0FC12EC57BFDC40E7C14E80F1FEA319BE383,not modified in Phase3H-R; hash same; no candidate created,compatibility layer not implemented; do not corrupt formal asset,n/a
+/Game/HyperAnimation/Animation/ABP_HyperUEFN_Player_Phase3H_Candidate,AnimBlueprint candidate (recommended),NOT_CREATED,does not exist,does not exist; no fake empty functions/variables created,official missing interface actual implementations could not be extracted/implemented within Phase3H-R; user allows failure with formal asset retained,n/a
+/Game/HyperAnimation/Animation/CHT_PoseSearchDatabases_Dense_HyperUEFN,ChooserTable project copy,UNCHANGED,Phase3G context retargeted to ABP_HyperUEFN_Player_C,unchanged,preserve Phase3G,_backup/Phase3G_20261225_PreWork + docs
+/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense,Official CHT original,READ_ONLY,official original,unchanged,reference only,n/a
+/Game/Blueprints/SandboxCharacter_CMC_ABP,Official AnimBP reference,READ_ONLY,official full graphs/functions/variables,unchanged; graph names/functions/variables/enums inspected; no nodes modified,reference; official original must remain untouched,n/a
+Skeleton/Mesh/AnimSequence: UEFN 91-bone assets,Skeleton/Mesh/Animation,UNCHANGED,official UEFN assets,not modified; no Retarget/IK Retarget,constraint,n/a
+C++: HyperMotionMatchingAnimInstance / ACF Runtime,C++ source,UNCHANGED,existing parent/runtime,no edit; no build,constraint,n/a
