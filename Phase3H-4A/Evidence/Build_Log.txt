@@ -1,0 +1,1022 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" ProjectAEditor Win64 Development -Project="F:\Projects\UnrealEngine5\ProjectA\ProjectA.uproject" -WaitMutex -FromMsBuild
+Log file: C:\Users\protein\AppData\Local\UnrealBuildTool\Log.txt
+Determining max actions to execute in parallel (8 physical cores, 16 logical cores)
+  Executing up to 8 processes, one per physical core
+Creating makefile for ProjectAEditor (.uproject file is newer)
+UbaServer - Listening on 0.0.0.0:1345
+Warning: Plugin 'Fab' does not list plugin 'ToolsetRegistry' as a dependency, but module 'FabToolset' depends on module 'ToolsetRegistry'.
+UHT compiled-in object format Default
+UHT processed ProjectAEditor in 23.028181 seconds (2 generated files written)
+Building ProjectAEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\Games\EpicGames\UE_5.9\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 2022 14.44.35230 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from HyperMountSystem unity file: HyperMountableComponent.cpp, HyperMountComponent.cpp, HyperMountPointComponent.cpp, HyperMountSystem.cpp, HyperMountSystemFunctionLibrary.cpp, HyperRiderAIController.cpp, HyperRiderAnimInstance.cpp, HyperRiderComponent.cpp, HyperDismountActionAbility.cpp, HyperMountActionAbility.cpp
+[Adaptive Build] Excluded from HyperMusicManager unity file: HyperMusicComponent.cpp, HyperMusicManager.cpp, HyperMusicVolume.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperExecutionsSystem unity file: HyperExecutionCondition.cpp, HyperExecutionConditionsFragment.cpp, HyperExecutionsSystem.cpp, HyperExecutorComponent.cpp
+[Adaptive Build] Excluded from HyperCombatFramework unity file: HyperCombatFramework.cpp, HyperDeveloperSettings.cpp, HyperGameplayCueTags.cpp, HyperAdvancedHitAction.cpp, HyperAttackAction.cpp, HyperChooserAction.cpp, HyperComboAction.cpp, HyperDirectionalChooserAction.cpp, HyperDirectionalDodgeAction.cpp, HyperGliderAction.cpp, HyperHitAction.cpp, HyperHitReactionChooserAction.cpp, HyperInteractActionAbility.cpp, HyperShootAction.cpp, HyperSustainedChooserAction.cpp, HyperUseItemAction.cpp, HyperActor.cpp, HyperBaseInteractableActor.cpp, HyperCharacter.cpp, HyperDestructable.cpp, HyperKillVolume.cpp, HyperActivateDamageNotifyState.cpp, HyperActivateTrailNotifyState.cpp, HyperGoRagdollForDurationNotify.cpp, HyperGoRagdollNotify.cpp, HyperOverrideSpeedNotifyState.cpp, HyperPlayImpactFXNotify.cpp, HyperSlowAnimNotifyState.cpp, HyperAirCurrentBoostComponent.cpp, HyperBlockComponent.cpp, HyperDamageHandlerComponent.cpp, HyperDefenseStanceComponent.cpp, HyperEffectsManagerComponent.cpp, HyperFrontTracerComponent.cpp, HyperInteractableComponent.cpp, HyperInteractionComponent.cpp, HyperRagdollComponent.cpp, HyperRagdollMasterComponent.cpp, HyperEffectsConfigDataAsset.cpp, HyperHitEffectGameplayCue.cpp, HyperAnimsetFragment.cpp, HyperCharacterDataAsset.cpp, HyperCharacterFragment.cpp, HyperCharacterInitializerComponent.cpp, HyperComponentsFragment.cpp, HyperBaseDamageTypeCalculator.cpp, HyperCombatTypes.cpp, HyperDamageCalculation.cpp, HyperDamageType.cpp, HyperFunctionLibrary.cpp, HyperGameInstance.cpp, HyperGameMode.cpp, HyperGameState.cpp, HyperGASDamageCalculator.cpp, HyperPlayerController.cpp, HyperDamageWidget.cpp, HyperHealthBarWidget.cpp, HyperHUD.cpp, HyperHUDUserWidget.cpp, HyperReactionWidget.cpp, HyperAirCurrentVolume.cpp
+[Adaptive Build] Excluded from HyperInventorySystem unity file: HyperInventorySettings.cpp, HyperInventorySystem.cpp, HyperItemSystemFunctionLibrary.cpp, HyperItemTypes.cpp, Logging.cpp, HyperBowAnimInstance.cpp, HyperArmorSlotComponent.cpp, HyperCurrencyComponent.cpp, HyperEquipmentComponent.cpp, HyperInventoryComponent.cpp, HyperShootingComponent.cpp, HyperStorageComponent.cpp, HyperItemUsedGameplayCue.cpp, HyperAccessoryActor.cpp, HyperEquippableActor.cpp, HyperGliderActor.cpp, HyperItemActor.cpp, HyperMeleeWeaponActor.cpp, HyperProjectileActor.cpp, HyperRangedWeaponActor.cpp, HyperWeaponActor.cpp, HyperAccessory.cpp, HyperArmor.cpp, HyperConsumable.cpp, HyperEquippableItem.cpp, HyperGatherableDataAsset.cpp, HyperGatherableSpawner.cpp, HyperGliderItem.cpp, HyperItem.cpp, HyperItemFragment.cpp, HyperMaterial.cpp, HyperMeleeWeapon.cpp, HyperPickup.cpp, HyperProjectile.cpp, HyperQuestItem.cpp, HyperRangedWeapon.cpp, HyperWeapon.cpp, HyperWorldItem.cpp
+[Adaptive Build] Excluded from HyperAIFramework unity file: HyperActionCondition.cpp, HyperAIController.cpp, HyperAIFramework.cpp, HyperAIManagerSubsystem.cpp, HyperAITypes.cpp, HyperBaseAIController.cpp, HyperCombatBehaviorDataAsset.cpp, HyperSmartObjectsTags.cpp, HyperSplinePath.cpp, HyperTask.cpp, HyperTimeBlueprintLibrary.cpp, Logging.cpp, HyperCheckActionsBTService.cpp, HyperCheckRoutineBTService.cpp, HyperUpdateCombatBTService.cpp, HyperUpdatePatrolBTService.cpp, HyperUpdateStateBTService.cpp, HyperBaseCommand.cpp, HyperFollowMeCommand.cpp, HyperGoThereCommand.cpp, HyperAIManagerComponent.cpp, HyperAIPatrolComponent.cpp, HyperAIRoutineComponent.cpp, HyperAIWavesMasterComponent.cpp, HyperBaseGroupComponent.cpp, HyperCombatBehaviourComponent.cpp, HyperCommandsManagerComponent.cpp, HyperCompanionGroupAIComponent.cpp, HyperGroupAIComponent.cpp, HyperSplineFollowerComponent.cpp, HyperThreatManagerComponent.cpp, HyperAIControllerFragment.cpp, HyperAIRoutineDataAsset.cpp, HyperAIStateFragment.cpp, HyperBaseCombatBehaviorDataAsset.cpp, HyperCombatBehaviourFragment.cpp, HyperAIGroupSpawner.cpp, HyperAIWaveMaster.cpp, HyperCompanionsPlayerController.cpp, HyperGroupAgentInterface.cpp, HyperGroupAIController.cpp, HyperVolumeAIGroupSpawner.cpp, HyperFollowSplinePathTask.cpp, HyperInteractSmartObjectsTask.cpp, HyperPatrolSplinePathTask.cpp, HyperRandomPatrolAroundPointTask.cpp
+[Adaptive Build] Excluded from HyperCinematicCameraManager unity file: CCMGameplayTags.cpp, CCMCameraFaderComponent.cpp, CCMCameraFunctionLibrary.cpp, CCMCameraSplineComponent.cpp, CCMFadeableActorComponent.cpp, CCMLookAtPointComponent.cpp, CCMPlayerCameraManager.cpp, CCMSequenceNotifyState.cpp, CCMStartSequenceNotify.cpp, HyperCameraPointComponent.cpp, HyperCinematicCameraManager.cpp
+[Adaptive Build] Excluded from HyperAdvancedRPGSystem unity file: ARSFunctionLibrary.cpp, ARSGenerationRulesDataAsset.cpp, ARSLevelingSystemDataAsset.cpp, ARSStatisticsComponent.cpp, ARSTypes.cpp, HyperAdvancedRPGSystem.cpp, HyperAttributeExecutionCalculation.cpp, HyperGASStatisticsComponent.cpp, HyperLegacyStatisticsComponent.cpp, HyperStatisticExecutionCalculation.cpp
+[Adaptive Build] Excluded from HyperCollisionsManager unity file: ACMActivateCollisionANS.cpp, ACMActivateDamageAbilityTask.cpp, ACMCollisionManagerComponent.cpp, ACMCollisionsFunctionLibrary.cpp, ACMCollisionsMasterComponent.cpp, ACMDamageActor.cpp, ACMEffectsDispatcherComponent.cpp, ACMImpactsFXDataAsset.cpp, ACMTypes.cpp, HyperCollisionsManager.cpp, Logging.cpp, HyperImpactGameplayCue.cpp
+[Adaptive Build] Excluded from HyperTargetingSystem unity file: ATSAITargetComponent.cpp, ATSBaseTargetComponent.cpp, ATSTargetableInterface.cpp, ATSTargetingComponent.cpp, ATSTargetingFilter.cpp, ATSTargetingFunctionLibrary.cpp, ATSTargetPointComponent.cpp, HyperTargetingSystem.cpp
+[Adaptive Build] Excluded from HyperCraftingSystem unity file: HyperBuildableComponent.cpp, HyperCraftingComponent.cpp, HyperCraftingFunctionLibrary.cpp, HyperCraftingSystem.cpp, HyperCraftRecipeDataAsset.cpp, HyperItemsManagerComponent.cpp, HyperProceduralStorageComponent.cpp, HyperStorage.cpp, HyperVendorComponent.cpp
+[Adaptive Build] Excluded from HyperBossAIFramework unity file: HyperBossAIFramework.cpp, AnimNotifyState_BossFrameWindow.cpp, AttackGraphDataAsset.cpp, BossAnalyzerSystem.cpp, BossBlackboardProxy.cpp, BossBrainComponent.cpp, BossChainGenerator.cpp, BossCombatComponent.cpp, BossConfigDataAsset.cpp, BossDataProviderComponent.cpp, BossDebugComponent.cpp, BossDecisionSubsystem.cpp, BossEventRouter.cpp, BossEventSubsystem.cpp, BossExecutionBridge.cpp, BossFrameMatrixSystem.cpp, BossHitReactionComponent.cpp, BossHyperArmorComponent.cpp, BossIntentPlanner.cpp, BossMemorySystem.cpp, BossMontageComponent.cpp, BossMovementComponent.cpp, BossPhaseDataAsset.cpp, BossPressureModel.cpp, BossRhythmSystem.cpp, BossUtilityEvaluator.cpp, BTService_BossUpdateContext.cpp, BTTask_BossEvaluateIntent.cpp, BTTask_BossExecuteAbility.cpp, BTTask_BossGenerateChain.cpp, HyperBossAIController.cpp, HyperEnemyCharacter.cpp
+[Adaptive Build] Excluded from HyperCombinedAnimationsSystem unity file: CASAnimCondition.cpp, CASAnimMasterComponent.cpp, CASAnimSlaveComponent.cpp, CASTypes.cpp, HyperCombinedAnimationsDataAsset.cpp, HyperCombinedAnimationsSystem.cpp, HyperCombinedAnimComponent.cpp, HyperCombinedAnimMasterComponent.cpp, HyperCombinedAnimSlaveComponent.cpp
+[Adaptive Build] Excluded from HyperCoreInterfaces unity file: HyperCoreInterfaces.cpp, Logging.cpp, HyperEntityInterface.cpp, HyperInteractableInterface.cpp
+[Adaptive Build] Excluded from HyperSpellActions unity file: HyperBuffAction.cpp, HyperCureAction.cpp, HyperSpellActions.cpp, HyperSpellProjectileAction.cpp, HyperSummonAction.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperGraphSystemRuntime unity file: HyperAction.cpp, HyperCondition.cpp, HyperGraph.cpp, HyperGraphEdge.cpp, HyperGraphNode.cpp, HyperGraphSystemRuntime.cpp, HyperGraphTypes.cpp
+[Adaptive Build] Excluded from HyperStateMachineEditor unity file: ASMFSMFactory.cpp, HyperStateMachineEditor.cpp
+[Adaptive Build] Excluded from HyperQuestSystemEditor unity file: AQSQuestFactory.cpp, HyperQuestSystemEditor.cpp
+[Adaptive Build] Excluded from HyperQuestSystem unity file: AQSQuestFunctionLibrary.cpp, AQSQuestManagerComponent.cpp, AQSQuestObjective.cpp, AQSQuestTargetComponent.cpp, AQSQuestTrigger.cpp, AQSTypes.cpp, HyperQuestSystem.cpp, AQSBaseNode.cpp, AQSEdge.cpp, AQSFinishQuestNode.cpp, AQSObjectiveNode.cpp, AQSQuest.cpp, AQSQuestFailedNode.cpp, AQSQuestSuccededNode.cpp, AQSStartQuestNode.cpp
+[Adaptive Build] Excluded from HyperStateMachine unity file: ASMBaseFSMState.cpp, ASMFSMComponent.cpp, ASMFSMFunctionLibrary.cpp, ASMNestedFSMState.cpp, HyperStateMachine.cpp, ASMStartFSMNode.cpp, ASMStateMachine.cpp, ASMStateNode.cpp, ASMTransition.cpp
+[Adaptive Build] Excluded from HyperComboGraphEditor unity file: HyperComboGraphEditor.cpp, HyperComboGraphFactory.cpp, RerouteNodeDetailsCustomization.cpp
+[Adaptive Build] Excluded from HyperDialogueSystem unity file: ADSAIDialoguePartecipantComponent.cpp, ADSAITextToSpeech.cpp, ADSBaseDialoguePartecipantComponent.cpp, ADSCameraConfigDataAsset.cpp, ADSDialogueDeveloperSettings.cpp, ADSDialogueFunctionLibrary.cpp, ADSDialogueMasterComponent.cpp, ADSDialoguePartecipantComponent.cpp, ADSDialogueSubsystem.cpp, ADSDialogueWidgetInterface.cpp, ADSMetahumanLipSync.cpp, ADSTypes.cpp, ADSVoiceConfigDataAsset.cpp, HyperDialogueSystem.cpp, ADSAIProviderManager.cpp, ADSOpenAIProvider.cpp, ADSDialogue.cpp, ADSDialogueNode.cpp, ADSDialogueResponseNode.cpp, ADSGraphEdge.cpp, ADSGraphNode.cpp, ADSStartDialogueNode.cpp, ADSWorldDialogue.cpp
+[Adaptive Build] Excluded from HyperVehicleSystem unity file: HyperBoatVehiclePawn.cpp, HyperFlyComponent.cpp, HyperFlyingVehicle.cpp, HyperVehicleSystem.cpp, HyperWaterVehicleComponent.cpp, HyperWheeledVehiclePawn.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperSaveSystem unity file: ALSFunctionLibrary.cpp, ALSLoadAndSaveComponent.cpp, ALSLoadAndSaveSubsystem.cpp, ALSLoadTask.cpp, ALSSavableInterface.cpp, ALSSaveGame.cpp, ALSSaveGameSettings.cpp, ALSSaveInfo.cpp, ALSSaveTask.cpp, ALSSaveTypes.cpp, HyperSaveSystem.cpp
+[Adaptive Build] Excluded from HyperStatusEffectSystem unity file: HyperStatusEffectSystem.cpp, HyperStatusTypes.cpp, HyperStatusEffectManagerComponent.cpp, HyperBaseStatusEffect.cpp, HyperDamageOverTimeStatusEffect.cpp, HyperForDurationStatusEffect.cpp, HyperInstantStatusEffect.cpp
+[Adaptive Build] Excluded from HyperActionsSystem unity file: HyperAbilitySet.cpp, HyperAbilitySystemGlobals.cpp, HyperActionsFunctionLibrary.cpp, HyperActionsSystem.cpp, HyperGameplayAbility.cpp, HyperInputConfigDataAsset.cpp, HyperActionAbility.cpp, HyperActionsSet.cpp, HyperSustainedAction.cpp, HyperNotifyAction.cpp, HyperNotifyExitAction.cpp, HyperNotifyFX.cpp, HyperAbilitySystemComponent.cpp, HyperInputComponent.cpp, HyperDefaultCooldownGE.cpp, HyperGameplayTags.cpp
+[Adaptive Build] Excluded from HyperUnitsSystem unity file: HyperAssaultPoint.cpp, HyperConqueringComponent.cpp, HyperConqueringElementComponent.cpp, HyperConquestFunctionLibrary.cpp, HyperUnitsComponent.cpp, HyperUnitsSystem.cpp, HyperUnitTypes.cpp, Logging.cpp, HyperDialogueFragment.cpp
+[Adaptive Build] Excluded from HyperEditorExtensions unity file: HCFEditorStyle.cpp, HyperAssetAction.cpp, HyperAssetCreatorDataAsset.cpp, HyperEditorExtensions.cpp, HyperEditorSettings.cpp, HyperEditorSubsystem.cpp, HyperEditorTypes.cpp, HyperPlacementDataAsset.cpp, HyperSkillsLibrary.cpp, Logging.cpp, HyperAssetAction_AssetAction.cpp, HyperAssetAction_AssetFactory.cpp, FAssetTypeActions_AssetCreatorBase.cpp, HyperActorFactory.cpp, HyperAssetActionFactory.cpp, HyperAssetCreatorClassPicker.cpp, HyperAssetFactory.cpp, HyperBaseFactory.cpp, HyperDataAssetFactory.cpp
+[Adaptive Build] Excluded from HyperEditor unity file: AnimGraphNode_HyperBlendByMask.cpp, AnimGraphNode_HyperBlendPosesByGameplayTag.cpp, HyperDataAssetCreatorInfoHolder.cpp, HyperEditor.cpp, HyperEditorCommands.cpp, HyperEditorFunctionLibrary.cpp, HyperEditorStyle.cpp, Hyper_LookAtTarget.cpp
+[Adaptive Build] Excluded from HyperMapsEditor unity file: AMSMapEditorCommands.cpp, AMSMapEditorStyle.cpp, AMSMapsEditorSubsystem.cpp, HyperMapsEditor.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperMapsSystem unity file: AMSActorMarker.cpp, AMSDeveloperSettings.cpp, AMSDiscoverComponent.cpp, AMSMapArea.cpp, AMSMapLocation.cpp, AMSMapMarkerComponent.cpp, AMSMapSubsystem.cpp, AMSMapWidget.cpp, AMSMarkersConfigDataAsset.cpp, AMSMarkerWidget.cpp, AMSTypes.cpp, HyperMapsSystem.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperUITools unity file: AUTDeveloperSettings.cpp, AUTGameUserSettings.cpp, AUTThemeDataAsset.cpp, AUTTypes.cpp, AUTTypeWriteTextBlock.cpp, AUTUIFunctionLibrary.cpp, HyperUITools.cpp, AUTBorder.cpp, AUTRadialMenu.cpp, AUTRichTextBlock.cpp, AUTTextBlock.cpp, AUTVideoPlayer.cpp
+[Adaptive Build] Excluded from HyperMoralitySystem unity file: HyperMoralityComponent.cpp, HyperMoralitySystem.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperDialogueSystemEditor unity file: ADSDialogueFactory.cpp, ADSEditorSubsystem.cpp, ADSGraphEditorStyle.cpp, ADSGraphNodeDetailCustomization.cpp, ADSWorldDialogueFactory.cpp, HyperDialogueSystemEditor.cpp
+[Adaptive Build] Excluded from HyperUINavigationSystem unity file: ANSCharacterCaptureComponent.cpp, ANSHorizontalNavBox.cpp, ANSNavbarFunctionLibrary.cpp, ANSNavbarWidget.cpp, ANSNavPageWidget.cpp, ANSNavPopUpWidget.cpp, ANSNavWidget.cpp, ANSRadialMenu.cpp, ANSScrollBox.cpp, ANSTypes.cpp, ANSUINavigationTags.cpp, ANSUIPlayerSubsystem.cpp, ANSUIWidgetRegistryDataAsset.cpp, ANSWidgetInteractionComponent.cpp, ANSWidgetSwitcher.cpp, HyperUINavigationSystem.cpp
+[Adaptive Build] Excluded from HyperGASEditor unity file: HyperGASCommands.cpp, HyperGASEditor.cpp, HyperGASEditorSubsystem.cpp
+[Adaptive Build] Excluded from HyperLoadingScreen unity file: ALSLoadingScreenSettings.cpp, ALSLoadingScreensSubsystem.cpp, HyperLoadingScreen.cpp
+[Adaptive Build] Excluded from HyperCheatManager unity file: HyperCheatManager.cpp, HyperCheatManagerModule.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperComboGraph unity file: HyperComboAIAttackAction.cpp, HyperComboAttackAction.cpp, HyperComboComponent.cpp, HyperComboGraphModule.cpp, HyperInputBufferNotifyState.cpp, HyperBaseComboNode.cpp, HyperComboGraph.cpp, HyperComboNode.cpp, HyperRerouteNode.cpp, HyperStartComboNode.cpp, HyperTransition.cpp
+[Adaptive Build] Excluded from HyperAttributeGraphEditor unity file: HyperAttributeGraphEditorModule.cpp, HyperAttributeGraphPanelPinFactoryGroup.cpp
+[Adaptive Build] Excluded from HyperAttributeEditor unity file: HyperAttributeCustomization.cpp, HyperAttributeEditorModule.cpp, HyperAttributePalette.cpp, HyperAttributeStrUtils.cpp, HyperAttributeTableRow.cpp, HyperAttributeUtils.cpp, HyperAttributeWrapper.cpp, SHyperAttributeGraphPin.cpp, SHyperAttributePicker.cpp, SHyperAttributeView.cpp, SHyperAttributeWidget.cpp
+[Adaptive Build] Excluded from HyperGASRuntime unity file: ARSLevelingComponent.cpp, HyperAttributesConfigDataAsset.cpp, HyperAttributeSet.cpp, HyperBaseAttributeSet.cpp, HyperBaseGenerationRulesGE.cpp, HyperDifficultyManagerComponent.cpp, HyperGASAttributesComponent.cpp, HyperGASDeveloperSettings.cpp, HyperGASRuntime.cpp, HyperGASTypes.cpp, HyperPrimaryAttributeSet.cpp, HyperRPGFunctionLibrary.cpp, HyperRPGTypes.cpp, HyperStatisticsSet.cpp, Logging.cpp, HyperGASProgressBar.cpp
+[Adaptive Build] Excluded from HyperSkillTree unity file: HyperBaseSkill.cpp, HyperSkillNodeWidget.cpp, HyperSkillTree.cpp, HyperSkillTreeComponent.cpp, HyperSkillTreeConnectionsWidget.cpp, HyperSkillTreeWidget.cpp, HyperSkillTypes.cpp, HyperBaseSkillNode.cpp, HyperSkillNode.cpp, HyperSkillTransition.cpp, HyperSkillTreeGraph.cpp, HyperStartSkillNode.cpp
+[Adaptive Build] Excluded from HyperSkillTreeEditor unity file: HyperSkillTreeEditor.cpp, HyperSkillTreeFactory.cpp
+[Adaptive Build] Excluded from HyperTeams unity file: HyperTeamManagerSubsystem.cpp, HyperTeams.cpp, HyperTeamsConfigDataAsset.cpp, HyperTeamComponent.cpp, HyperTeamManagerComponent.cpp
+[Adaptive Build] Excluded from HyperSaveSystemEditor unity file: HyperSaveSystemEditor.cpp, SALSSaveSlotPicker.cpp
+[Adaptive Build] Excluded from HyperBuildingSystem unity file: HyperBaseBuildable.cpp, HyperBuildableEntityComponent.cpp, HyperBuildableInterface.cpp, HyperBuildingManagerComponent.cpp, HyperBuildingSnapComponent.cpp, HyperBuildingSnapPointComponent.cpp, HyperBuildingSystem.cpp, Logging.cpp
+[Adaptive Build] Excluded from HyperCharacterController unity file: HyperCCFunctionLibrary.cpp, HyperCharacterController.cpp, HyperClimbingActionAbility.cpp, HyperClimbingMontageDataAsset.cpp, HyperFreeClimbJumpAction.cpp, HyperGripPointComponent.cpp, HyperLadder.cpp, HyperLedgeClimbingComponent.cpp, HyperTopDownControllerComponent.cpp, HyperVaultComponent.cpp, Logging.cpp, AnimNode_HyperBlendByMask.cpp, AnimNode_HyperBlendPosesByGameplayTag.cpp, AnimNode_HyperLookAtTarget.cpp, HyperAnimInstance.cpp, HyperAnimLayer.cpp, HyperAnimsetDataAsset.cpp, HyperAnimTypes.cpp, HyperBlendMaskOverlayLayer.cpp, HyperBoneBlendMask.cpp, HyperClimbingLayer.cpp, HyperIKLayer.cpp, HyperMotionMatchingAnimInstance.cpp, HyperMotionMatchingComponent.cpp, HyperMotionMatchingEditorLibrary.cpp, HyperMovesetLayer.cpp, HyperOverlayLayer.cpp, HyperRiderLayer.cpp, HyperSetFeetIKEnabledNotify.cpp, HyperSetHandsIKEnabledNotify.cpp, HyperTraversalLayer.cpp, HyperCharacterMovementComponent.cpp, HyperClimbingComponent.cpp, HyperLadderComponent.cpp, HyperQuadrupedMovementComponent.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 787 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 95.68 GB physical, 49.53 GB/110.18 GB committed
+  UBA Storage capacity 40 GB
+[1/787] Compile Resource [x64] Default.rc2
+[2/787] Compile Resource [x64] Default.rc2
+[3/787] Compile Resource [x64] Default.rc2
+[4/787] Compile Resource [x64] Default.rc2
+[5/787] Compile Resource [x64] Default.rc2
+[6/787] Compile Resource [x64] Default.rc2
+[7/787] Compile Resource [x64] Default.rc2
+[8/787] Compile Resource [x64] Default.rc2
+[9/787] Compile Resource [x64] Default.rc2
+[10/787] Compile Resource [x64] Default.rc2
+[11/787] Compile Resource [x64] Default.rc2
+[12/787] Compile Resource [x64] Default.rc2
+[13/787] Compile Resource [x64] Default.rc2
+[14/787] Compile Resource [x64] Default.rc2
+[15/787] Compile Resource [x64] Default.rc2
+[16/787] Compile Resource [x64] Default.rc2
+[17/787] Compile Resource [x64] Default.rc2
+[18/787] Compile Resource [x64] Default.rc2
+[19/787] Compile Resource [x64] Default.rc2
+[20/787] Compile Resource [x64] Default.rc2
+[21/787] Compile Resource [x64] Default.rc2
+[22/787] Compile Resource [x64] Default.rc2
+[23/787] Compile Resource [x64] Default.rc2
+[24/787] Compile Resource [x64] Default.rc2
+[25/787] Compile Resource [x64] Default.rc2
+[26/787] Compile Resource [x64] Default.rc2
+[27/787] Compile Resource [x64] Default.rc2
+[28/787] Compile Resource [x64] Default.rc2
+[29/787] Compile Resource [x64] Default.rc2
+[30/787] Compile Resource [x64] Default.rc2
+[31/787] Compile Resource [x64] Default.rc2
+[32/787] Compile Resource [x64] Default.rc2
+[33/787] Compile Resource [x64] Default.rc2
+[34/787] Compile Resource [x64] Default.rc2
+[35/787] Compile Resource [x64] Default.rc2
+[36/787] Compile Resource [x64] Default.rc2
+[37/787] Compile Resource [x64] Default.rc2
+[38/787] Compile Resource [x64] Default.rc2
+[39/787] Compile Resource [x64] Default.rc2
+[40/787] Compile Resource [x64] Default.rc2
+[41/787] Compile Resource [x64] Default.rc2
+[42/787] Compile Resource [x64] Default.rc2
+[43/787] Compile Resource [x64] Default.rc2
+[44/787] Compile Resource [x64] Default.rc2
+[45/787] Compile Resource [x64] Default.rc2
+[46/787] Compile Resource [x64] Default.rc2
+[47/787] Compile Resource [x64] Default.rc2
+[48/787] Compile Resource [x64] Default.rc2
+[49/787] Compile Resource [x64] Default.rc2
+[50/787] Compile Resource [x64] Default.rc2
+[51/787] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp
+[52/787] Compile [x64] HyperAbilitySystemGlobals.cpp
+[53/787] Compile [x64] HyperAbilitySet.cpp
+[54/787] Compile [x64] HyperActionsSet.cpp
+[55/787] Compile [x64] HyperDefaultCooldownGE.cpp
+[56/787] Compile [x64] HyperActionsSystem.cpp
+[57/787] Compile [x64] HyperActionsFunctionLibrary.cpp
+[58/787] Compile [x64] HyperAbilitySystemComponent.cpp
+[59/787] Compile [x64] HyperActionAbility.cpp
+[60/787] Compile [x64] HyperGameplayTags.cpp
+[61/787] Compile [x64] HyperGameplayAbility.cpp
+[62/787] Compile [x64] HyperInputConfigDataAsset.cpp
+[63/787] Compile [x64] HyperNotifyExitAction.cpp
+[64/787] Compile [x64] HyperNotifyAction.cpp
+[65/787] Compile [x64] HyperCoreInterfaces.cpp
+[66/787] Compile [x64] HyperNotifyFX.cpp
+[67/787] Compile [x64] HyperInputComponent.cpp
+[68/787] Compile [x64] HyperSustainedAction.cpp
+[69/787] Compile [x64] HyperEntityInterface.cpp
+[70/787] Compile [x64] Logging.cpp
+[71/787] Compile [x64] HyperInteractableInterface.cpp
+[72/787] Compile [x64] Module.HyperCoreInterfaces.cpp
+[73/787] Link [x64] UnrealEditor-HyperCoreInterfaces.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCoreInterfaces/UnrealEditor-HyperCoreInterfaces.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCoreInterfaces/UnrealEditor-HyperCoreInterfaces.exp
+[74/787] Compile [x64] Module.HyperActionsSystem.cpp
+[75/787] Link [x64] UnrealEditor-HyperActionsSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperActionsSystem/UnrealEditor-HyperActionsSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperActionsSystem/UnrealEditor-HyperActionsSystem.exp
+[76/787] Link [x64] UnrealEditor-HyperCoreInterfaces.dll
+[77/787] Compile [x64] ARSGenerationRulesDataAsset.cpp
+[78/787] Compile [x64] ARSLevelingSystemDataAsset.cpp
+[79/787] Compile [x64] ARSFunctionLibrary.cpp
+[80/787] Compile [x64] ARSTypes.cpp
+[81/787] Compile [x64] HyperAdvancedRPGSystem.cpp
+[82/787] Compile [x64] ARSStatisticsComponent.cpp
+[83/787] Compile [x64] HyperAttributeExecutionCalculation.cpp
+[84/787] Compile [x64] ARSLevelingComponent.cpp
+[85/787] Compile [x64] HyperAttributesConfigDataAsset.cpp
+[86/787] Compile [x64] HyperGASStatisticsComponent.cpp
+[87/787] Compile [x64] HyperStatisticExecutionCalculation.cpp
+[88/787] Compile [x64] HyperLegacyStatisticsComponent.cpp
+[89/787] Compile [x64] Module.HyperAdvancedRPGSystem.cpp
+[90/787] Link [x64] UnrealEditor-HyperAdvancedRPGSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAdvancedRPGSystem/UnrealEditor-HyperAdvancedRPGSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAdvancedRPGSystem/UnrealEditor-HyperAdvancedRPGSystem.exp
+[91/787] Compile [x64] HyperAttributeSet.cpp
+[92/787] Compile [x64] HyperDifficultyManagerComponent.cpp
+[93/787] Compile [x64] HyperGASDeveloperSettings.cpp
+[94/787] Compile [x64] HyperBaseAttributeSet.cpp
+[95/787] Compile [x64] HyperBaseGenerationRulesGE.cpp
+[96/787] Compile [x64] HyperGASRuntime.cpp
+[97/787] Compile [x64] HyperGASAttributesComponent.cpp
+[98/787] Compile [x64] HyperGASTypes.cpp
+[99/787] Compile [x64] HyperGASProgressBar.cpp
+[100/787] Compile [x64] Logging.cpp
+[101/787] Compile [x64] HyperPrimaryAttributeSet.cpp
+[102/787] Compile [x64] HyperRPGTypes.cpp
+[103/787] Compile [x64] HyperRPGFunctionLibrary.cpp
+[104/787] Compile [x64] HyperStatisticsSet.cpp
+[105/787] Compile [x64] HyperAirCurrentBoostComponent.cpp
+[106/787] Compile [x64] Module.HyperGASRuntime.cpp
+[107/787] Link [x64] UnrealEditor-HyperGASRuntime.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGASRuntime/UnrealEditor-HyperGASRuntime.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGASRuntime/UnrealEditor-HyperGASRuntime.exp
+[108/787] Compile [x64] HyperActivateDamageNotifyState.cpp
+[109/787] Link [x64] UnrealEditor-HyperAdvancedRPGSystem.dll
+[110/787] Link [x64] UnrealEditor-HyperGASRuntime.dll
+[111/787] Compile [x64] HyperAirCurrentVolume.cpp
+[112/787] Compile [x64] HyperActivateTrailNotifyState.cpp
+[113/787] Compile [x64] HyperAnimsetFragment.cpp
+[114/787] Compile [x64] HyperAdvancedHitAction.cpp
+[115/787] Compile [x64] HyperActor.cpp
+[116/787] Compile [x64] HyperCharacterFragment.cpp
+[117/787] Compile [x64] HyperBaseDamageTypeCalculator.cpp
+[118/787] Compile [x64] HyperAttackAction.cpp
+[119/787] Compile [x64] HyperBaseInteractableActor.cpp
+[120/787] Compile [x64] HyperBlockComponent.cpp
+[121/787] Compile [x64] HyperCharacterDataAsset.cpp
+[122/787] Compile [x64] HyperComponentsFragment.cpp
+[123/787] Compile [x64] HyperCharacter.cpp
+[124/787] Compile [x64] HyperCharacterInitializerComponent.cpp
+[125/787] Compile [x64] HyperCombatFramework.cpp
+[126/787] Compile [x64] HyperCombatTypes.cpp
+[127/787] Compile [x64] HyperChooserAction.cpp
+[128/787] Compile [x64] HyperComboAction.cpp
+[129/787] Compile [x64] HyperDamageCalculation.cpp
+[130/787] Compile [x64] HyperDamageType.cpp
+[131/787] Compile [x64] HyperDamageHandlerComponent.cpp
+[132/787] Compile [x64] HyperDamageWidget.cpp
+[133/787] Compile [x64] HyperDeveloperSettings.cpp
+[134/787] Compile [x64] HyperDefenseStanceComponent.cpp
+[135/787] Compile [x64] HyperDirectionalChooserAction.cpp
+[136/787] Compile [x64] HyperEffectsConfigDataAsset.cpp
+[137/787] Compile [x64] HyperDirectionalDodgeAction.cpp
+[138/787] Compile [x64] HyperFrontTracerComponent.cpp
+[139/787] Compile [x64] HyperEffectsManagerComponent.cpp
+[140/787] Compile [x64] HyperGASDamageCalculator.cpp
+[141/787] Compile [x64] HyperGameInstance.cpp
+[142/787] Compile [x64] HyperGameplayCueTags.cpp
+[143/787] Compile [x64] HyperFunctionLibrary.cpp
+[144/787] Compile [x64] HyperDestructable.cpp
+[145/787] Compile [x64] HyperGameState.cpp
+[146/787] Compile [x64] HyperGameMode.cpp
+[147/787] Compile [x64] HyperHUD.cpp
+[148/787] Compile [x64] HyperHealthBarWidget.cpp
+[149/787] Compile [x64] HyperGoRagdollForDurationNotify.cpp
+[150/787] Compile [x64] HyperGoRagdollNotify.cpp
+[151/787] Compile [x64] HyperGliderAction.cpp
+[152/787] Compile [x64] HyperHUDUserWidget.cpp
+[153/787] Compile [x64] HyperHitEffectGameplayCue.cpp
+[154/787] Compile [x64] HyperHitAction.cpp
+[155/787] Compile [x64] HyperInteractActionAbility.cpp
+[156/787] Compile [x64] HyperHitReactionChooserAction.cpp
+[157/787] Compile [x64] HyperInteractableComponent.cpp
+[158/787] Compile [x64] HyperInteractionComponent.cpp
+[159/787] Compile [x64] HyperKillVolume.cpp
+[160/787] Compile [x64] HyperOverrideSpeedNotifyState.cpp
+[161/787] Compile [x64] HyperPlayImpactFXNotify.cpp
+[162/787] Compile [x64] HyperReactionWidget.cpp
+[163/787] Compile [x64] HyperSlowAnimNotifyState.cpp
+[164/787] Compile [x64] HyperPlayerController.cpp
+[165/787] Compile [x64] HyperRagdollComponent.cpp
+[166/787] Compile [x64] HyperRagdollMasterComponent.cpp
+[167/787] Compile [x64] HyperShootAction.cpp
+[168/787] Compile [x64] HyperSustainedChooserAction.cpp
+[169/787] Compile [x64] HyperUseItemAction.cpp
+[170/787] Compile [x64] HyperAIManagerSubsystem.cpp
+[171/787] Compile [x64] HyperAIControllerFragment.cpp
+[172/787] Compile [x64] HyperAIFramework.cpp
+[173/787] Compile [x64] HyperAIManagerComponent.cpp
+[174/787] Compile [x64] HyperAIGroupSpawner.cpp
+[175/787] Compile [x64] HyperAIController.cpp
+[176/787] Compile [x64] Module.HyperCombatFramework.cpp
+[177/787] Link [x64] UnrealEditor-HyperCombatFramework.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCombatFramework/UnrealEditor-HyperCombatFramework.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCombatFramework/UnrealEditor-HyperCombatFramework.exp
+[178/787] Compile [x64] HyperAIRoutineDataAsset.cpp
+[179/787] Compile [x64] HyperAIRoutineComponent.cpp
+[180/787] Compile [x64] HyperAIPatrolComponent.cpp
+[181/787] Compile [x64] HyperAIStateFragment.cpp
+[182/787] Compile [x64] HyperBaseAIController.cpp
+[183/787] Compile [x64] HyperAITypes.cpp
+[184/787] Compile [x64] HyperAIWaveMaster.cpp
+[185/787] Compile [x64] HyperAIWavesMasterComponent.cpp
+[186/787] Compile [x64] HyperActionCondition.cpp
+[187/787] Compile [x64] HyperBaseCombatBehaviorDataAsset.cpp
+[188/787] Compile [x64] HyperBaseCommand.cpp
+[189/787] Compile [x64] HyperBaseGroupComponent.cpp
+[190/787] Compile [x64] HyperCheckActionsBTService.cpp
+[191/787] Compile [x64] HyperCheckRoutineBTService.cpp
+[192/787] Compile [x64] HyperCombatBehaviorDataAsset.cpp
+[193/787] Compile [x64] HyperCombatBehaviourComponent.cpp
+[194/787] Compile [x64] HyperCombatBehaviourFragment.cpp
+[195/787] Compile [x64] HyperCommandsManagerComponent.cpp
+[196/787] Compile [x64] HyperCompanionGroupAIComponent.cpp
+[197/787] Compile [x64] HyperCompanionsPlayerController.cpp
+[198/787] Compile [x64] HyperGroupAgentInterface.cpp
+[199/787] Compile [x64] HyperGoThereCommand.cpp
+[200/787] Compile [x64] HyperFollowSplinePathTask.cpp
+[201/787] Compile [x64] HyperFollowMeCommand.cpp
+[202/787] Compile [x64] HyperSmartObjectsTags.cpp
+[203/787] Compile [x64] HyperGroupAIController.cpp
+[204/787] Compile [x64] HyperSplinePath.cpp
+[205/787] Compile [x64] HyperSplineFollowerComponent.cpp
+[206/787] Compile [x64] HyperTask.cpp
+[207/787] Compile [x64] HyperGroupAIComponent.cpp
+[208/787] Compile [x64] HyperRandomPatrolAroundPointTask.cpp
+[209/787] Compile [x64] HyperPatrolSplinePathTask.cpp
+[210/787] Compile [x64] HyperInteractSmartObjectsTask.cpp
+[211/787] Compile [x64] HyperTimeBlueprintLibrary.cpp
+[212/787] Compile [x64] Logging.cpp
+[213/787] Compile [x64] HyperAction.cpp
+[214/787] Compile [x64] HyperThreatManagerComponent.cpp
+[215/787] Compile [x64] HyperCondition.cpp
+[216/787] Compile [x64] HyperGraph.cpp
+[217/787] Compile [x64] HyperGraphEdge.cpp
+[218/787] Compile [x64] HyperUpdateStateBTService.cpp
+[219/787] Compile [x64] HyperUpdatePatrolBTService.cpp
+[220/787] Compile [x64] HyperUpdateCombatBTService.cpp
+[221/787] Compile [x64] HyperGraphNode.cpp
+[222/787] Compile [x64] HyperVolumeAIGroupSpawner.cpp
+[223/787] Compile [x64] HyperGraphSystemRuntime.cpp
+[224/787] Compile [x64] HyperGraphTypes.cpp
+[225/787] Compile [x64] Module.HyperGraphSystemRuntime.cpp
+[226/787] Link [x64] UnrealEditor-HyperGraphSystemRuntime.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGraphSystemRuntime/UnrealEditor-HyperGraphSystemRuntime.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGraphSystemRuntime/UnrealEditor-HyperGraphSystemRuntime.exp
+[227/787] Compile [x64] HyperAccessory.cpp
+[228/787] Compile [x64] HyperAccessoryActor.cpp
+[229/787] Compile [x64] HyperArmor.cpp
+[230/787] Link [x64] UnrealEditor-HyperGraphSystemRuntime.dll
+[231/787] Compile [x64] HyperArmorSlotComponent.cpp
+[232/787] Compile [x64] Module.HyperAIFramework.cpp
+[233/787] Link [x64] UnrealEditor-HyperAIFramework.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAIFramework/UnrealEditor-HyperAIFramework.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAIFramework/UnrealEditor-HyperAIFramework.exp
+[234/787] Compile [x64] HyperBowAnimInstance.cpp
+[235/787] Compile [x64] HyperConsumable.cpp
+[236/787] Compile [x64] HyperGatherableDataAsset.cpp
+[237/787] Compile [x64] HyperEquippableActor.cpp
+[238/787] Compile [x64] HyperGatherableSpawner.cpp
+[239/787] Compile [x64] HyperEquippableItem.cpp
+[240/787] Compile [x64] HyperCurrencyComponent.cpp
+[241/787] Compile [x64] HyperInventorySystem.cpp
+[242/787] Compile [x64] HyperGliderItem.cpp
+[243/787] Compile [x64] HyperGliderActor.cpp
+[244/787] Compile [x64] HyperItem.cpp
+[245/787] Compile [x64] HyperEquipmentComponent.cpp
+[246/787] Compile [x64] HyperItemFragment.cpp
+[247/787] Compile [x64] HyperInventorySettings.cpp
+[248/787] Compile [x64] HyperItemTypes.cpp
+[249/787] Compile [x64] HyperItemActor.cpp
+[250/787] Compile [x64] HyperInventoryComponent.cpp
+[251/787] Compile [x64] HyperMaterial.cpp
+[252/787] Compile [x64] HyperMeleeWeapon.cpp
+[253/787] Compile [x64] HyperItemUsedGameplayCue.cpp
+[254/787] Compile [x64] HyperItemSystemFunctionLibrary.cpp
+[255/787] Compile [x64] HyperMeleeWeaponActor.cpp
+[256/787] Compile [x64] HyperPickup.cpp
+[257/787] Compile [x64] HyperProjectile.cpp
+[258/787] Compile [x64] HyperQuestItem.cpp
+[259/787] Compile [x64] HyperProjectileActor.cpp
+[260/787] Compile [x64] HyperRangedWeapon.cpp
+[261/787] Compile [x64] Logging.cpp
+[262/787] Compile [x64] HyperWeapon.cpp
+[263/787] Compile [x64] HyperRangedWeaponActor.cpp
+[264/787] Compile [x64] HyperShootingComponent.cpp
+[265/787] Compile [x64] HyperStorageComponent.cpp
+[266/787] Compile [x64] HyperWorldItem.cpp
+[267/787] Compile [x64] ALSFunctionLibrary.cpp
+[268/787] Compile [x64] ALSLoadAndSaveComponent.cpp
+[269/787] Compile [x64] ALSLoadAndSaveSubsystem.cpp
+[270/787] Compile [x64] HyperWeaponActor.cpp
+[271/787] Compile [x64] ALSSavableInterface.cpp
+[272/787] Compile [x64] ALSLoadTask.cpp
+[273/787] Compile [x64] ALSSaveGame.cpp
+[274/787] Compile [x64] ALSSaveInfo.cpp
+[275/787] Compile [x64] ALSSaveGameSettings.cpp
+[276/787] Compile [x64] HyperSaveSystem.cpp
+[277/787] Compile [x64] ALSSaveTypes.cpp
+[278/787] Compile [x64] ALSSaveTask.cpp
+[279/787] Compile [x64] HyperTeamComponent.cpp
+[280/787] Compile [x64] HyperTeamManagerComponent.cpp
+[281/787] Compile [x64] Module.HyperSaveSystem.cpp
+[282/787] Link [x64] UnrealEditor-HyperSaveSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSaveSystem/UnrealEditor-HyperSaveSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSaveSystem/UnrealEditor-HyperSaveSystem.exp
+[283/787] Compile [x64] HyperTeamManagerSubsystem.cpp
+[284/787] Compile [x64] Module.HyperInventorySystem.cpp
+[285/787] Compile [x64] HyperTeamsConfigDataAsset.cpp
+[286/787] Link [x64] UnrealEditor-HyperInventorySystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperInventorySystem/UnrealEditor-HyperInventorySystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperInventorySystem/UnrealEditor-HyperInventorySystem.exp
+[287/787] Compile [x64] HyperTeams.cpp
+[288/787] Link [x64] UnrealEditor-HyperSaveSystem.dll
+[289/787] Compile [x64] Module.HyperTeams.cpp
+[290/787] Link [x64] UnrealEditor-HyperTeams.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperTeams/UnrealEditor-HyperTeams.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperTeams/UnrealEditor-HyperTeams.exp
+[291/787] Link [x64] UnrealEditor-HyperTeams.dll
+[292/787] Compile [x64] ACMActivateCollisionANS.cpp
+[293/787] Compile [x64] ACMActivateDamageAbilityTask.cpp
+[294/787] Compile [x64] ACMCollisionsMasterComponent.cpp
+[295/787] Compile [x64] ACMDamageActor.cpp
+[296/787] Compile [x64] ACMCollisionsFunctionLibrary.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCollisionsManager\Private\ACMCollisionsFunctionLibrary.cpp(66,47): warning C4996: 'UGameplayStatics::SpawnEmitterAttached': Cascade has been moved into a plugin, use UCascadeFunctionLibrary calls instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+        comps.CascadeComp = UGameplayStatics::SpawnEmitterAttached(effect.ActionParticle, instigator->GetMesh(), effect.SocketOrBoneName,
+                                              ^
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCollisionsManager\Private\ACMCollisionsFunctionLibrary.cpp(85,62): warning C4996: 'UGameplayStatics::SpawnEmitterAtLocation': Cascade has been moved into a plugin, use UCascadeFunctionLibrary calls instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+        outComps.ParticleSystemComponent = UGameplayStatics::SpawnEmitterAtLocation(Target, effect.ActionParticle, effect.SpawnLocation.GetLocation(),
+                                                             ^
+[297/787] Compile [x64] ACMImpactsFXDataAsset.cpp
+[298/787] Compile [x64] ACMCollisionManagerComponent.cpp
+[299/787] Compile [x64] ACMEffectsDispatcherComponent.cpp
+[300/787] Compile [x64] Logging.cpp
+[301/787] Compile [x64] ACMTypes.cpp
+[302/787] Compile [x64] AssetEditorToolbar_HyperGraph.cpp
+[303/787] Compile [x64] HyperCollisionsManager.cpp
+[304/787] Compile [x64] AssetTypeActions_HyperGraph.cpp
+[305/787] Compile [x64] HyperImpactGameplayCue.cpp
+[306/787] Compile [x64] AssetEditor_HyperGraph.cpp
+[307/787] Compile [x64] AssetGraphSchema_HyperGraph.cpp
+[308/787] Compile [x64] EdNode_HyperGraphEdge.cpp
+[309/787] Compile [x64] EdGraph_HyperGraph.cpp
+[310/787] Compile [x64] ConnectionDrawingPolicy_HyperGraph.cpp
+[311/787] Compile [x64] Module.HyperCollisionsManager.cpp
+[312/787] Link [x64] UnrealEditor-HyperCollisionsManager.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCollisionsManager/UnrealEditor-HyperCollisionsManager.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCollisionsManager/UnrealEditor-HyperCollisionsManager.exp
+[313/787] Compile [x64] EditorCommands_HyperGraph.cpp
+[314/787] Compile [x64] EdNode_HyperGraphNode.cpp
+[315/787] Compile [x64] HyperGraphEditorSettings.cpp
+[316/787] Link [x64] UnrealEditor-HyperActionsSystem.dll
+[317/787] Link [x64] UnrealEditor-HyperCollisionsManager.dll
+[318/787] Compile [x64] HyperGraphSystemEditor.cpp
+[319/787] Link [x64] UnrealEditor-HyperInventorySystem.dll
+[320/787] Compile [x64] PerModuleInline.gen.cpp
+[321/787] Compile [x64] Module.HyperGraphSystemEditor.gen.cpp
+[322/787] Compile [x64] SEdNode_HyperGraphEdge.cpp
+[323/787] Compile [x64] ATSTargetableInterface.cpp
+[324/787] Compile [x64] ATSAITargetComponent.cpp
+[325/787] Compile [x64] ATSTargetPointComponent.cpp
+[326/787] Compile [x64] SEdNode_HyperGraphNode.cpp
+[327/787] Link [x64] UnrealEditor-HyperGraphSystemEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGraphSystemEditor/UnrealEditor-HyperGraphSystemEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGraphSystemEditor/UnrealEditor-HyperGraphSystemEditor.exp
+[328/787] Compile [x64] ATSBaseTargetComponent.cpp
+[329/787] Compile [x64] ATSTargetingFilter.cpp
+[330/787] Compile [x64] ATSTargetingComponent.cpp
+[331/787] Compile [x64] ATSTargetingFunctionLibrary.cpp
+[332/787] Link [x64] UnrealEditor-HyperGraphSystemEditor.dll
+[333/787] Compile [x64] HyperTargetingSystem.cpp
+[334/787] Compile [x64] AnimNode_HyperBlendPosesByGameplayTag.cpp
+[335/787] Compile [x64] Module.HyperTargetingSystem.cpp
+[336/787] Link [x64] UnrealEditor-HyperTargetingSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperTargetingSystem/UnrealEditor-HyperTargetingSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperTargetingSystem/UnrealEditor-HyperTargetingSystem.exp
+[337/787] Compile [x64] AnimNode_HyperLookAtTarget.cpp
+[338/787] Compile [x64] AnimNode_HyperBlendByMask.cpp
+[339/787] Compile [x64] HyperAnimLayer.cpp
+[340/787] Compile [x64] HyperAnimTypes.cpp
+[341/787] Compile [x64] HyperBoneBlendMask.cpp
+[342/787] Compile [x64] HyperCharacterController.cpp
+[343/787] Compile [x64] HyperAnimsetDataAsset.cpp
+[344/787] Compile [x64] HyperCCFunctionLibrary.cpp
+[345/787] Compile [x64] HyperAnimInstance.cpp
+[346/787] Compile [x64] HyperClimbingMontageDataAsset.cpp
+[347/787] Compile [x64] HyperBlendMaskOverlayLayer.cpp
+[348/787] Compile [x64] HyperGripPointComponent.cpp
+[349/787] Compile [x64] HyperCharacterMovementComponent.cpp
+[350/787] Compile [x64] HyperIKLayer.cpp
+[351/787] Compile [x64] HyperLadder.cpp
+[352/787] Compile [x64] HyperClimbingActionAbility.cpp
+[353/787] Compile [x64] HyperClimbingLayer.cpp
+[354/787] Compile [x64] HyperClimbingComponent.cpp
+[355/787] Compile [x64] HyperFreeClimbJumpAction.cpp
+[356/787] Compile [x64] HyperMovesetLayer.cpp
+[357/787] Compile [x64] HyperMotionMatchingEditorLibrary.cpp
+[358/787] Compile [x64] HyperRiderLayer.cpp
+[359/787] Compile [x64] HyperLedgeClimbingComponent.cpp
+[360/787] Compile [x64] HyperLadderComponent.cpp
+[361/787] Compile [x64] HyperMotionMatchingComponent.cpp
+[362/787] Compile [x64] HyperOverlayLayer.cpp
+[363/787] Compile [x64] HyperMotionMatchingAnimInstance.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp(218,32): warning C4996: 'UPoseSearchTrajectoryLibrary::HandleTransformTrajectoryWorldCollisions': Solution for CMC based workflow not Mover. - This API is experimental. As such, there is no guarantee that it won't change or be removed in future releases. Please use at your own risk.
+	UPoseSearchTrajectoryLibrary::HandleTransformTrajectoryWorldCollisions(
+	                              ^
+[364/787] Compile [x64] HyperTraversalLayer.cpp
+[365/787] Compile [x64] HyperQuadrupedMovementComponent.cpp
+[366/787] Compile [x64] Logging.cpp
+[367/787] Compile [x64] HyperSetFeetIKEnabledNotify.cpp
+[368/787] Compile [x64] HyperVaultComponent.cpp
+[369/787] Compile [x64] HyperSetHandsIKEnabledNotify.cpp
+[370/787] Compile [x64] HyperTopDownControllerComponent.cpp
+[371/787] Compile [x64] CCMCameraFaderComponent.cpp
+[372/787] Compile [x64] CCMFadeableActorComponent.cpp
+[373/787] Compile [x64] CCMGameplayTags.cpp
+[374/787] Compile [x64] CCMCameraSplineComponent.cpp
+[375/787] Compile [x64] CCMLookAtPointComponent.cpp
+[376/787] Compile [x64] CCMSequenceNotifyState.cpp
+[377/787] Compile [x64] CCMCameraFunctionLibrary.cpp
+[378/787] Compile [x64] CCMStartSequenceNotify.cpp
+[379/787] Compile [x64] HyperCameraPointComponent.cpp
+[380/787] Compile [x64] HyperCinematicCameraManager.cpp
+[381/787] Compile [x64] HyperBaseComboNode.cpp
+[382/787] Compile [x64] Module.HyperCharacterController.cpp
+[383/787] Link [x64] UnrealEditor-HyperCharacterController.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCharacterController/UnrealEditor-HyperCharacterController.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCharacterController/UnrealEditor-HyperCharacterController.exp
+[384/787] Compile [x64] Module.HyperCinematicCameraManager.cpp
+[385/787] Link [x64] UnrealEditor-HyperAIFramework.dll
+[386/787] Compile [x64] CCMPlayerCameraManager.cpp
+[387/787] Link [x64] UnrealEditor-HyperCharacterController.dll
+[388/787] Link [x64] UnrealEditor-HyperCinematicCameraManager.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCinematicCameraManager/UnrealEditor-HyperCinematicCameraManager.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCinematicCameraManager/UnrealEditor-HyperCinematicCameraManager.exp
+[389/787] Compile [x64] HyperComboGraphModule.cpp
+[390/787] Link [x64] UnrealEditor-HyperCinematicCameraManager.dll
+[391/787] Link [x64] UnrealEditor-HyperCombatFramework.dll
+[392/787] Link [x64] UnrealEditor-HyperTargetingSystem.dll
+[393/787] Compile [x64] HyperComboAttackAction.cpp
+[394/787] Compile [x64] HyperComboAIAttackAction.cpp
+[395/787] Compile [x64] HyperComboGraph.cpp
+[396/787] Compile [x64] HyperComboComponent.cpp
+[397/787] Compile [x64] HyperInputBufferNotifyState.cpp
+[398/787] Compile [x64] ADSAIProviderManager.cpp
+[399/787] Compile [x64] HyperRerouteNode.cpp
+[400/787] Compile [x64] HyperComboNode.cpp
+[401/787] Compile [x64] ADSAITextToSpeech.cpp
+[402/787] Compile [x64] HyperStartComboNode.cpp
+[403/787] Compile [x64] ADSCameraConfigDataAsset.cpp
+[404/787] Compile [x64] ADSAIDialoguePartecipantComponent.cpp
+[405/787] Compile [x64] Module.HyperComboGraph.cpp
+[406/787] Compile [x64] ADSBaseDialoguePartecipantComponent.cpp
+[407/787] Compile [x64] HyperTransition.cpp
+[408/787] Compile [x64] ADSDialogueDeveloperSettings.cpp
+[409/787] Link [x64] UnrealEditor-HyperComboGraph.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperComboGraph/UnrealEditor-HyperComboGraph.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperComboGraph/UnrealEditor-HyperComboGraph.exp
+[410/787] Compile [x64] ADSDialogue.cpp
+[411/787] Link [x64] UnrealEditor-HyperComboGraph.dll
+[412/787] Compile [x64] ADSDialogueFunctionLibrary.cpp
+[413/787] Compile [x64] ADSDialogueNode.cpp
+[414/787] Compile [x64] ADSDialogueMasterComponent.cpp
+[415/787] Compile [x64] ADSDialogueResponseNode.cpp
+[416/787] Compile [x64] ADSGraphEdge.cpp
+[417/787] Compile [x64] ADSDialogueWidgetInterface.cpp
+[418/787] Compile [x64] ADSDialogueSubsystem.cpp
+[419/787] Compile [x64] ADSDialoguePartecipantComponent.cpp
+[420/787] Compile [x64] ADSMetahumanLipSync.cpp
+[421/787] Compile [x64] ADSOpenAIProvider.cpp
+[422/787] Compile [x64] ADSGraphNode.cpp
+[423/787] Compile [x64] ADSTypes.cpp
+[424/787] Compile [x64] ADSVoiceConfigDataAsset.cpp
+[425/787] Compile [x64] HyperDialogueSystem.cpp
+[426/787] Compile [x64] ADSWorldDialogue.cpp
+[427/787] Compile [x64] AQSBaseNode.cpp
+[428/787] Compile [x64] AQSEdge.cpp
+[429/787] Compile [x64] ADSStartDialogueNode.cpp
+[430/787] Compile [x64] AQSFinishQuestNode.cpp
+[431/787] Compile [x64] AQSQuestFailedNode.cpp
+[432/787] Compile [x64] AQSObjectiveNode.cpp
+[433/787] Compile [x64] AQSQuest.cpp
+[434/787] Compile [x64] AQSQuestFunctionLibrary.cpp
+[435/787] Compile [x64] AQSQuestManagerComponent.cpp
+[436/787] Compile [x64] AQSQuestSuccededNode.cpp
+[437/787] Compile [x64] AQSQuestTrigger.cpp
+[438/787] Compile [x64] AQSQuestObjective.cpp
+[439/787] Compile [x64] Module.HyperDialogueSystem.cpp
+[440/787] Link [x64] UnrealEditor-HyperDialogueSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperDialogueSystem/UnrealEditor-HyperDialogueSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperDialogueSystem/UnrealEditor-HyperDialogueSystem.exp
+[441/787] Compile [x64] AQSQuestTargetComponent.cpp
+[442/787] Link [x64] UnrealEditor-HyperDialogueSystem.dll
+[443/787] Compile [x64] HyperQuestSystem.cpp
+[444/787] Compile [x64] ASMBaseFSMState.cpp
+[445/787] Compile [x64] AQSTypes.cpp
+[446/787] Compile [x64] ASMFSMComponent.cpp
+[447/787] Compile [x64] AQSStartQuestNode.cpp
+[448/787] Compile [x64] ASMFSMFunctionLibrary.cpp
+[449/787] Compile [x64] ASMStartFSMNode.cpp
+[450/787] Compile [x64] ASMNestedFSMState.cpp
+[451/787] Compile [x64] Module.HyperQuestSystem.cpp
+[452/787] Link [x64] UnrealEditor-HyperQuestSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperQuestSystem/UnrealEditor-HyperQuestSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperQuestSystem/UnrealEditor-HyperQuestSystem.exp
+[453/787] Compile [x64] ASMStateMachine.cpp
+[454/787] Compile [x64] ASMStateNode.cpp
+[455/787] Compile [x64] HyperStateMachine.cpp
+[456/787] Compile [x64] ASMTransition.cpp
+[457/787] Link [x64] UnrealEditor-HyperQuestSystem.dll
+[458/787] Compile [x64] Module.HyperStateMachine.cpp
+[459/787] Link [x64] UnrealEditor-HyperStateMachine.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStateMachine/UnrealEditor-HyperStateMachine.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStateMachine/UnrealEditor-HyperStateMachine.exp
+[460/787] Compile [x64] AUTDeveloperSettings.cpp
+[461/787] Link [x64] UnrealEditor-HyperStateMachine.dll
+[462/787] Compile [x64] AUTGameUserSettings.cpp
+[463/787] Compile [x64] AUTBorder.cpp
+[464/787] Compile [x64] AUTRichTextBlock.cpp
+[465/787] Compile [x64] AUTTextBlock.cpp
+[466/787] Compile [x64] AUTThemeDataAsset.cpp
+[467/787] Compile [x64] AUTRadialMenu.cpp
+[468/787] Compile [x64] AUTTypes.cpp
+[469/787] Compile [x64] AUTTypeWriteTextBlock.cpp
+[470/787] Compile [x64] HyperUITools.cpp
+[471/787] Compile [x64] AUTVideoPlayer.cpp
+[472/787] Compile [x64] HyperAttributeGraphEditorModule.cpp
+[473/787] Compile [x64] AUTUIFunctionLibrary.cpp
+[474/787] Compile [x64] HyperAttributeGraphPanelPinFactoryGroup.cpp
+[475/787] Compile [x64] Module.HyperAttributeGraphEditor.cpp
+[476/787] Link [x64] UnrealEditor-HyperAttributeGraphEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAttributeGraphEditor/UnrealEditor-HyperAttributeGraphEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAttributeGraphEditor/UnrealEditor-HyperAttributeGraphEditor.exp
+[477/787] Link [x64] UnrealEditor-HyperAttributeGraphEditor.dll
+[478/787] Compile [x64] Module.HyperUITools.cpp
+[479/787] Link [x64] UnrealEditor-HyperUITools.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUITools/UnrealEditor-HyperUITools.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUITools/UnrealEditor-HyperUITools.exp
+[480/787] Compile [x64] CASAnimSlaveComponent.cpp
+[481/787] Compile [x64] CASAnimMasterComponent.cpp
+[482/787] Compile [x64] CASTypes.cpp
+[483/787] Compile [x64] CASAnimCondition.cpp
+[484/787] Link [x64] UnrealEditor-HyperUITools.dll
+[485/787] Compile [x64] HyperCombinedAnimationsSystem.cpp
+[486/787] Compile [x64] HyperCombinedAnimationsDataAsset.cpp
+[487/787] Compile [x64] HyperCombinedAnimSlaveComponent.cpp
+[488/787] Compile [x64] FAssetTypeActions_AssetCreatorBase.cpp
+[489/787] Compile [x64] HCFEditorStyle.cpp
+[490/787] Compile [x64] Module.HyperCombinedAnimationsSystem.cpp
+[491/787] Compile [x64] HyperCombinedAnimComponent.cpp
+[492/787] Compile [x64] HyperAssetAction.cpp
+[493/787] Compile [x64] HyperActorFactory.cpp
+[494/787] Compile [x64] HyperAssetActionFactory.cpp
+[495/787] Compile [x64] HyperCombinedAnimMasterComponent.cpp
+[496/787] Link [x64] UnrealEditor-HyperCombinedAnimationsSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCombinedAnimationsSystem/UnrealEditor-HyperCombinedAnimationsSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCombinedAnimationsSystem/UnrealEditor-HyperCombinedAnimationsSystem.exp
+[497/787] Compile [x64] HyperAssetAction_AssetAction.cpp
+[498/787] Compile [x64] HyperAssetAction_AssetFactory.cpp
+[499/787] Link [x64] UnrealEditor-HyperCombinedAnimationsSystem.dll
+[500/787] Compile [x64] HyperAssetCreatorClassPicker.cpp
+[501/787] Compile [x64] HyperAssetCreatorDataAsset.cpp
+[502/787] Compile [x64] HyperAssetFactory.cpp
+[503/787] Compile [x64] HyperEditorExtensions.cpp
+[504/787] Compile [x64] HyperBaseFactory.cpp
+[505/787] Compile [x64] HyperDataAssetFactory.cpp
+[506/787] Compile [x64] HyperEditorSettings.cpp
+[507/787] Compile [x64] HyperEditorTypes.cpp
+[508/787] Compile [x64] HyperPlacementDataAsset.cpp
+[509/787] Compile [x64] HyperSkillsLibrary.cpp
+[510/787] Compile [x64] Logging.cpp
+[511/787] Compile [x64] AMSDeveloperSettings.cpp
+[512/787] Compile [x64] Module.HyperEditorExtensions.cpp
+[513/787] Compile [x64] AMSActorMarker.cpp
+[514/787] Compile [x64] AMSDiscoverComponent.cpp
+[515/787] Compile [x64] AMSMapLocation.cpp
+[516/787] Compile [x64] AMSMapArea.cpp
+[517/787] Compile [x64] AMSMapMarkerComponent.cpp
+[518/787] Compile [x64] AMSMarkersConfigDataAsset.cpp
+[519/787] Compile [x64] AMSMarkerWidget.cpp
+[520/787] Compile [x64] AMSMapSubsystem.cpp
+[521/787] Compile [x64] HyperMapsSystem.cpp
+[522/787] Compile [x64] Logging.cpp
+[523/787] Compile [x64] HyperEditorSubsystem.cpp
+[524/787] Link [x64] UnrealEditor-HyperEditorExtensions.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperEditorExtensions/UnrealEditor-HyperEditorExtensions.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperEditorExtensions/UnrealEditor-HyperEditorExtensions.exp
+[525/787] Compile [x64] AMSMapWidget.cpp
+[526/787] Compile [x64] AMSTypes.cpp
+[527/787] Link [x64] UnrealEditor-HyperEditorExtensions.dll
+[528/787] Compile [x64] HyperMountPointComponent.cpp
+[529/787] Compile [x64] HyperMountSystem.cpp
+[530/787] Compile [x64] Module.HyperMapsSystem.cpp
+[531/787] Link [x64] UnrealEditor-HyperMapsSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMapsSystem/UnrealEditor-HyperMapsSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMapsSystem/UnrealEditor-HyperMapsSystem.exp
+[532/787] Link [x64] UnrealEditor-HyperMapsSystem.dll
+[533/787] Compile [x64] HyperDismountActionAbility.cpp
+[534/787] Compile [x64] HyperMountActionAbility.cpp
+[535/787] Compile [x64] HyperRiderAIController.cpp
+[536/787] Compile [x64] HyperMountSystemFunctionLibrary.cpp
+[537/787] Compile [x64] HyperMountableComponent.cpp
+[538/787] Compile [x64] HyperMountComponent.cpp
+[539/787] Compile [x64] HyperBaseSkill.cpp
+[540/787] Compile [x64] HyperBaseSkillNode.cpp
+[541/787] Compile [x64] HyperRiderAnimInstance.cpp
+[542/787] Compile [x64] HyperSkillTransition.cpp
+[543/787] Compile [x64] HyperSkillTree.cpp
+[544/787] Compile [x64] HyperSkillNode.cpp
+[545/787] Compile [x64] HyperSkillNodeWidget.cpp
+[546/787] Compile [x64] Module.HyperMountSystem.cpp
+[547/787] Compile [x64] HyperRiderComponent.cpp
+[548/787] Link [x64] UnrealEditor-HyperMountSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMountSystem/UnrealEditor-HyperMountSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMountSystem/UnrealEditor-HyperMountSystem.exp
+[549/787] Compile [x64] HyperSkillTreeConnectionsWidget.cpp
+[550/787] Link [x64] UnrealEditor-HyperMountSystem.dll
+[551/787] Compile [x64] HyperSkillTreeGraph.cpp
+[552/787] Compile [x64] HyperSkillTypes.cpp
+[553/787] Compile [x64] ANSCharacterCaptureComponent.cpp
+[554/787] Compile [x64] HyperStartSkillNode.cpp
+[555/787] Compile [x64] HyperSkillTreeComponent.cpp
+[556/787] Compile [x64] HyperSkillTreeWidget.cpp
+[557/787] Compile [x64] ANSHorizontalNavBox.cpp
+[558/787] Compile [x64] Module.HyperSkillTree.cpp
+[559/787] Link [x64] UnrealEditor-HyperSkillTree.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSkillTree/UnrealEditor-HyperSkillTree.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSkillTree/UnrealEditor-HyperSkillTree.exp
+[560/787] Compile [x64] ANSNavPageWidget.cpp
+[561/787] Compile [x64] ANSNavbarFunctionLibrary.cpp
+[562/787] Compile [x64] ANSNavPopUpWidget.cpp
+[563/787] Compile [x64] ANSNavWidget.cpp
+[564/787] Compile [x64] ANSRadialMenu.cpp
+[565/787] Compile [x64] ANSNavbarWidget.cpp
+[566/787] Compile [x64] ANSTypes.cpp
+[567/787] Compile [x64] ANSUINavigationTags.cpp
+[568/787] Compile [x64] ANSScrollBox.cpp
+[569/787] Compile [x64] ANSWidgetInteractionComponent.cpp
+[570/787] Compile [x64] HyperUINavigationSystem.cpp
+[571/787] Compile [x64] ANSUIWidgetRegistryDataAsset.cpp
+[572/787] Compile [x64] ANSWidgetSwitcher.cpp
+[573/787] Compile [x64] ANSUIPlayerSubsystem.cpp
+[574/787] Compile [x64] HyperConquestFunctionLibrary.cpp
+[575/787] Compile [x64] HyperUnitTypes.cpp
+[576/787] Compile [x64] Module.HyperUINavigationSystem.cpp
+[577/787] Link [x64] UnrealEditor-HyperUINavigationSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUINavigationSystem/UnrealEditor-HyperUINavigationSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUINavigationSystem/UnrealEditor-HyperUINavigationSystem.exp
+[578/787] Compile [x64] HyperUnitsSystem.cpp
+[579/787] Link [x64] UnrealEditor-HyperSkillTree.dll
+[580/787] Link [x64] UnrealEditor-HyperUINavigationSystem.dll
+[581/787] Compile [x64] Logging.cpp
+[582/787] Compile [x64] HyperAssaultPoint.cpp
+[583/787] Compile [x64] HyperDialogueFragment.cpp
+[584/787] Compile [x64] HyperConqueringElementComponent.cpp
+[585/787] Compile [x64] HyperConqueringComponent.cpp
+[586/787] Compile [x64] PerModuleInline.gen.cpp
+[587/787] Compile [x64] ProjectA.cpp
+[588/787] Link [x64] UnrealEditor-ProjectA.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectA/UnrealEditor-ProjectA.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Intermediate/Build/Win64/x64/UnrealEditor/Development/ProjectA/UnrealEditor-ProjectA.exp
+[589/787] Compile [x64] HyperAttributeCustomization.cpp
+[590/787] Link [x64] UnrealEditor-ProjectA.dll
+[591/787] Compile [x64] HyperAttributePalette.cpp
+[592/787] Compile [x64] HyperAttributeStrUtils.cpp
+[593/787] Compile [x64] HyperAttributeEditorModule.cpp
+[594/787] Compile [x64] HyperUnitsComponent.cpp
+[595/787] Compile [x64] HyperAttributeTableRow.cpp
+[596/787] Compile [x64] HyperAttributeWrapper.cpp
+[597/787] Compile [x64] Module.HyperAttributeEditor.cpp
+[598/787] Compile [x64] HyperAttributeUtils.cpp
+[599/787] Compile [x64] Module.HyperUnitsSystem.cpp
+[600/787] Link [x64] UnrealEditor-HyperUnitsSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUnitsSystem/UnrealEditor-HyperUnitsSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperUnitsSystem/UnrealEditor-HyperUnitsSystem.exp
+[601/787] Compile [x64] SHyperAttributeGraphPin.cpp
+[602/787] Link [x64] UnrealEditor-HyperUnitsSystem.dll
+[603/787] Compile [x64] AnimNotifyState_BossFrameWindow.cpp
+[604/787] Compile [x64] AttackGraphDataAsset.cpp
+[605/787] Compile [x64] SHyperAttributeView.cpp
+[606/787] Compile [x64] SHyperAttributePicker.cpp
+[607/787] Compile [x64] SHyperAttributeWidget.cpp
+[608/787] Link [x64] UnrealEditor-HyperAttributeEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAttributeEditor/UnrealEditor-HyperAttributeEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperAttributeEditor/UnrealEditor-HyperAttributeEditor.exp
+[609/787] Compile [x64] BTService_BossUpdateContext.cpp
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): warning C4996: 'Cast::FStaticWarningMsg_156::condition': Attempting to use Cast<> on types that are not related
+					UE_STATIC_ASSERT_WARN((std::is_base_of_v<From, To>), "Attempting to use Cast<> on types that are not related");
+					^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): note: ￄﾣﾰ￥ￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ(ￗ￮ￔ￧ﾵￄￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ)ￎﾪ
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Private\BTService_BossUpdateContext.cpp(118,10): note: ﾲ￩﾿ﾴﾶￔￕ�ￔￚﾱ￠ￒ￫ﾵￄﾺﾯￊ� ￄﾣﾰ￥ ￊﾵ￀�ﾻﾯﾡﾰUBossDecisionSubsystem *Cast<UBossDecisionSubsystem,T>(From *)ﾡﾱﾵￄￒ�ￓￃ
+        with
+        [
+            T=UActorComponent,
+            From=UActorComponent
+        ]
+		return Cast<UBossDecisionSubsystem>(Components[0]);
+		       ^
+[610/787] Compile [x64] BTTask_BossEvaluateIntent.cpp
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): warning C4996: 'Cast::FStaticWarningMsg_156::condition': Attempting to use Cast<> on types that are not related
+					UE_STATIC_ASSERT_WARN((std::is_base_of_v<From, To>), "Attempting to use Cast<> on types that are not related");
+					^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): note: ￄﾣﾰ￥ￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ(ￗ￮ￔ￧ﾵￄￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ)ￎﾪ
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Private\BTTask_BossEvaluateIntent.cpp(87,10): note: ﾲ￩﾿ﾴﾶￔￕ�ￔￚﾱ￠ￒ￫ﾵￄﾺﾯￊ� ￄﾣﾰ￥ ￊﾵ￀�ﾻﾯﾡﾰUBossDecisionSubsystem *Cast<UBossDecisionSubsystem,T>(From *)ﾡﾱﾵￄￒ�ￓￃ
+        with
+        [
+            T=UActorComponent,
+            From=UActorComponent
+        ]
+		return Cast<UBossDecisionSubsystem>(Components[0]);
+		       ^
+[611/787] Link [x64] UnrealEditor-HyperAttributeEditor.dll
+[612/787] Compile [x64] BossAnalyzerSystem.cpp
+[613/787] Compile [x64] BTTask_BossGenerateChain.cpp
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): warning C4996: 'Cast::FStaticWarningMsg_156::condition': Attempting to use Cast<> on types that are not related
+					UE_STATIC_ASSERT_WARN((std::is_base_of_v<From, To>), "Attempting to use Cast<> on types that are not related");
+					^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): note: ￄﾣﾰ￥ￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ(ￗ￮ￔ￧ﾵￄￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ)ￎﾪ
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Private\BTTask_BossGenerateChain.cpp(121,10): note: ﾲ￩﾿ﾴﾶￔￕ�ￔￚﾱ￠ￒ￫ﾵￄﾺﾯￊ� ￄﾣﾰ￥ ￊﾵ￀�ﾻﾯﾡﾰUBossChainGenerator *Cast<UBossChainGenerator,T>(From *)ﾡﾱﾵￄￒ�ￓￃ
+        with
+        [
+            T=UActorComponent,
+            From=UActorComponent
+        ]
+		return Cast<UBossChainGenerator>(Components[0]);
+		       ^
+[614/787] Compile [x64] BossBlackboardProxy.cpp
+[615/787] Compile [x64] BossChainGenerator.cpp
+[616/787] Compile [x64] BossCombatComponent.cpp
+[617/787] Compile [x64] BossConfigDataAsset.cpp
+[618/787] Compile [x64] BossDataProviderComponent.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(55,7): warning C4263: ﾡﾰbool UBossDataProviderComponent::IsDataValid(void) constﾡﾱ: ﾳ￉ￔﾱﾺﾯￊ�ﾲﾻￖ￘￐ﾴ￈ￎﾺￎﾻ￹￀￠￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�
+	bool IsDataValid() const;
+	     ^
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(16,32): warning C4264: ﾡﾰEDataValidationResult UObject::IsDataValid(FDataValidationContext &) constﾡﾱ: ﾲﾻￖ￘￐ﾴﾻ￹ﾡﾰUObjectﾡﾱￖ￐ﾵￄ￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�ﾣﾻﾺﾯￊ�ﾱﾻￒ￾ﾲ￘
+class HYPERBOSSAIFRAMEWORK_API UBossDataProviderComponent : public UActorComponent
+                               ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(1098,48): note: ﾲￎﾼ￻ﾡﾰUObject::IsDataValidﾡﾱﾵￄ￉￹ￃ￷
+	COREUOBJECT_API virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const;
+	                                              ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(104,7): note: ﾲￎﾼ￻ﾡﾰUObjectﾡﾱﾵￄ￉￹ￃ￷
+class UObject : public UObjectBaseUtility
+      ^
+[619/787] Compile [x64] BossDecisionSubsystem.cpp
+[620/787] Compile [x64] BossDebugComponent.cpp
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): warning C4996: 'Cast::FStaticWarningMsg_156::condition': Attempting to use Cast<> on types that are not related
+					UE_STATIC_ASSERT_WARN((std::is_base_of_v<From, To>), "Attempting to use Cast<> on types that are not related");
+					^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): note: ￄﾣﾰ￥ￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ(ￗ￮ￔ￧ﾵￄￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ)ￎﾪ
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Private\BossDebugComponent.cpp(158,51): note: ﾲ￩﾿ﾴﾶￔￕ�ￔￚﾱ￠ￒ￫ﾵￄﾺﾯￊ� ￄﾣﾰ￥ ￊﾵ￀�ﾻﾯﾡﾰUBossDecisionSubsystem *Cast<UBossDecisionSubsystem,T>(From *)ﾡﾱﾵￄￒ�ￓￃ
+        with
+        [
+            T=UActorComponent,
+            From=UActorComponent
+        ]
+	CachedDecisionSubsystem = Components.Num() > 0 ? Cast<UBossDecisionSubsystem>(Components[0]) : nullptr;
+	                                                 ^
+[621/787] Compile [x64] BTTask_BossExecuteAbility.cpp
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): warning C4996: 'Cast::FStaticWarningMsg_156::condition': Attempting to use Cast<> on types that are not related
+					UE_STATIC_ASSERT_WARN((std::is_base_of_v<From, To>), "Attempting to use Cast<> on types that are not related");
+					^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\Templates\Casts.h(156,6): note: ￄﾣﾰ￥ￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ(ￗ￮ￔ￧ﾵￄￊﾵ￀�ﾻﾯ￉ￏￏￂￎￄ)ￎﾪ
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Private\BTTask_BossExecuteAbility.cpp(123,10): note: ﾲ￩﾿ﾴﾶￔￕ�ￔￚﾱ￠ￒ￫ﾵￄﾺﾯￊ� ￄﾣﾰ￥ ￊﾵ￀�ﾻﾯﾡﾰUBossExecutionBridge *Cast<UBossExecutionBridge,T>(From *)ﾡﾱﾵￄￒ�ￓￃ
+        with
+        [
+            T=UActorComponent,
+            From=UActorComponent
+        ]
+		return Cast<UBossExecutionBridge>(Components[0]);
+		       ^
+[622/787] Compile [x64] BossEventRouter.cpp
+[623/787] Compile [x64] BossEventSubsystem.cpp
+[624/787] Compile [x64] BossBrainComponent.cpp
+[625/787] Compile [x64] BossFrameMatrixSystem.cpp
+[626/787] Compile [x64] BossHitReactionComponent.cpp
+[627/787] Compile [x64] BossHyperArmorComponent.cpp
+[628/787] Compile [x64] BossIntentPlanner.cpp
+[629/787] Compile [x64] BossMontageComponent.cpp
+[630/787] Compile [x64] BossMemorySystem.cpp
+[631/787] Compile [x64] BossMovementComponent.cpp
+[632/787] Compile [x64] BossPhaseDataAsset.cpp
+[633/787] Compile [x64] BossPressureModel.cpp
+[634/787] Compile [x64] BossRhythmSystem.cpp
+[635/787] Compile [x64] BossExecutionBridge.cpp
+[636/787] Compile [x64] BossUtilityEvaluator.cpp
+[637/787] Compile [x64] HyperBossAIFramework.cpp
+[638/787] Compile [x64] HyperBuildableInterface.cpp
+[639/787] Compile [x64] HyperBuildingSnapComponent.cpp
+[640/787] Compile [x64] HyperBuildableEntityComponent.cpp
+[641/787] Compile [x64] HyperBaseBuildable.cpp
+[642/787] Compile [x64] HyperBuildingSnapPointComponent.cpp
+[643/787] Compile [x64] HyperBossAIController.cpp
+[644/787] Compile [x64] HyperBuildingSystem.cpp
+[645/787] Compile [x64] HyperEnemyCharacter.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(55,7): warning C4263: ﾡﾰbool UBossDataProviderComponent::IsDataValid(void) constﾡﾱ: ﾳ￉ￔﾱﾺﾯￊ�ﾲﾻￖ￘￐ﾴ￈ￎﾺￎﾻ￹￀￠￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�
+	bool IsDataValid() const;
+	     ^
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(16,32): warning C4264: ﾡﾰEDataValidationResult UObject::IsDataValid(FDataValidationContext &) constﾡﾱ: ﾲﾻￖ￘￐ﾴﾻ￹ﾡﾰUObjectﾡﾱￖ￐ﾵￄ￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�ﾣﾻﾺﾯￊ�ﾱﾻￒ￾ﾲ￘
+class HYPERBOSSAIFRAMEWORK_API UBossDataProviderComponent : public UActorComponent
+                               ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(1098,48): note: ﾲￎﾼ￻ﾡﾰUObject::IsDataValidﾡﾱﾵￄ￉￹ￃ￷
+	COREUOBJECT_API virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const;
+	                                              ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(104,7): note: ﾲￎﾼ￻ﾡﾰUObjectﾡﾱﾵￄ￉￹ￃ￷
+class UObject : public UObjectBaseUtility
+      ^
+[646/787] Compile [x64] Logging.cpp
+[647/787] Compile [x64] HyperBuildingManagerComponent.cpp
+[648/787] Compile [x64] HyperCheatManagerModule.cpp
+[649/787] Compile [x64] Logging.cpp
+[650/787] Compile [x64] Module.HyperBossAIFramework.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(55,7): warning C4263: ﾡﾰbool UBossDataProviderComponent::IsDataValid(void) constﾡﾱ: ﾳ￉ￔﾱﾺﾯￊ�ﾲﾻￖ￘￐ﾴ￈ￎﾺￎﾻ￹￀￠￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�
+	bool IsDataValid() const;
+	     ^
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperBossAIFramework\Public\BossDataProviderComponent.h(16,32): warning C4264: ﾡﾰEDataValidationResult UObject::IsDataValid(FDataValidationContext &) constﾡﾱ: ﾲﾻￖ￘￐ﾴﾻ￹ﾡﾰUObjectﾡﾱￖ￐ﾵￄ￐￩ￄ￢ﾳ￉ￔﾱﾺﾯￊ�ﾣﾻﾺﾯￊ�ﾱﾻￒ￾ﾲ￘
+class HYPERBOSSAIFRAMEWORK_API UBossDataProviderComponent : public UActorComponent
+                               ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(1098,48): note: ﾲￎﾼ￻ﾡﾰUObject::IsDataValidﾡﾱﾵￄ￉￹ￃ￷
+	COREUOBJECT_API virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const;
+	                                              ^
+E:\Games\EpicGames\UE_5.9\Engine\Source\Runtime\CoreUObject\Public\UObject\Object.h(104,7): note: ﾲￎﾼ￻ﾡﾰUObjectﾡﾱﾵￄ￉￹ￃ￷
+class UObject : public UObjectBaseUtility
+      ^
+[651/787] Link [x64] UnrealEditor-HyperBossAIFramework.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperBossAIFramework/UnrealEditor-HyperBossAIFramework.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperBossAIFramework/UnrealEditor-HyperBossAIFramework.exp
+[652/787] Compile [x64] HyperComboGraphEditor.cpp
+[653/787] Link [x64] UnrealEditor-HyperBossAIFramework.dll
+[654/787] Compile [x64] Module.HyperComboGraphEditor.cpp
+[655/787] Compile [x64] Module.HyperCheatManager.cpp
+[656/787] Compile [x64] Module.HyperBuildingSystem.cpp
+[657/787] Link [x64] UnrealEditor-HyperBuildingSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperBuildingSystem/UnrealEditor-HyperBuildingSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperBuildingSystem/UnrealEditor-HyperBuildingSystem.exp
+[658/787] Compile [x64] HyperComboGraphFactory.cpp
+[659/787] Link [x64] UnrealEditor-HyperBuildingSystem.dll
+[660/787] Compile [x64] HyperCheatManager.cpp
+[661/787] Link [x64] UnrealEditor-HyperCheatManager.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCheatManager/UnrealEditor-HyperCheatManager.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCheatManager/UnrealEditor-HyperCheatManager.exp
+[662/787] Link [x64] UnrealEditor-HyperCheatManager.dll
+[663/787] Compile [x64] HyperCraftingSystem.cpp
+[664/787] Compile [x64] RerouteNodeDetailsCustomization.cpp
+[665/787] Link [x64] UnrealEditor-HyperComboGraphEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperComboGraphEditor/UnrealEditor-HyperComboGraphEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperComboGraphEditor/UnrealEditor-HyperComboGraphEditor.exp
+[666/787] Compile [x64] HyperCraftRecipeDataAsset.cpp
+[667/787] Link [x64] UnrealEditor-HyperComboGraphEditor.dll
+[668/787] Compile [x64] HyperCraftingFunctionLibrary.cpp
+[669/787] Compile [x64] HyperBuildableComponent.cpp
+[670/787] Compile [x64] HyperCraftingComponent.cpp
+[671/787] Compile [x64] HyperProceduralStorageComponent.cpp
+[672/787] Compile [x64] ADSDialogueFactory.cpp
+[673/787] Compile [x64] HyperItemsManagerComponent.cpp
+[674/787] Compile [x64] ADSGraphEditorStyle.cpp
+[675/787] Compile [x64] HyperStorage.cpp
+[676/787] Compile [x64] ADSWorldDialogueFactory.cpp
+[677/787] Compile [x64] HyperVendorComponent.cpp
+[678/787] Compile [x64] Module.HyperCraftingSystem.cpp
+[679/787] Link [x64] UnrealEditor-HyperCraftingSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCraftingSystem/UnrealEditor-HyperCraftingSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperCraftingSystem/UnrealEditor-HyperCraftingSystem.exp
+[680/787] Compile [x64] ADSGraphNodeDetailCustomization.cpp
+[681/787] Compile [x64] Module.HyperDialogueSystemEditor.cpp
+[682/787] Link [x64] UnrealEditor-HyperCraftingSystem.dll
+[683/787] Compile [x64] HyperDialogueSystemEditor.cpp
+[684/787] Compile [x64] AnimGraphNode_HyperBlendByMask.cpp
+[685/787] Compile [x64] AnimGraphNode_HyperBlendPosesByGameplayTag.cpp
+[686/787] Compile [x64] HyperEditorCommands.cpp
+[687/787] Compile [x64] HyperEditorStyle.cpp
+[688/787] Compile [x64] HyperDataAssetCreatorInfoHolder.cpp
+[689/787] Compile [x64] Hyper_LookAtTarget.cpp
+[690/787] Compile [x64] HyperExecutionsSystem.cpp
+[691/787] Compile [x64] HyperExecutionConditionsFragment.cpp
+[692/787] Compile [x64] ADSEditorSubsystem.cpp
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperDialogueSystemEditor\Private\ADSEditorSubsystem.cpp(1113,20): warning C4996: 'UMetaHumanPerformance::VisualizationMesh': This variable is deprecated. Please use VisualizationObject instead. - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+        Performance->VisualizationMesh = VisMesh;
+                   ^
+F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperDialogueSystemEditor\Private\ADSEditorSubsystem.cpp(1150,23): warning C4996: 'UMetaHumanPerformance::ContainsAnimationData': ContainsAnimationData() is deprecated. Use new ContainsAnimationDataType function which takes the data type as a parameter - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+    if (!Performance->ContainsAnimationData())
+                      ^
+[693/787] Link [x64] UnrealEditor-HyperDialogueSystemEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperDialogueSystemEditor/UnrealEditor-HyperDialogueSystemEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperDialogueSystemEditor/UnrealEditor-HyperDialogueSystemEditor.exp
+[694/787] Compile [x64] HyperEditor.cpp
+[695/787] Link [x64] UnrealEditor-HyperDialogueSystemEditor.dll
+[696/787] Compile [x64] HyperGASCommands.cpp
+[697/787] Compile [x64] HyperEditorFunctionLibrary.cpp
+[698/787] Compile [x64] HyperExecutionCondition.cpp
+[699/787] Compile [x64] Module.HyperEditor.cpp
+[700/787] Link [x64] UnrealEditor-HyperEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperEditor/UnrealEditor-HyperEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperEditor/UnrealEditor-HyperEditor.exp
+[701/787] Compile [x64] HyperGASEditorSubsystem.cpp
+[702/787] Compile [x64] HyperExecutorComponent.cpp
+[703/787] Compile [x64] Module.HyperGASEditor.cpp
+[704/787] Link [x64] UnrealEditor-HyperEditor.dll
+[705/787] Compile [x64] HyperGASEditor.cpp
+[706/787] Compile [x64] ALSLoadingScreenSettings.cpp
+[707/787] Link [x64] UnrealEditor-HyperGASEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGASEditor/UnrealEditor-HyperGASEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperGASEditor/UnrealEditor-HyperGASEditor.exp
+[708/787] Compile [x64] Module.HyperExecutionsSystem.cpp
+[709/787] Link [x64] UnrealEditor-HyperExecutionsSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperExecutionsSystem/UnrealEditor-HyperExecutionsSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperExecutionsSystem/UnrealEditor-HyperExecutionsSystem.exp
+[710/787] Link [x64] UnrealEditor-HyperGASEditor.dll
+[711/787] Link [x64] UnrealEditor-HyperExecutionsSystem.dll
+[712/787] Compile [x64] ALSLoadingScreensSubsystem.cpp
+[713/787] Compile [x64] AMSMapEditorCommands.cpp
+[714/787] Compile [x64] HyperLoadingScreen.cpp
+[715/787] Compile [x64] AMSMapEditorStyle.cpp
+[716/787] Compile [x64] AMSMapsEditorSubsystem.cpp
+[717/787] Compile [x64] Module.HyperLoadingScreen.cpp
+[718/787] Link [x64] UnrealEditor-HyperLoadingScreen.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperLoadingScreen/UnrealEditor-HyperLoadingScreen.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperLoadingScreen/UnrealEditor-HyperLoadingScreen.exp
+[719/787] Compile [x64] Logging.cpp
+[720/787] Link [x64] UnrealEditor-HyperLoadingScreen.dll
+[721/787] Compile [x64] Module.HyperMapsEditor.cpp
+[722/787] Compile [x64] HyperMoralitySystem.cpp
+[723/787] Compile [x64] HyperMoralityComponent.cpp
+[724/787] Compile [x64] Logging.cpp
+[725/787] Compile [x64] HyperMapsEditor.cpp
+[726/787] Link [x64] UnrealEditor-HyperMapsEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMapsEditor/UnrealEditor-HyperMapsEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMapsEditor/UnrealEditor-HyperMapsEditor.exp
+[727/787] Compile [x64] Module.HyperMoralitySystem.cpp
+[728/787] Link [x64] UnrealEditor-HyperMoralitySystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMoralitySystem/UnrealEditor-HyperMoralitySystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMoralitySystem/UnrealEditor-HyperMoralitySystem.exp
+[729/787] Link [x64] UnrealEditor-HyperMapsEditor.dll
+[730/787] Compile [x64] HyperMusicManager.cpp
+[731/787] Link [x64] UnrealEditor-HyperMoralitySystem.dll
+[732/787] Compile [x64] Logging.cpp
+[733/787] Compile [x64] AQSQuestFactory.cpp
+[734/787] Compile [x64] HyperQuestSystemEditor.cpp
+[735/787] Compile [x64] Module.HyperQuestSystemEditor.cpp
+[736/787] Compile [x64] Module.HyperSaveSystemEditor.cpp
+[737/787] Link [x64] UnrealEditor-HyperQuestSystemEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperQuestSystemEditor/UnrealEditor-HyperQuestSystemEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperQuestSystemEditor/UnrealEditor-HyperQuestSystemEditor.exp
+[738/787] Compile [x64] HyperSaveSystemEditor.cpp
+[739/787] Link [x64] UnrealEditor-HyperQuestSystemEditor.dll
+[740/787] Compile [x64] HyperSkillTreeEditor.cpp
+[741/787] Compile [x64] HyperSkillTreeFactory.cpp
+[742/787] Compile [x64] HyperMusicVolume.cpp
+[743/787] Compile [x64] Module.HyperSkillTreeEditor.cpp
+[744/787] Link [x64] UnrealEditor-HyperSkillTreeEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSkillTreeEditor/UnrealEditor-HyperSkillTreeEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSkillTreeEditor/UnrealEditor-HyperSkillTreeEditor.exp
+[745/787] Compile [x64] Module.HyperMusicManager.cpp
+[746/787] Compile [x64] SALSSaveSlotPicker.cpp
+[747/787] Link [x64] UnrealEditor-HyperSaveSystemEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSaveSystemEditor/UnrealEditor-HyperSaveSystemEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSaveSystemEditor/UnrealEditor-HyperSaveSystemEditor.exp
+[748/787] Compile [x64] HyperMusicComponent.cpp
+[749/787] Link [x64] UnrealEditor-HyperMusicManager.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMusicManager/UnrealEditor-HyperMusicManager.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperMusicManager/UnrealEditor-HyperMusicManager.exp
+[750/787] Link [x64] UnrealEditor-HyperSkillTreeEditor.dll
+[751/787] Link [x64] UnrealEditor-HyperSaveSystemEditor.dll
+[752/787] Compile [x64] HyperSpellActions.cpp
+[753/787] Link [x64] UnrealEditor-HyperMusicManager.dll
+[754/787] Compile [x64] Logging.cpp
+[755/787] Compile [x64] HyperStateMachineEditor.cpp
+[756/787] Compile [x64] HyperBuffAction.cpp
+[757/787] Compile [x64] ASMFSMFactory.cpp
+[758/787] Compile [x64] HyperCureAction.cpp
+[759/787] Compile [x64] Module.HyperStateMachineEditor.cpp
+[760/787] Link [x64] UnrealEditor-HyperStateMachineEditor.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStateMachineEditor/UnrealEditor-HyperStateMachineEditor.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStateMachineEditor/UnrealEditor-HyperStateMachineEditor.exp
+[761/787] Link [x64] UnrealEditor-HyperStateMachineEditor.dll
+[762/787] Compile [x64] HyperSpellProjectileAction.cpp
+[763/787] Compile [x64] Module.HyperSpellActions.cpp
+[764/787] Compile [x64] HyperDamageOverTimeStatusEffect.cpp
+[765/787] Compile [x64] HyperBaseStatusEffect.cpp
+[766/787] Compile [x64] HyperForDurationStatusEffect.cpp
+[767/787] Compile [x64] HyperStatusEffectSystem.cpp
+[768/787] Compile [x64] HyperInstantStatusEffect.cpp
+[769/787] Compile [x64] HyperSummonAction.cpp
+[770/787] Link [x64] UnrealEditor-HyperSpellActions.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSpellActions/UnrealEditor-HyperSpellActions.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperSpellActions/UnrealEditor-HyperSpellActions.exp
+[771/787] Link [x64] UnrealEditor-HyperSpellActions.dll
+[772/787] Compile [x64] HyperStatusTypes.cpp
+[773/787] Compile [x64] HyperFlyComponent.cpp
+[774/787] Compile [x64] HyperStatusEffectManagerComponent.cpp
+[775/787] Compile [x64] HyperVehicleSystem.cpp
+[776/787] Compile [x64] Module.HyperStatusEffectSystem.cpp
+[777/787] Link [x64] UnrealEditor-HyperStatusEffectSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStatusEffectSystem/UnrealEditor-HyperStatusEffectSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperStatusEffectSystem/UnrealEditor-HyperStatusEffectSystem.exp
+[778/787] Link [x64] UnrealEditor-HyperStatusEffectSystem.dll
+[779/787] Compile [x64] Logging.cpp
+[780/787] Compile [x64] HyperBoatVehiclePawn.cpp
+[781/787] Compile [x64] HyperFlyingVehicle.cpp
+[782/787] Compile [x64] HyperWaterVehicleComponent.cpp
+[783/787] Compile [x64] Module.HyperVehicleSystem.cpp
+[784/787] Compile [x64] HyperWheeledVehiclePawn.cpp
+[785/787] Link [x64] UnrealEditor-HyperVehicleSystem.lib
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperVehicleSystem/UnrealEditor-HyperVehicleSystem.lib ﾺￍﾶￔￏ￳ F:/Projects/UnrealEngine5/ProjectA/Plugins/HyperRPGFramework/Intermediate/Build/Win64/x64/UnrealEditor/Development/HyperVehicleSystem/UnrealEditor-HyperVehicleSystem.exp
+[786/787] Link [x64] UnrealEditor-HyperVehicleSystem.dll
+[787/787] WriteMetadata ProjectAEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 612.57 seconds
+Output binary: E:\Games\EpicGames\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Trace written to file C:\Users\protein\AppData\Local\UnrealBuildTool\Trace.uba with size 298.9kb

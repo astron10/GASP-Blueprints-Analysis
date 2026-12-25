@@ -1,0 +1,96 @@
+{
+ "official_struct": "/Game/Blueprints/Data/S_CharacterPropertiesForAnimation",
+ "source": "Phase3H-R3/Evidence/phase3hr3_cmc_Get_PropertiesForAnimation.dsl",
+ "fields": [
+  {
+   "official_field": "InputState",
+   "official_source": "self.CharacterInputState (official SandboxCharacter_CMC)",
+   "hyper_existing_or_new": "No direct existing equivalent in current Hyper instance (input handled by ACF); not added this phase",
+   "status": "UNRESOLVED/NOT_IMPLEMENTED"
+  },
+  {
+   "official_field": "MovementMode",
+   "official_source": "CMC.MovementMode with official E_MovementMode; Falling/Swimming→NewEnumerator5 etc",
+   "hyper_existing_or_new": "Existing EHyperMMMovementMode OnGround/InAir/None used by Phase3G Chooser; no enum remap in C++",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "Stance",
+   "official_source": "CMC.IsCrouching => E_Stance",
+   "hyper_existing_or_new": "Existing Stance updated from CharacterOwner bIsCrouched",
+   "status": "VERIFIED existing mapping"
+  },
+  {
+   "official_field": "RotationMode",
+   "official_source": "CMC.bOrientRotationToMovement => E_RotationMode",
+   "hyper_existing_or_new": "Existing RotationMode via MovementComp->IsCharacterStrafing() (ACF semantic; not same raw boolean)",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "Gait",
+   "official_source": "self.Gait of SandboxCharacter_CMC",
+   "hyper_existing_or_new": "Existing Gait from MotionComp->GetGait() else ACF CMC current locomotion state; not speed heuristic",
+   "status": "VERIFIED existing source"
+  },
+  {
+   "official_field": "ActorTransform",
+   "official_source": "self.GetTransform()",
+   "hyper_existing_or_new": "Existing CharacterTransform = CharacterOwner->GetActorTransform()",
+   "status": "VERIFIED"
+  },
+  {
+   "official_field": "Velocity",
+   "official_source": "CMC.Velocity",
+   "hyper_existing_or_new": "Existing Velocity = MovementComp->Velocity",
+   "status": "VERIFIED"
+  },
+  {
+   "official_field": "InputAcceleration",
+   "official_source": "CMC.GetCurrentAcceleration()",
+   "hyper_existing_or_new": "Existing AccelerationVector = MovementComp->GetCurrentAcceleration()",
+   "status": "VERIFIED"
+  },
+  {
+   "official_field": "CurrentMaxAcceleration",
+   "official_source": "CMC.GetMaxAcceleration()",
+   "hyper_existing_or_new": "Existing MaxAccel local used for AccelerationAmount; no dedicated field",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "CurrentMaxDeceleration",
+   "official_source": "CMC.BrakingDecelerationWalking",
+   "hyper_existing_or_new": "Not stored as dedicated field; accessible via CMC; not changed",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "OrientationIntent",
+   "official_source": "self.K2_GetActorRotation()",
+   "hyper_existing_or_new": "NEW FRotator OrientationIntent=CharacterOwner->GetActorRotation() in RefreshMMEssentialValues",
+   "status": "VERIFIED implemented"
+  },
+  {
+   "official_field": "AimingRotation",
+   "official_source": "IsLocallyControlled ? GetControlRotation() : GetBaseAimRotation()",
+   "hyper_existing_or_new": "NEW FRotator AimingRotation assigned each EssentialValues; ControlRotation remains separate",
+   "status": "VERIFIED implemented"
+  },
+  {
+   "official_field": "JustLanded",
+   "official_source": "self.JustLanded (writer UNRESOLVED)",
+   "hyper_existing_or_new": "Existing bJustLanded=bWasInAirLastUpdate&&!bInAirNow in RefreshMMEssentialValues; its exact official write timing unknown",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "LandVelocity",
+   "official_source": "self.LandVelocity (writer UNRESOLVED)",
+   "hyper_existing_or_new": "Existing LandVelocity from Velocity_LastFrame or MotionComp->LandVelocity on bJustLanded",
+   "status": "PARTIALLY_VERIFIED"
+  },
+  {
+   "official_field": "GroundNormal",
+   "official_source": "ImpactNormal of FindFloorResult(CMC.CurrentFloor).HitResult",
+   "hyper_existing_or_new": "NEW FVector GroundNormal = MovementComp->CurrentFloor.HitResult.ImpactNormal; PIE ground normal (0,0,1)",
+   "status": "VERIFIED implemented"
+  }
+ ]
+}

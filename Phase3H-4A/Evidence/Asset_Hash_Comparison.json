@@ -1,0 +1,34 @@
+[
+ {
+  "key": "chooserCopy",
+  "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Animation\\CHT_PoseSearchDatabases_Dense_HyperUEFN.uasset",
+  "before_sha256": "72725B2BF01E09E2187430979DE8C83631BC6F6C703DA137DAEB9A22927CDFF3",
+  "after_sha256": "72725B2BF01E09E2187430979DE8C83631BC6F6C703DA137DAEB9A22927CDFF3",
+  "unchanged": true,
+  "mtime": 1798210028.878059
+ },
+ {
+  "key": "officialABP",
+  "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\Blueprints\\SandboxCharacter_CMC_ABP.uasset",
+  "before_sha256": "2CE5CD694A3ECD6F26136191660C7E65E230A2D41F39D93F0865836F7989EF62",
+  "after_sha256": "2CE5CD694A3ECD6F26136191660C7E65E230A2D41F39D93F0865836F7989EF62",
+  "unchanged": true,
+  "mtime": 1798197491.1239593
+ },
+ {
+  "key": "formalABP",
+  "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Animation\\ABP_HyperUEFN_Player.uasset",
+  "before_sha256": "4FBBC8AF2A6C11173E10DA07115A0FC12EC57BFDC40E7C14E80F1FEA319BE383",
+  "after_sha256": "4FBBC8AF2A6C11173E10DA07115A0FC12EC57BFDC40E7C14E80F1FEA319BE383",
+  "unchanged": true,
+  "mtime": 1798209864.7542608
+ },
+ {
+  "key": "officialCHT",
+  "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\Characters\\UEFN_Mannequin\\Animations\\MotionMatchingData\\CHT_PoseSearchDatabases_Dense.uasset",
+  "before_sha256": "73E0FF508ECB53EB34C7D56DF683A5E0F610D4A64BFBF5C45452B289EE976FDA",
+  "after_sha256": "73E0FF508ECB53EB34C7D56DF683A5E0F610D4A64BFBF5C45452B289EE976FDA",
+  "unchanged": true,
+  "mtime": 1798197493.030118
+ }
+]

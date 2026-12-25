@@ -1,0 +1,21 @@
+{
+ "modified": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "before_sha256": "a255b2767a2f25b9c162234b6e14516468035f2f39a804dfc2f765e5dc276f9a",
+   "after_sha256": "4b43c1afe07b2f861e5f68be052dbad9280f70dc04e448b88eb7ca0912c1b6fc",
+   "modified": true
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "before_sha256": "c63d1353f349747659b2058a0d9e0eb7404a73acff052e1dc424d9e3ae1a101b",
+   "after_sha256": "7f4f67636cdc2b22fa86d979d3cc2f5bc3c8251188214a26af2334e9b284a6f0",
+   "modified": true
+  }
+ ],
+ "unchanged_backup_files": [
+  "F:\\Projects\\UnrealEngine5\\_backup\\Phase3H-4A_20261226_PreWork\\HyperMotionMatchingTypes.h",
+  "F:\\Projects\\UnrealEngine5\\_backup\\Phase3H-4A_20261226_PreWork\\HyperMotionMatchingComponent.h"
+ ],
+ "no_asset_writes": true
+}

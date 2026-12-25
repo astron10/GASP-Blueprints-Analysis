@@ -1,0 +1,8 @@
+# Phase3H-4A — Trajectory Compatibility
+
+- **未重写/未替换** Trajectory；保留 `Update_Trajectory`（cpp 现约 189-212 行）的 `PoseSearchGenerateTransformTrajectory` + `HandleTransformTrajectoryWorldCollisions` + GetTransformTrajectoryVelocity（Past/Current/Future）。
+- 本阶段顺序修正后 `Update_Trajectory` 在 `Update_EssentialValues` 前运行（官方顺序）；其使用的 Speed2D/TrajectoryGenerationData 为上一帧缓存（官方 Update_Logic 同样先 Trajectory 后 Essential），DeltaSeconds=LastDeltaSeconds，历史 Trajectory 上帧缓存，PreviousDesiredControllerYaw 原逻辑不变。
+- 官方对照（R2 `Update_Trajectory.dsl`）：官方同样使用 `Speed2D>0` 选 Idle/Moving、GetDeltaSeconds、self.Trajectory、PreviousDesiredControllerYaw，参数末尾 -1.0,30,0.1,15；世界碰撞 bApplyGravity=true、FloorCollisionsOffset=.01、MaxObstacleHeight=150。Hyper 调用 `HandleTransformTrajectoryWorldCollisions(CharacterOwner,this,OutTrajectory,true,.01,...,TraceTypeQuery1,false,IgnoredActors,None,true,150)`，使用了 ACF CharacterOwner 作为碰撞世界上下文。参数/查询通道有差异，本轮未证明必须改，**保留并标记风险**。
+- 输入/风险表：CMC.Velocity、Speed2D（=Velocity.Size2D）、Acceleration（AccelerationVector 当前用 CMC.GetCurrentAcceleration）、ActorTransform（CharacterTransform）、Controller Yaw（PreviousDesiredControllerYaw 来自 ControlRotation.Yaw；**ControlRotation 未更新→可能0**）、TrajectoryGenerationData（现有 editable 结构）、DeltaSeconds、Trajectory 历史、WorldCollision 参数（差异已列）。
+- **PoseSearch 库内部直接读取标准 CharacterMovementComponent 哪些属性**：本地 DSL 无法看到内部实现，本轮未读引擎源码 → NOT_VERIFIED；官方注释已警告自定义 CMC 可能需要自定义 Generate Trajectory。ACF CMC 对应数据：Hyper 已用 CMC 的 Velocity/Acceleration/IsFalling/IsMovingOnGround/ActorTransform/Speed2D 等（现有 C++ 适配）。Phase3H-4A PIE 214/214采样 Trajectory 46 非空，未报 no-trajectory，说明当前链路可用；并不证明 ACF CMC 所有语义等价。未改 ACF CMC。
+- 是否需要进一步修改：**当前不必须；建议后续独立验证**（PoseSearch 库与 ACF CMC 属性语义、ControlRotation 来源、碰撞参数）。本轮未改轨迹源。

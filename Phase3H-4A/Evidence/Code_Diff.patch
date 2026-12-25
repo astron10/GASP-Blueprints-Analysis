@@ -1,0 +1,100 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-4A_20261226_PreWork\HyperMotionMatchingAnimInstance.cpp
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp
+@@ -66,11 +66,20 @@
+ 
+ 	bIsSandboxCharacterValid = true;
+ 
++	// Phase3H-4A: match the exported official Update_Logic order.
++	// Keep the legacy CVar/traversal hooks after the official chain; CVar updates remain
++	// intentionally outside the evidence-backed sequence (Update_CVarDrivenVariables is a no-op).
++	Update_Trajectory();
+ 	Update_EssentialValues();
+-	Update_Trajectory();
+ 	Update_States();
+-	Update_MovementDirection();
+-	Update_TargetRotation();
++	if (bUseExperimentalStateMachine)
++	{
++		Update_MovementDirection();
++	}
++	else
++	{
++		Update_TargetRotation();
++	}
+ 	Update_CVarDrivenVariables();
+ 	Update_Logic();
+ }
+@@ -82,6 +91,12 @@
+ 
+ 	// Reuse ACF's native offset-root result when the AnimGraph's OffsetRootBone node was evaluated.
+ 	RootTransform = bOffsetRootBoneEnabled ? RootTrans : CharacterTransform;
++	// Phase3H-4A rotation contract (official Get_PropertiesForAnimation evidence):
++	// OrientationIntent is the character's current actor rotation, not ControlRotation.
++	OrientationIntent = CharacterOwner->GetActorRotation();
++	// AimingRotation is controller aim for locally controlled pawns and base aim rotation otherwise.
++	AimingRotation = CharacterOwner->IsLocallyControlled() ? CharacterOwner->GetControlRotation() : CharacterOwner->GetBaseAimRotation();
++	GroundNormal = MovementComp->CurrentFloor.HitResult.ImpactNormal;
+ 
+ 	Acceleration_LastFrame = AccelerationVector;
+ 	AccelerationVector = MovementComp->GetCurrentAcceleration();
+@@ -428,7 +443,7 @@
+ 	{
+ 		return FVector2D::ZeroVector;
+ 	}
+-	return FromRotatorToAimOffset(ControlRotation);
++	return FromRotatorToAimOffset(AimingRotation);
+ }
+ 
+ float UHyperMotionMatchingAnimInstance::Get_AO_Yaw() const
+@@ -541,7 +556,8 @@
+ 	}
+ 
+ 	const FVector DirectionVector = Trj_FutureVelocity.IsNearlyZero() ? Velocity : Trj_FutureVelocity;
+-	const float Angle = UKismetAnimationLibrary::CalculateDirection(DirectionVector, CharacterOwner->GetActorRotation());
++	// Official Update_MovementDirection uses CharacterProperties.OrientationIntent.
++	const float Angle = UKismetAnimationLibrary::CalculateDirection(DirectionVector, OrientationIntent);
+ 	if (Angle >= -45.f && Angle < 45.f)
+ 	{
+ 		MovementDirection = EHyperDirection::Front;
+@@ -568,15 +584,14 @@
+ 	}
+ 
+ 	const FRotator PreviousTarget = TargetRotation;
++	// Official Update_TargetRotation uses CharacterProperties.OrientationIntent for both modes.
++	// Strafe adds the (existing, configurable) strafe yaw offset; ControlRotation is not OrientationIntent.
++	TargetRotation = OrientationIntent;
+ 	if (RotationMode == EHyperMMRotationMode::Strafe)
+ 	{
+-		TargetRotation = ControlRotation;
+-	}
+-	else
+-	{
+-		TargetRotation = CharacterOwner->GetActorRotation();
+-	}
+-	TargetRotationDelta = FRotator::NormalizeAxis(TargetRotation.Yaw - CharacterOwner->GetActorRotation().Yaw);
++		TargetRotation.Yaw += Get_StrafeYawRotationOffset();
++	}
++	TargetRotationDelta = FRotator::NormalizeAxis(TargetRotation.Yaw - RootTransform.Rotator().Yaw);
+ 	if (!TargetRotation.Equals(PreviousTarget, 0.1f))
+ 	{
+ 		TargetRotationOnTransitionStart = PreviousTarget;
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-4A_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -311,7 +311,16 @@
+ 	FTransform CharacterTransform_LastFrame;
+ 
+ 	UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Essential Values", Transient)
+-	FTransform RootTransform;
++FTransform RootTransform;
++/** Current character actor rotation. Official CharacterProperties.OrientationIntent semantics (Phase3H-4A). */
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Orientation", Transient)
++FRotator OrientationIntent = FRotator::ZeroRotator;
++/** Locally controlled: Controller aim rotation; otherwise base aim rotation. Official AimingRotation semantics. */
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Orientation", Transient)
++FRotator AimingRotation = FRotator::ZeroRotator;
++/** Floor hit normal from ACF CMC CurrentFloor (official CharacterProperties.GroundNormal source). */
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Essential Values", Transient)
++FVector GroundNormal = FVector::UpVector;
+ 
+ 	UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Essential Values", Transient)
+ 	bool HasAcceleration = false;
