@@ -1,0 +1,5 @@
+{
+ "status": "NO_CONNECTIONS_AVAILABLE",
+ "connections": [],
+ "reason": "EventGraph DSL empty due unresolved AnimNotify_Transition custom nodes; no node/pin enumerator available"
+}

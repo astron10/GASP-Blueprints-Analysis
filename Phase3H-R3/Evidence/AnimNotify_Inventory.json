@@ -1,0 +1,57 @@
+{
+ "status": "BLOCKED",
+ "notify_nodes": [
+  {
+   "name": "AnimNotify_Transition: Animation Finished",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: No Valid Anim",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Idle to Locomotion",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Locomotion To Idle",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: State Changed",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Pivot",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: \"Broke\" rotation",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Idle Break",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Turn In Place",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: Grounded to In Air",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: In Air to Locomotion",
+   "resolution": "UNRESOLVED"
+  },
+  {
+   "name": "AnimNotify_Transition: In Air to Idle",
+   "resolution": "UNRESOLVED"
+  }
+ ],
+ "asset_registry_notify_assets": "searched /Game assets with names containing animnotify and transition/sandbox: 0 matches (5572 assets scanned)",
+ "animations": "not searched/verified; no notify instances inspected",
+ "setter_functions_known": "Set_NotifyTransition_ReTransition(ReTransition:Boolean); Set_NotifyTransition_ToLoop(ToLoop:Boolean) (phase3hr2 exports)",
+ "direct_binding": "UNVERIFIED; cannot assume AnimNotify_Transition directly calls setters"
+}

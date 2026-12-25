@@ -1,0 +1,5 @@
+{
+ "mapping": [],
+ "status": "UNRESOLVED",
+ "notes": "EventGraph nodes unavailable; no actual notify→setter edge proven. SetBlendStackAnimFromChooser resets both notify vars; setters only direct writes from exported DSL."
+}

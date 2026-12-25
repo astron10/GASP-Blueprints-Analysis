@@ -1,0 +1,21 @@
+{
+ "verified_orientation_intent": {
+  "source": "SandboxCharacter_CMC.Get_PropertiesForAnimation",
+  "expression": "self.K2_GetActorRotation()",
+  "field": "CharacterProperties.OrientationIntent",
+  "status": "VERIFIED",
+  "evidence": "phase3hr3_cmc_Get_PropertiesForAnimation.dsl"
+ },
+ "verified_aiming_rotation": {
+  "expression": "IsLocallyControlled ? self.GetControlRotation() : self.GetBaseAimRotation()",
+  "status": "VERIFIED"
+ },
+ "control_rotation_assignment_in_anim_bp": "UNRESOLVED; no assignment in exported 68 function DSLs; only Debug_GetControlRotation read; EventGraph not exported",
+ "orientation_vs_control_relation": "NOT SAME SOURCE; OrientationIntent is actor rotation per Get_PropertiesForAnimation; ControlRotation feeds only AimingRotation in this verified function; rotation mode branches not fully examined",
+ "desired_facing": {
+  "function": "Get_DesiredFacing",
+  "non_sm": "Trajectory sample at t+0.5 .Facing",
+  "sm": "Quat(ComposeRotators(TargetRotation,(Yaw=-90)))",
+  "status": "VERIFIED"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "status": "UNRESOLVED_EXPORT_BLOCKED",
+ "nodes": [],
+ "node_count": 0,
+ "reason": "BlueprintDslToolset.Read EventGraph returned unresolved node types and empty DSL; Python/ObjectToolset nodes reads fail; EventGraph nodes not accessible through tested read-only APIs",
+ "unresolved_count": 12
+}

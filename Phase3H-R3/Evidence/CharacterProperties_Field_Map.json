@@ -1,0 +1,113 @@
+{
+ "struct": "/Game/Blueprints/Data/S_CharacterPropertiesForAnimation",
+ "source_function": "/Game/Blueprints/SandboxCharacter_CMC:Get_PropertiesForAnimation",
+ "evidence": "Evidence/phase3hr3_cmc_Get_PropertiesForAnimation.dsl",
+ "fields": [
+  {
+   "field": "InputState",
+   "official_source": "self.CharacterInputState (SandboxCharacter_CMC variable)",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "MovementMode",
+   "official_source": "self.CharacterMovement.MovementMode: MOVE_Falling/MOVE_Swimming→NewEnumerator5; else default E_MovementMode (NewEnumerator0 semantic ON_GROUND; literal default value verified)",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "Stance",
+   "official_source": "NavMovementComponent.IsCrouching(CMC) true→NewEnumerator1 else default NewEnumerator0",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "RotationMode",
+   "official_source": "CMC.bOrientRotationToMovement false→NewEnumerator1 else default NewEnumerator0",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "Gait",
+   "official_source": "self.Gait",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "ActorTransform",
+   "official_source": "self.GetTransform",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "Velocity",
+   "official_source": "MovementComponent.Velocity(CMC)",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "InputAcceleration",
+   "official_source": "CMC.GetCurrentAcceleration",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "CurrentMaxAcceleration",
+   "official_source": "CMC.GetMaxAcceleration",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "CurrentMaxDeceleration",
+   "official_source": "CMC.BrakingDecelerationWalking",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "OrientationIntent",
+   "official_source": "self.K2_GetActorRotation()",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "AimingRotation",
+   "official_source": "IsLocallyControlled ? self.GetControlRotation() : self.GetBaseAimRotation()",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "JustLanded",
+   "official_source": "self.JustLanded",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "LandVelocity",
+   "official_source": "self.LandVelocity",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  },
+  {
+   "field": "GroundNormal",
+   "official_source": "_impactnormal from BreakHitResult(FindFloorResult(CMC.CurrentFloor).HitResult)",
+   "write_location": "return make S_CharacterPropertiesForAnimation",
+   "usage_examples": [],
+   "status": "VERIFIED"
+  }
+ ],
+ "note": "Usage locations not exhaustively enumerated; field existence/source VERIFIED from actual exported Make node."
+}

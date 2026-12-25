@@ -1,0 +1,58 @@
+{
+ "struct": "/Game/Blueprints/Data/S_BlendStackInputs",
+ "writer": "SetBlendStackAnimFromChooser (threadsafe)",
+ "fields": [
+  {
+   "field": "Anim",
+   "writes": [
+    "SetBlendStackAnimFromChooser setmembers from chooser output; MM override"
+   ],
+   "consumer": "BlendStack_3.AnimationAsset"
+  },
+  {
+   "field": "Loop",
+   "writes": [
+    "SetBlendStackAnimFromChooser = PoseSearchLibrary.IsAnimationAssetLooping(output)"
+   ],
+   "consumer": "BlendStack_3.bLoop"
+  },
+  {
+   "field": "Start Time",
+   "writes": [
+    "SetBlendStackAnimFromChooser from chooser output StartTime"
+   ],
+   "consumer": "BlendStack_3.AnimationTime"
+  },
+  {
+   "field": "Blend Time",
+   "writes": [
+    "SetBlendStackAnimFromChooser from chooser output BlendTime"
+   ],
+   "consumer": "BlendStack_3.BlendTime"
+  },
+  {
+   "field": "Blend Profile",
+   "writes": [
+    "SetBlendStackAnimFromChooser from GetBlendProfileByName(chooserOutput.BlendProfile)"
+   ],
+   "consumer": "BlendStack_3.BlendProfile"
+  },
+  {
+   "field": "Tags",
+   "writes": [
+    "SetBlendStackAnimFromChooser from chooser output Tags"
+   ],
+   "consumer": "transition rules Tags"
+  },
+  {
+   "field": "BlendCurve",
+   "writes": [],
+   "default": "Linear (CDO read, phase3H R evidence)",
+   "consumer": "BlendStack_3.BlendOption? unverified",
+   "status": "UNRESOLVED WRITE SOURCE; no setmembers in exported functions; EventGraph unavailable"
+  }
+ ],
+ "other_writer_functions": "none found in 68 exported function DSLs except SetBlendStackAnimFromChooser; EventGraph unexported",
+ "Previous_BlendStackInputs": "set only in SetBlendStackAnimFromChooser from self.BlendStackInputs; VERIFIED",
+ "evidence": "phase3hr2_exports/SetBlendStackAnimFromChooser.dsl"
+}

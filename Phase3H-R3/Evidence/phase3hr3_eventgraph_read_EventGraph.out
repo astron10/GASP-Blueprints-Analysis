@@ -1,0 +1,14 @@
+Unresolved node types:
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Animation Finished" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: No Valid Anim" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Idle to Locomotion" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Locomotion To Idle" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: State Changed" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Pivot" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: "Broke" rotation" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Idle Break" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Turn In Place" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: Grounded to In Air" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: In Air to Locomotion" to a creatable node type
+  [unresolved-node-type] cannot resolve "AnimNotify_Transition: In Air to Idle" to a creatable node type
+  [unresolved-node-type] These could not be matched to a unique node type that a write can create (the name is ambiguous across classes, or the member is not among this graph's available nodes), so the DSL would not round-trip. Resolve or replace these nodes in the Blueprint editor before reading this graph through the DSL.

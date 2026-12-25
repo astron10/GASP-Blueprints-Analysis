@@ -1,0 +1,45 @@
+{
+ "status": "PARTIAL",
+ "verified_from_exported_dsl": [
+  {
+   "caller": "BlueprintThreadSafeUpdateAnimation",
+   "callee": "Update_Logic",
+   "condition": "HasOwningActor && UseThreadSafeUpdateAnimation",
+   "evidence": "Evidence/BlueprintDsl_Exports/BlueprintThreadSafeUpdateAnimation.dsl",
+   "status": "VERIFIED"
+  },
+  {
+   "caller": "Update_Logic",
+   "callee": "Update_Trajectory",
+   "evidence": "phase3hr2_exports/Update_Logic.dsl",
+   "status": "VERIFIED"
+  },
+  {
+   "caller": "Update_Logic",
+   "callee": "Update_EssentialValues",
+   "status": "VERIFIED"
+  },
+  {
+   "caller": "Update_Logic",
+   "callee": "Update_States",
+   "status": "VERIFIED"
+  },
+  {
+   "caller": "Update_Logic",
+   "callee": "Update_MovementDirection",
+   "condition": "UseExperimentalStateMachine == true",
+   "status": "VERIFIED"
+  },
+  {
+   "caller": "Update_Logic",
+   "callee": "Update_TargetRotation",
+   "condition": "UseExperimentalStateMachine == false",
+   "status": "VERIFIED"
+  }
+ ],
+ "not_found_callers": [
+  "Update_PropertiesFromCharacter",
+  "Update_CVarDrivenVariables"
+ ],
+ "unresolved": "EventGraph entry/tick/notify bindings not exported; caller of the two functions above still UNRESOLVED"
+}

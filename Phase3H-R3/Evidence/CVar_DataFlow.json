@@ -1,0 +1,45 @@
+{
+ "function": "Update_CVarDrivenVariables",
+ "thread_safe_flag": "not marked :threadsafe in exported fn header (unlike Update_States)",
+ "callers_in_exported_functions": "NONE found",
+ "caller_status": "UNRESOLVED (likely EventGraph, but not verified)",
+ "cvar": [
+  {
+   "cvar": "a.animnode.offsetrootbone.enable",
+   "type": "bool",
+   "target": "OffsetRootBoneEnabled"
+  },
+  {
+   "cvar": "DDCvar.MMDatabaseLOD",
+   "type": "int",
+   "target": "MMDatabaseLOD"
+  },
+  {
+   "cvar": "DDCvar.OffsetRootBone.TranslationRadius",
+   "type": "float",
+   "target": "OffsetRootTranslationRadius"
+  },
+  {
+   "cvar": "DDCVar.ThreadSafeAnimationUpdate.Enable",
+   "type": "bool",
+   "target": "UseThreadSafeUpdateAnimation"
+  },
+  {
+   "cvar": "DDCvar.DrawCharacterDebugShapes",
+   "type": "bool",
+   "target": "DebugExperimentalStateMachine"
+  },
+  {
+   "cvar": "DDCVar.ExperimentalStateMachine.Enable",
+   "type": "bool",
+   "target": "UseExperimentalStateMachine expression (plus component tags Force SM Setup/Force MM Setup)"
+  },
+  {
+   "cvar": "DDCVar.LocomotionSetupCMC",
+   "type": "int",
+   "target": "LocomotionSetup; then UseExperimentalStateMachine = Conv_IntToBool(LocomotionSetup) overwrites"
+  }
+ ],
+ "evidence": "phase3hr2_exports/Update_CVarDrivenVariables.dsl",
+ "status": "PARTIALLY_VERIFIED"
+}

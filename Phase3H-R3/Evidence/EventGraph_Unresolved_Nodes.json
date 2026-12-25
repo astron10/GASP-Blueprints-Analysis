@@ -1,0 +1,104 @@
+{
+ "status": "PARTIAL",
+ "source": "BlueprintDslToolset.Read scope=EventGraph official ABP",
+ "raw_error_file": "phase3hr3_eventgraph_read_EventGraph.out",
+ "unresolved": [
+  {
+   "label": "AnimNotify_Transition: Animation Finished",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Animation Finished",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: No Valid Anim",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: No Valid Anim",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Idle to Locomotion",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Idle to Locomotion",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Locomotion To Idle",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Locomotion To Idle",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: State Changed",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: State Changed",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Pivot",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Pivot",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: \"Broke\" rotation",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: \"Broke\" rotation",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Idle Break",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Idle Break",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Turn In Place",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Turn In Place",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: Grounded to In Air",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: Grounded to In Air",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: In Air to Locomotion",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: In Air to Locomotion",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  },
+  {
+   "label": "AnimNotify_Transition: In Air to Idle",
+   "resolution": "UNRESOLVED",
+   "guid": null,
+   "class": null,
+   "title": "AnimNotify_Transition: In Air to Idle",
+   "note": "Blueprint DSL returned unresolved-node-type; raw node data unavailable; cannot infer setter"
+  }
+ ],
+ "count": 12
+}

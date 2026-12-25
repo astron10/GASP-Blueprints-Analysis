@@ -1,0 +1,50 @@
+﻿{
+    "capturedAt":  "2026-12-26T00:08:10.5084646+08:00",
+    "files":  [
+                  {
+                      "key":  "altPathAsset",
+                      "path":  "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\Characters\\UEFN_Mannequin\\Animations\\SandboxCharacter_CMC_ABP.uasset",
+                      "exists":  false,
+                      "sha256":  null,
+                      "length":  0,
+                      "mtime":  null,
+                      "unchanged":  true
+                  },
+                  {
+                      "key":  "chooserCopy",
+                      "path":  "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Animation\\CHT_PoseSearchDatabases_Dense_HyperUEFN.uasset",
+                      "exists":  true,
+                      "sha256":  "72725B2BF01E09E2187430979DE8C83631BC6F6C703DA137DAEB9A22927CDFF3",
+                      "length":  35156,
+                      "mtime":  "2026-12-25T22:47:08.8780590+08:00",
+                      "unchanged":  true
+                  },
+                  {
+                      "key":  "officialABP",
+                      "path":  "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\Blueprints\\SandboxCharacter_CMC_ABP.uasset",
+                      "exists":  true,
+                      "sha256":  "2CE5CD694A3ECD6F26136191660C7E65E230A2D41F39D93F0865836F7989EF62",
+                      "length":  4087471,
+                      "mtime":  "2026-12-25T19:18:11.1239592+08:00",
+                      "unchanged":  true
+                  },
+                  {
+                      "key":  "formalABP",
+                      "path":  "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Animation\\ABP_HyperUEFN_Player.uasset",
+                      "exists":  true,
+                      "sha256":  "4FBBC8AF2A6C11173E10DA07115A0FC12EC57BFDC40E7C14E80F1FEA319BE383",
+                      "length":  119686,
+                      "mtime":  "2026-12-25T22:44:24.7542608+08:00",
+                      "unchanged":  true
+                  },
+                  {
+                      "key":  "officialCHT",
+                      "path":  "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\Characters\\UEFN_Mannequin\\Animations\\MotionMatchingData\\CHT_PoseSearchDatabases_Dense.uasset",
+                      "exists":  true,
+                      "sha256":  "73E0FF508ECB53EB34C7D56DF683A5E0F610D4A64BFBF5C45452B289EE976FDA",
+                      "length":  39628,
+                      "mtime":  "2026-12-25T19:18:13.0301180+08:00",
+                      "unchanged":  true
+                  }
+              ]
+}

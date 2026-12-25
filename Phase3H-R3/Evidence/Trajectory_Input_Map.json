@@ -1,0 +1,19 @@
+{
+ "official_function": "phase3hr2_exports/Update_Trajectory.dsl",
+ "official_inputs": [
+  "GetOwningComponent.GetAnimInstance",
+  "Speed2D>0?Moving:Idle TrajectoryGenerationData",
+  "GetDeltaSeconds",
+  "previous self.Trajectory",
+  "self.PreviousDesiredControllerYaw",
+  "-1.0,30,0.1,15 args",
+  "HandleTransformTrajectoryWorldCollisions bApplyGravity=true, FloorCollisionsOffset=.01, MaxObstacleHeight=150"
+ ],
+ "acf_hyper_adaptation": "HyperMotionMatchingAnimInstance.cpp Update_Trajectory (lines 189-212) calls PoseSearchGenerateTransformTrajectory(this, TrajectoryData, LastDeltaSeconds, Trajectory, PreviousDesiredControllerYaw, OutTrajectory, -1.f,30,0.1f,15) and HandleTransformTrajectoryWorldCollisions(CharacterOwner,this,...,150.f)",
+ "risks": [
+  "Official comment: custom CMC may need custom Generate Trajectory; PoseSearch library internal direct CMC property reads NOT_VERIFIED from Blueprint/export",
+  "Hyper uses C++ CharacterOwner/CMC values directly, not official CharacterProperties pipeline",
+  "ControlRotation/PreviousDesiredControllerYaw update unresolved (ControlRotation read in Hyper; no write found)",
+  "ACF CMC semantic/coordinate diffs not exhaustively source-verified"
+ ]
+}
