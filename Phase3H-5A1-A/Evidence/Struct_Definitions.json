@@ -1,0 +1,17 @@
+{
+ "struct": "FHyperBlendStackInputs",
+ "USTRUCT": "BlueprintType",
+ "fields": {
+  "Anim": "TObjectPtr<UAnimationAsset>, default nullptr",
+  "Loop": "bool, default false",
+  "StartTime": "float, default 0.0",
+  "BlendTime": "float, default 0.0",
+  "BlendCurve": "EAlphaBlendOption, default Linear",
+  "BlendProfile": "TObjectPtr<UBlendProfile>, default nullptr",
+  "Tags": "TArray<FName>, default empty"
+ },
+ "instance_properties": [
+  "BlendStackInputs (EditAnywhere BlueprintReadWrite)",
+  "Previous_BlendStackInputs (EditAnywhere BlueprintReadWrite)"
+ ]
+}

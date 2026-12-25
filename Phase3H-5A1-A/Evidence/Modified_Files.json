@@ -1,0 +1,16 @@
+{
+ "files": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "change": "added FHyperBlendStackInputs USTRUCT + BlendStackInputs/Previous_BlendStackInputs UPROPERTY",
+   "before_sha256": "DA9C3411D9A9C0A701FE45A0589918DB2D13D6B9BAA8F74367D0B44FAB66D557",
+   "after_sha256": "430453211B39564680BDA7589C8E3D6B81610A20C5A5D704FE4A2FE60202F865"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "change": "unchanged",
+   "before_sha256": "FE5D000138BA85645095A8E4913C579D3E9FD8A7307FFE4871FA2BAC4F1A9756",
+   "after_sha256": "FE5D000138BA85645095A8E4913C579D3E9FD8A7307FFE4871FA2BAC4F1A9756"
+  }
+ ]
+}

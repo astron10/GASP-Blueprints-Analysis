@@ -1,0 +1,48 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-A_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -13,7 +13,33 @@
+ #include "BoneControllers/AnimNode_OffsetRootBone.h"
+ #include "BoneControllers/AnimNode_OrientationWarping.h"
+ #include "PoseSearch/PoseSearchTrajectoryLibrary.h"
++#include "AlphaBlend.h"
+ #include "HyperMotionMatchingAnimInstance.generated.h"
++
++class UAnimationAsset;
++class UBlendProfile;
++
++/** Phase3H-5A1-A: Blueprint-compatible GASP S_BlendStackInputs data contract. */
++USTRUCT(BlueprintType)
++struct HYPERCHARACTERCONTROLLER_API FHyperBlendStackInputs
++{
++	GENERATED_BODY()
++
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	TObjectPtr<UAnimationAsset> Anim = nullptr;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	bool Loop = false;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	float StartTime = 0.f;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	float BlendTime = 0.f;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	EAlphaBlendOption BlendCurve = EAlphaBlendOption::Linear;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	TObjectPtr<UBlendProfile> BlendProfile = nullptr;
++	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++	TArray<FName> Tags;
++};
+ 
+ class UChooserTable;
+ class UPoseSearchDatabase;
+@@ -338,6 +364,11 @@
+ bool bInputCrouchHeld = false;
+ UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
+ bool bInputJumpHeld = false;
++/** Phase3H-5A1-A: BlendStack inputs contract; not wired to AnimGraph in this batch. */
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++FHyperBlendStackInputs BlendStackInputs;
++UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HyperMM|BlendStack")
++FHyperBlendStackInputs Previous_BlendStackInputs;
+ UFUNCTION(BlueprintCallable, Category = "HyperMM|Input State")
+ void SetPlayerInputState(FVector2D InMove, FVector2D InLook, bool bSprint, bool bWalkToggle, bool bCrouch, bool bJump, bool bLookActive);
+ 

@@ -1,0 +1,40 @@
+{
+ "parent": "/Script/HyperCharacterController.HyperMotionMatchingAnimInstance",
+ "skeleton": null,
+ "bs_type": "HyperBlendStackInputs",
+ "bs_repr": "<Struct 'HyperBlendStackInputs' (0x00000158D7E0B478) {anim: None, loop: False, start_time: 0.000000, blend_time: 0.000000, blend_curve: Linear, blend_profile: None, tags: }>",
+ "prev_repr": "<Struct 'HyperBlendStackInputs' (0x00000158D7E0B4A8) {anim: None, loop: False, start_time: 0.000000, blend_time: 0.000000, blend_curve: Linear, blend_profile: None, tags: }>",
+ "fields": {
+  "anim": {
+   "value": "None",
+   "type": "NoneType"
+  },
+  "loop": {
+   "value": "False",
+   "type": "bool"
+  },
+  "start_time": {
+   "value": "0.0",
+   "type": "float"
+  },
+  "blend_time": {
+   "value": "0.0",
+   "type": "float"
+  },
+  "blend_curve": {
+   "value": "<AlphaBlendOption.LINEAR: 0>",
+   "type": "AlphaBlendOption"
+  },
+  "blend_profile": {
+   "value": "None",
+   "type": "NoneType"
+  },
+  "tags": {
+   "value": "[]",
+   "type": "Array"
+  }
+ },
+ "rw_loop": true,
+ "rw_start": 0.25,
+ "rw_tags": "[\"SmokeTag\"]"
+}
