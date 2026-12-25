@@ -1,0 +1,10 @@
+=== ROOT CHT_PoseSearchDatabases_Dense n=1
+ type=<Object '/Script/Chooser.ContextObjectTypeClass' (0x000001E5388BE380) Class 'ScriptStruct'> dict={}
+ text=/Script/Chooser.ContextObjectTypeClass(Class="/Script/Engine.AnimBlueprintGeneratedClass'/Game/Blueprints/SandboxCharacter_CMC_ABP.SandboxCharacter_CMC_ABP_C'",Direction=ReadWrite)
+=== N0 Stand Sprint n=0
+=== N1 InAir n=0
+=== N2 Stand Idles n=0
+=== N3 Stand Runs n=0
+=== N4 Stand Walks n=0
+=== N5 Crouch Moving n=0
+=== N6 Crouch Idle n=0

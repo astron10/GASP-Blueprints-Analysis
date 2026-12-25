@@ -1,0 +1,70 @@
+=== COL 0 binding raw ===
+pairtype=<class 'tuple'> len=2
+ pair[0] type=<class 'int'> repr=0
+ pair[1] type=<class 'Array'> repr=<Array object at 0x000001E6D455DD40>
+  list=[Name("MovementMode")]
+=== COL 1 binding raw ===
+pairtype=<class 'tuple'> len=2
+ pair[0] type=<class 'int'> repr=0
+ pair[1] type=<class 'Array'> repr=<Array object at 0x000001E6D455DE30>
+  list=[Name("Stance")]
+=== COL 2 binding raw ===
+pairtype=<class 'tuple'> len=2
+ pair[0] type=<class 'int'> repr=0
+ pair[1] type=<class 'Array'> repr=<Array object at 0x000001E6D455DF70>
+  list=[Name("MovementState")]
+=== COL 3 binding raw ===
+pairtype=<class 'tuple'> len=2
+ pair[0] type=<class 'int'> repr=0
+ pair[1] type=<class 'Array'> repr=<Array object at 0x000001E6D455E100>
+  list=[Name("Gait")]
+DOC get_column_property: x.get_column_property(column_index, property_path) -> str
+Get any column property by path (eg "DefaultRowValue", "InputValue.Binding.DisplayName")
+
+Args:
+    column_index (int32): 
+    property_path (str): 
+
+Returns:
+    str:
+DOC get_column_input_binding: x.get_column_input_binding(column_index) -> (out_parameter_index=int32, out_property_chain=Array[Name]) or None
+Get the parameter index and property chain the column's input is bound to.  Returns false if the input has no property binding.
+
+Args:
+    column_index (int32): 
+
+Returns:
+    tuple or None: 
+
+    out_parameter_index (int32): 
+
+    out_property_chain (Array[Name]):
+DOC get_row_result_property: x.get_row_result_property(row_index, property_path) -> str
+Get a property of the row's result by path (eg "Asset")
+
+Args:
+    row_index (int32): 
+    property_path (str): 
+
+Returns:
+    str:
+DOC get_row_result_type: x.get_row_result_type(row_index) -> str
+Returns the full path name of the row's result type
+
+Args:
+    row_index (int32): 
+
+Returns:
+    str:
+DOC get_nested_choosers: x.get_nested_choosers() -> Array[ChooserTable]
+Returns all nested choosers in the root chooser's asset
+
+Returns:
+    Array[ChooserTable]:
+ROW 0 result='/Script/Chooser.NestedChooser'
+ROW 1 result='/Script/Chooser.NestedChooser'
+ROW 2 result='/Script/Chooser.NestedChooser'
+ROW 3 result='/Script/Chooser.NestedChooser'
+ROW 4 result='/Script/Chooser.NestedChooser'
+ROW 5 result='/Script/Chooser.NestedChooser'
+ROW 6 result='/Script/Chooser.NestedChooser'

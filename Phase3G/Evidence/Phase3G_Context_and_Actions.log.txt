@@ -1,0 +1,17 @@
+[2026.12.25-14.47.57:750][  9]LogPython: DSH_P3G_CHK3 ctx0=/Script/Chooser.ContextObjectTypeClass(Class="/Script/Engine.AnimBlueprintGeneratedClass'/Game/HyperAnimation/Animation/ABP_HyperUEFN_Player.ABP_HyperUEFN_Player_C'",Direction=ReadWrite)
+[2026.12.25-14.47.57:752][  9]LogPython: DSH_P3G_CHK3 nested=7
+[2026.12.25-14.47.57:752][ 10]LogPython: DSH_P3G_CHK3 nested_ctx=[('Stand Sprint', 0, 'EMPTY'), ('InAir', 0, 'EMPTY'), ('Stand Idles', 0, 'EMPTY'), ('Stand Runs', 0, 'EMPTY'), ('Stand Walks', 0, 'EMPTY'), ('Crouch Moving', 0, 'EMPTY'), ('Crouch Idle', 0, 'EMPTY')]
+[2026.12.25-14.47.57:753][ 10]LogPython: DSH_P3G_CHK3 class=ChooserTable
+[2026.12.25-14.47.57:754][ 10]LogPython: DSH_P3G_CHK3 path=/Game/HyperAnimation/Animation/CHT_PoseSearchDatabases_Dense_HyperUEFN.CHT_PoseSearchDatabases_Dense_HyperUEFN
+[2026.12.25-14.47.57:755][ 10]LogPython: DSH_P3G_CHK3 attrs=['modify', 'modify_property']
+[2026.12.25-14.49.23:100][206]LogPython: DSH_P3G_MAPGEO actor StaticMeshActor_0 label=Phase3C_Floor loc=<Struct 'Vector' (0x00000240D6673D58) {x: 0.000000, y: 0.000000, z: -50.000000}> scale=<Struct 'Vector' (0x00000240D6673D58) {x: 400.000000, y: 200.000000, z: 1.000000}>
+[2026.12.25-14.49.23:101][206]LogPython: DSH_P3G_MAPGEO actor StaticMeshActor_1 label=Phase3C_Ramp loc=<Struct 'Vector' (0x00000240D6673D58) {x: 900.000000, y: 0.000000, z: 10.000000}> scale=<Struct 'Vector' (0x00000240D6673D58) {x: 20.000000, y: 10.000000, z: 0.500000}>
+[2026.12.25-14.49.23:102][206]LogPython: DSH_P3G_MAPGEO actor StaticMeshActor_2 label=Phase3C_Platform loc=<Struct 'Vector' (0x00000240D6673D58) {x: 1300.000000, y: 0.000000, z: 80.000000}> scale=<Struct 'Vector' (0x00000240D6673D58) {x: 20.000000, y: 20.000000, z: 2.000000}>
+[2026.12.25-14.49.23:102][206]LogPython: DSH_P3G_MAPGEO actor StaticMeshActor_3 label=Phase3C_FallPlatform loc=<Struct 'Vector' (0x00000240D6673D58) {x: 500.000000, y: -600.000000, z: 250.000000}> scale=<Struct 'Vector' (0x00000240D6673D58) {x: 30.000000, y: 20.000000, z: 1.000000}>
+[2026.12.25-14.49.23:103][206]LogPython: DSH_P3G_MAPGEO moved ramp -><Struct 'Vector' (0x00000240D6673DF8) {x: 1200.000000, y: 1500.000000, z: 10.000000}>
+[2026.12.25-14.49.23:104][206]LogPython: DSH_P3G_MAPGEO moved platform -><Struct 'Vector' (0x00000240D6673D58) {x: 1300.000000, y: 2000.000000, z: 80.000000}>
+[2026.12.25-14.49.23:104][206]LogPython: DSH_P3G_MAPGEO moved fallplatform -><Struct 'Vector' (0x00000240D6673DF8) {x: 500.000000, y: -2000.000000, z: 250.000000}>
+[2026.12.25-14.49.23:273][206]LogPython: DSH_P3G_MAPGEO save=True
+[2026.12.25-14.51.52:945][141]LogPython: DSH_P3G_PS120 n=1
+[2026.12.25-14.51.52:945][141]LogPython: DSH_P3G_PS120 loc=<Struct 'Vector' (0x00000240D6673F88) {x: 0.000000, y: 0.000000, z: 120.000000}>
+[2026.12.25-14.51.53:089][141]LogPython: DSH_P3G_PS120 save=True

@@ -1,0 +1,99 @@
+ASSET /Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense
+all attrs: ['acquire_editor_element_handle', 'add_column', 'add_group', 'add_parameter', 'add_row', 'add_row_to_group', 'auto_populate_all', 'auto_populate_column', 'auto_populate_rows', 'call_method', 'cast', 'copy_column', 'copy_rows', 'create_nested_chooser', 'delete_column', 'delete_group', 'delete_nested_object', 'delete_rows', 'duplicate_column', 'duplicate_rows', 'edit_property', 'get_available_column_input_types', 'get_cell_value', 'get_cell_value_type', 'get_class', 'get_column_input_binding', 'get_column_input_type', 'get_column_property', 'get_column_type', 'get_decoration_host_section', 'get_default_object', 'get_editor_property', 'get_fallback_cell_value', 'get_fallback_result_property', 'get_fallback_result_type', 'get_fname', 'get_full_name', 'get_group_name', 'get_group_row_index', 'get_group_rows', 'get_name', 'get_nested_choosers', 'get_nested_objects', 'get_num_columns', 'get_num_groups', 'get_num_parameters', 'get_num_rows', 'get_outer', 'get_outermost', 'get_package', 'get_parameter_property', 'get_parameter_type', 'get_path_name', 'get_result_class', 'get_result_type', 'get_root_chooser', 'get_row_group', 'get_row_result_property', 'get_row_result_type', 'get_signature_asset', 'get_typed_outer', 'get_world', 'has_fallback', 'insert_row', 'is_column_disabled', 'is_editor_property_overridden', 'is_group_expanded', 'is_package_external', 'is_row_disabled', 'modify', 'modify_property', 'move_column', 'move_row', 'move_rows', 'remove_disabled_data', 'remove_fallback', 'remove_parameter', 'rename', 'rename_nested_object', 'reset_editor_property', 'set_cell_value', 'set_column_disabled', 'set_column_input_binding', 'set_column_input_type', 'set_column_property', 'set_editor_properties', 'set_editor_property', 'set_fallback_cell_value', 'set_fallback_result_property', 'set_fallback_result_type', 'set_group_expanded', 'set_group_name', 'set_group_row_index', 'set_parameter_property', 'set_result_class', 'set_result_type', 'set_row_disabled', 'set_row_result_property', 'set_row_result_type', 'set_signature_asset', 'static_class']
+get_num_columns => 4
+get_num_rows => 7
+has_fallback => False
+get_output_type ERR AttributeError("'ChooserTable' object has no attribute 'get_output_type'")
+get_context_data_type ERR AttributeError("'ChooserTable' object has no attribute 'get_context_data_type'")
+context_data => '[{}]'
+output_type ERR Exception("ChooserTable: Failed to find property 'output_type' for attribute 'output_type' on 'ChooserTable'")
+fallback_result_type ERR Exception("ChooserTable: Failed to find property 'fallback_result_type' for attribute 'fallback_result_type' on 'ChooserTable'")
+=== COLUMN 0 ===
+  get_column_type => '/Script/Chooser.EnumColumn'
+  get_column_property ERR TypeError("get_column_property() required argument 'property_path' (pos 2) not found")
+  get_column_input_type => '/Script/Chooser.EnumContextProperty'
+  get_column_input_binding => (0, <Array object at 0x000001E6D455D700>)
+  is_column_disabled => False
+=== COLUMN 1 ===
+  get_column_type => '/Script/Chooser.EnumColumn'
+  get_column_property ERR TypeError("get_column_property() required argument 'property_path' (pos 2) not found")
+  get_column_input_type => '/Script/Chooser.EnumContextProperty'
+  get_column_input_binding => (0, <Array object at 0x000001E6D455D2F0>)
+  is_column_disabled => False
+=== COLUMN 2 ===
+  get_column_type => '/Script/Chooser.EnumColumn'
+  get_column_property ERR TypeError("get_column_property() required argument 'property_path' (pos 2) not found")
+  get_column_input_type => '/Script/Chooser.EnumContextProperty'
+  get_column_input_binding => (0, <Array object at 0x000001E6D455D9D0>)
+  is_column_disabled => False
+=== COLUMN 3 ===
+  get_column_type => '/Script/Chooser.EnumColumn'
+  get_column_property ERR TypeError("get_column_property() required argument 'property_path' (pos 2) not found")
+  get_column_input_type => '/Script/Chooser.EnumContextProperty'
+  get_column_input_binding => (0, <Array object at 0x000001E6D455E970>)
+  is_column_disabled => False
+=== ROW 0 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(0,0) => '(Value=NewEnumerator4,Comparison=MatchEqual)'
+  get_cell_value(0,1) => '(Value=NewEnumerator4,Comparison=MatchEqual)'
+  get_cell_value(0,2) => '(Value=NewEnumerator4,Comparison=MatchEqual)'
+  get_cell_value(0,3) => '(Value=NewEnumerator4,Comparison=MatchEqual)'
+=== ROW 1 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(1,0) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(1,1) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(1,2) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(1,3) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+=== ROW 2 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(2,0) => '(Value=NewEnumerator4,Comparison=MatchEqual)'
+  get_cell_value(2,1) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(2,2) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(2,3) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+=== ROW 3 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(3,0) => '(Value=NewEnumerator0,Comparison=MatchAny)'
+  get_cell_value(3,1) => '(Value=NewEnumerator0,Comparison=MatchEqual)'
+  get_cell_value(3,2) => '(Value=NewEnumerator1,Comparison=MatchEqual)'
+  get_cell_value(3,3) => '(Value=NewEnumerator2,Comparison=MatchEqual)'
+=== ROW 4 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(4,0) => ''
+  get_cell_value(4,1) => ''
+  get_cell_value(4,2) => ''
+  get_cell_value(4,3) => ''
+=== ROW 5 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(5,0) => ''
+  get_cell_value(5,1) => ''
+  get_cell_value(5,2) => ''
+  get_cell_value(5,3) => ''
+=== ROW 6 ===
+  get_row_result_property ERR TypeError("get_row_result_property() required argument 'property_path' (pos 2) not found")
+  get_row_result_type => '/Script/Chooser.NestedChooser'
+  is_row_disabled => False
+  get_row_group => -1
+  get_cell_value(6,0) => ''
+  get_cell_value(6,1) => ''
+  get_cell_value(6,2) => ''
+  get_cell_value(6,3) => ''
+fallback ERR TypeError("get_fallback_result_property() required argument 'property_path' (pos 1) not found")
+NESTED ["/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Stand Sprint'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:InAir'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Stand Idles'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Stand Runs'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Stand Walks'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Crouch Moving'", "/Script/Chooser.ChooserTable'/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases_Dense.CHT_PoseSearchDatabases_Dense:Crouch Idle'"]

@@ -1,0 +1,1 @@
+Phase3G pre-work backup: _backup\Phase3G_20261225_PreWork\ABP_HyperUEFN_Player.PrePhase3G.uasset (123796 bytes, mtime 22:29:57). Also PackageRestoreData markers stashed there. Phase3B/Phase3C-3F backups preserved.
