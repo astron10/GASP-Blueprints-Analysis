@@ -1,0 +1,403 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-4B_20261226_PreWork\HyperMotionMatchingAnimInstance.cpp
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp
+@@ -603,3 +603,17 @@
+ 	// The original sample also reads experimental state-machine and dense/sparse database CVars here.
+ 	// ProjectA exposes these as editable UPROPERTY values instead of GASP CVars.
+ }
++
++void UHyperMotionMatchingAnimInstance::SetPlayerInputState(FVector2D InMove, FVector2D InLook, bool bSprint, bool bWalkToggle, bool bCrouch, bool bJump, bool bLookActive)
++{
++	// Input intent mirrors what the local player is requesting. Do not equate this with the
++	// ACF CMC's resulting Gait/MovementMode/Crouch/Falling state.
++	InputMoveValue = InMove;
++	bInputMoveActive = !InMove.IsNearlyZero(0.01f);
++	InputLookValue = InLook;
++	bInputLookActive = bLookActive;
++	bInputSprintHeld = bSprint;
++	bInputWalkToggled = bWalkToggle;
++	bInputCrouchHeld = bCrouch;
++	bInputJumpHeld = bJump;
++}
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-4B_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -321,6 +321,25 @@
+ /** Floor hit normal from ACF CMC CurrentFloor (official CharacterProperties.GroundNormal source). */
+ UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Essential Values", Transient)
+ FVector GroundNormal = FVector::UpVector;
++// Phase3H-4B: player input intent contract (not the CMC's final state).
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++FVector2D InputMoveValue = FVector2D::ZeroVector;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputMoveActive = false;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++FVector2D InputLookValue = FVector2D::ZeroVector;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputLookActive = false;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputSprintHeld = false;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputWalkToggled = false;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputCrouchHeld = false;
++UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Input State", Transient)
++bool bInputJumpHeld = false;
++UFUNCTION(BlueprintCallable, Category = "HyperMM|Input State")
++void SetPlayerInputState(FVector2D InMove, FVector2D InLook, bool bSprint, bool bWalkToggle, bool bCrouch, bool bJump, bool bLookActive);
+ 
+ 	UPROPERTY(BlueprintReadOnly, Category = "HyperMM|Essential Values", Transient)
+ 	bool HasAcceleration = false;
+--- /dev/null
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Input\HyperUEFNPlayerController.cpp
+@@ -0,0 +1,268 @@
++#include "Input/HyperUEFNPlayerController.h"
++
++#include "Animation/HyperMotionMatchingAnimInstance.h"
++#include "Animation/HyperMotionMatchingComponent.h"
++#include "Components/SkeletalMeshComponent.h"
++#include "EnhancedInputComponent.h"
++#include "EnhancedInputSubsystems.h"
++#include "InputAction.h"
++#include "InputMappingContext.h"
++#include "Engine/LocalPlayer.h"
++#include "Engine/World.h"
++#include "GameFramework/Character.h"
++
++AHyperUEFNPlayerController::AHyperUEFNPlayerController()
++{
++}
++
++void AHyperUEFNPlayerController::SetupInputComponent()
++{
++	if (InputComponent == nullptr)
++	{
++		InputComponent = NewObject<UEnhancedInputComponent>(this, UEnhancedInputComponent::StaticClass(), TEXT("PC_InputComponent0"));
++	}
++	Super::SetupInputComponent();
++	UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(InputComponent);
++	if (!EIC) { UE_LOG(LogTemp, Warning, TEXT("HyperInput: SetupInputComponent found non-Enhanced InputComponent")); return; }
++	if (!MoveAction) { MoveAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Move.IA_Move")); }
++	if (!LookAction) { LookAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Look.IA_Look")); }
++	if (!JumpAction) { JumpAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Jump.IA_Jump")); }
++	if (!SprintAction) { SprintAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Sprint.IA_Sprint")); }
++	if (!CrouchAction) { CrouchAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Crouch.IA_Crouch")); }
++	if (!WalkAction) { WalkAction = LoadObject<UInputAction>(nullptr, TEXT("/Game/HyperAnimation/Input/IA_Walk.IA_Walk")); }
++	if (MoveAction)
++	{
++		EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AHyperUEFNPlayerController::HandleMove);
++		EIC->BindAction(MoveAction, ETriggerEvent::Completed, this, &AHyperUEFNPlayerController::HandleMoveCompleted);
++		EIC->BindAction(MoveAction, ETriggerEvent::Canceled, this, &AHyperUEFNPlayerController::HandleMoveCompleted);
++	}
++	if (LookAction)
++	{
++		EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &AHyperUEFNPlayerController::HandleLook);
++		EIC->BindAction(LookAction, ETriggerEvent::Completed, this, &AHyperUEFNPlayerController::HandleLookCompleted);
++		EIC->BindAction(LookAction, ETriggerEvent::Canceled, this, &AHyperUEFNPlayerController::HandleLookCompleted);
++	}
++	if (JumpAction)
++	{
++		EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &AHyperUEFNPlayerController::HandleJumpStarted);
++		EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &AHyperUEFNPlayerController::HandleJumpCompleted);
++		EIC->BindAction(JumpAction, ETriggerEvent::Canceled, this, &AHyperUEFNPlayerController::HandleJumpCompleted);
++	}
++	if (SprintAction)
++	{
++		EIC->BindAction(SprintAction, ETriggerEvent::Started, this, &AHyperUEFNPlayerController::HandleSprintStarted);
++		EIC->BindAction(SprintAction, ETriggerEvent::Completed, this, &AHyperUEFNPlayerController::HandleSprintCompleted);
++		EIC->BindAction(SprintAction, ETriggerEvent::Canceled, this, &AHyperUEFNPlayerController::HandleSprintCompleted);
++	}
++	if (CrouchAction)
++	{
++		EIC->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHyperUEFNPlayerController::HandleCrouchStarted);
++		EIC->BindAction(CrouchAction, ETriggerEvent::Completed, this, &AHyperUEFNPlayerController::HandleCrouchCompleted);
++		EIC->BindAction(CrouchAction, ETriggerEvent::Canceled, this, &AHyperUEFNPlayerController::HandleCrouchCompleted);
++	}
++	if (WalkAction)
++	{
++		EIC->BindAction(WalkAction, ETriggerEvent::Started, this, &AHyperUEFNPlayerController::HandleWalkStarted);
++	}
++	bHyperInputSetupDone = true;
++	UE_LOG(LogTemp, Display, TEXT("HyperInput: Enhanced Input bound move=%d look=%d jump=%d sprint=%d crouch=%d walk=%d"), MoveAction != nullptr, LookAction != nullptr, JumpAction != nullptr, SprintAction != nullptr, CrouchAction != nullptr, WalkAction != nullptr);
++}
++
++void AHyperUEFNPlayerController::AddHyperMappingContext()
++{
++	if (!HyperIMC) { HyperIMC = LoadObject<UInputMappingContext>(nullptr, TEXT("/Game/HyperAnimation/Input/IMC_HyperUEFN_Player.IMC_HyperUEFN_Player")); }
++	ULocalPlayer* LocalPlayer = GetLocalPlayer();
++	if (!LocalPlayer || !HyperIMC) { UE_LOG(LogTemp, Display, TEXT("HyperInput: AddContext deferred IMC=%d LP=%d"), HyperIMC != nullptr, LocalPlayer != nullptr); return; }
++	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(LocalPlayer))
++	{
++		// Remove first so repeated possess/initialization can never stack duplicate instances.
++		Subsystem->RemoveMappingContext(HyperIMC);
++		Subsystem->AddMappingContext(HyperIMC, 0);
++		bHyperMappingContextAdded = true;
++		UE_LOG(LogTemp, Display, TEXT("HyperInput: IMC added to LocalPlayerSubsystem"));
++	}
++	else { UE_LOG(LogTemp, Warning, TEXT("HyperInput: EnhancedInputLocalPlayerSubsystem is null")); }
++}
++
++void AHyperUEFNPlayerController::RemoveHyperMappingContext()
++{
++	ULocalPlayer* LocalPlayer = GetLocalPlayer();
++	if (!LocalPlayer || !HyperIMC) { return; }
++	if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(LocalPlayer))
++	{
++		Subsystem->RemoveMappingContext(HyperIMC);
++	}
++	bHyperMappingContextAdded = false;
++}
++
++void AHyperUEFNPlayerController::OnPossess(APawn* InPawn)
++{
++	Super::OnPossess(InPawn);
++	AddHyperMappingContext();
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::BeginPlay()
++{
++	Super::BeginPlay();
++	AddHyperMappingContext();
++}
++
++void AHyperUEFNPlayerController::PlayerTick(float DeltaTime)
++{
++	Super::PlayerTick(DeltaTime);
++	if (!bHyperInputSetupDone)
++	{
++		SetupInputComponent();
++	}
++	if (!bHyperMappingContextAdded)
++	{
++		AddHyperMappingContext();
++	}
++}
++
++void AHyperUEFNPlayerController::OnUnPossess()
++{
++	ResetInputState();
++	RemoveHyperMappingContext();
++	Super::OnUnPossess();
++}
++
++void AHyperUEFNPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
++{
++	RemoveHyperMappingContext();
++	Super::EndPlay(EndPlayReason);
++}
++
++void AHyperUEFNPlayerController::UpdateRotation(float DeltaTime)
++{
++	Super::UpdateRotation(DeltaTime);
++	FRotator R = GetControlRotation();
++	const float ClampedPitch = FMath::Clamp(R.Pitch, -70.f, 70.f);
++	if (!FMath::IsNearlyEqual(R.Pitch, ClampedPitch))
++	{
++		R.Pitch = ClampedPitch;
++		SetControlRotation(R);
++	}
++}
++
++void AHyperUEFNPlayerController::UpdateAnimInputState()
++{
++	APawn* P = GetPawn();
++	ACharacter* Char = Cast<ACharacter>(P);
++	if (!Char || !Char->GetMesh()) { return; }
++	UHyperMotionMatchingAnimInstance* Anim = Cast<UHyperMotionMatchingAnimInstance>(Char->GetMesh()->GetAnimInstance());
++	if (Anim)
++	{
++		Anim->SetPlayerInputState(MoveInputValue, LookInputValue, bSprintHeld, bWalkHeld, bCrouchHeld, bJumpHeld, bLookActive);
++	}
++}
++
++void AHyperUEFNPlayerController::ResetInputState()
++{
++	MoveInputValue = FVector2D::ZeroVector;
++	LookInputValue = FVector2D::ZeroVector;
++	bMoveHeld = false;
++	bLookActive = false;
++	bSprintHeld = false;
++	bWalkHeld = false;
++	bCrouchHeld = false;
++	bJumpHeld = false;
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleMove(const FInputActionValue& Value)
++{
++	MoveInputValue = Value.Get<FVector2D>();
++	bMoveHeld = !MoveInputValue.IsNearlyZero(0.01f);
++	if (APawn* P = GetPawn())
++	{
++		// Move relative to the controller's horizontal yaw (camera/control orientation).
++		const FRotator YawRotation(0.f, GetControlRotation().Yaw, 0.f);
++		const FRotationMatrix RotationMatrix(YawRotation);
++		P->AddMovementInput(RotationMatrix.GetUnitAxis(EAxis::X), MoveInputValue.Y);
++		P->AddMovementInput(RotationMatrix.GetUnitAxis(EAxis::Y), MoveInputValue.X);
++	}
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleMoveCompleted(const FInputActionValue& Value)
++{
++	MoveInputValue = FVector2D::ZeroVector;
++	bMoveHeld = false;
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleLook(const FInputActionValue& Value)
++{
++	LookInputValue = Value.Get<FVector2D>();
++	bLookActive = true;
++	AddYawInput(LookInputValue.X);
++	AddPitchInput(LookInputValue.Y);
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleLookCompleted(const FInputActionValue& Value)
++{
++	LookInputValue = FVector2D::ZeroVector;
++	bLookActive = false;
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleJumpStarted(const FInputActionValue& Value)
++{
++	bJumpHeld = true;
++	if (ACharacter* Char = Cast<ACharacter>(GetPawn())) { Char->Jump(); }
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleJumpCompleted(const FInputActionValue& Value)
++{
++	bJumpHeld = false;
++	if (ACharacter* Char = Cast<ACharacter>(GetPawn())) { Char->StopJumping(); }
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleSprintStarted(const FInputActionValue& Value)
++{
++	bSprintHeld = true;
++	if (APawn* P = GetPawn())
++	{
++		if (UHyperMotionMatchingComponent* Comp = P->FindComponentByClass<UHyperMotionMatchingComponent>()) { Comp->Sprint(true); }
++	}
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleSprintCompleted(const FInputActionValue& Value)
++{
++	bSprintHeld = false;
++	if (APawn* P = GetPawn())
++	{
++		if (UHyperMotionMatchingComponent* Comp = P->FindComponentByClass<UHyperMotionMatchingComponent>()) { Comp->Sprint(false); }
++	}
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleCrouchStarted(const FInputActionValue& Value)
++{
++	bCrouchHeld = true;
++	if (ACharacter* Char = Cast<ACharacter>(GetPawn())) { Char->Crouch(); }
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleCrouchCompleted(const FInputActionValue& Value)
++{
++	bCrouchHeld = false;
++	if (ACharacter* Char = Cast<ACharacter>(GetPawn())) { Char->UnCrouch(); }
++	UpdateAnimInputState();
++}
++
++void AHyperUEFNPlayerController::HandleWalkStarted(const FInputActionValue& Value)
++{
++	bWalkHeld = !bWalkHeld;
++	if (APawn* P = GetPawn())
++	{
++		if (UHyperMotionMatchingComponent* Comp = P->FindComponentByClass<UHyperMotionMatchingComponent>()) { Comp->SetWantsWalk(bWalkHeld); }
++	}
++	UpdateAnimInputState();
++}
+--- /dev/null
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Input\HyperUEFNPlayerController.h
+@@ -0,0 +1,81 @@
++#pragma once
++
++#include "CoreMinimal.h"
++#include "GameFramework/PlayerController.h"
++#include "InputActionValue.h"
++#include "HyperUEFNPlayerController.generated.h"
++
++class UInputAction;
++class UInputMappingContext;
++
++/** Minimal Enhanced Input host for the ACF + GASP UEFN player character. */
++UCLASS()
++class HYPERCHARACTERCONTROLLER_API AHyperUEFNPlayerController : public APlayerController
++{
++	GENERATED_BODY()
++
++public:
++	AHyperUEFNPlayerController();
++
++	virtual void SetupInputComponent() override;
++	virtual void UpdateRotation(float DeltaTime) override;
++	virtual void BeginPlay() override;
++	virtual void PlayerTick(float DeltaTime) override;
++
++protected:
++	virtual void OnPossess(APawn* InPawn) override;
++	virtual void OnUnPossess() override;
++	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
++
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputMappingContext> HyperIMC;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> MoveAction;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> LookAction;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> JumpAction;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> SprintAction;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> CrouchAction;
++	UPROPERTY(EditDefaultsOnly, Category = "Hyper Input")
++	TObjectPtr<UInputAction> WalkAction;
++
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	FVector2D MoveInputValue = FVector2D::ZeroVector;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	FVector2D LookInputValue = FVector2D::ZeroVector;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bMoveHeld = false;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bLookActive = false;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bSprintHeld = false;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bWalkHeld = false;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bCrouchHeld = false;
++	UPROPERTY(BlueprintReadOnly, Category = "Hyper Input|State", Transient)
++	bool bJumpHeld = false;
++
++private:
++	bool bHyperMappingContextAdded = false;
++	bool bHyperInputSetupDone = false;
++	void AddHyperMappingContext();
++	void RemoveHyperMappingContext();
++	void UpdateAnimInputState();
++	void ResetInputState();
++
++	void HandleMove(const FInputActionValue& Value);
++	void HandleMoveCompleted(const FInputActionValue& Value);
++	void HandleLook(const FInputActionValue& Value);
++	void HandleLookCompleted(const FInputActionValue& Value);
++	void HandleJumpStarted(const FInputActionValue& Value);
++	void HandleJumpCompleted(const FInputActionValue& Value);
++	void HandleSprintStarted(const FInputActionValue& Value);
++	void HandleSprintCompleted(const FInputActionValue& Value);
++	void HandleCrouchStarted(const FInputActionValue& Value);
++	void HandleCrouchCompleted(const FInputActionValue& Value);
++	void HandleWalkStarted(const FInputActionValue& Value);
++};

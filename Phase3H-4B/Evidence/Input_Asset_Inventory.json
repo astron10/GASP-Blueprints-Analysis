@@ -1,0 +1,126 @@
+{
+ "input_assets": [
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Move",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Move.uasset",
+   "exists": true,
+   "sha256": "E6B0CD5341DBE5BE1CE71CF58ECC91D8C124687FF097417252BC22A993ACBC40"
+  },
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Look",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Look.uasset",
+   "exists": true,
+   "sha256": "9B237515D941CD7BC91E9BE9ACF2C7B18B4CF308CDEF7A642CA1BCBBD4E64795"
+  },
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Jump",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Jump.uasset",
+   "exists": true,
+   "sha256": "FAF54E1F75F1973695420BE0CFD61DF65C7F8CC816738D72CD20E70568F42D1C"
+  },
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Sprint",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Sprint.uasset",
+   "exists": true,
+   "sha256": "2A93E56520F7F532D17159290CE81773D372B6BB1A705F9DA5DCC46F1E2F0BDC"
+  },
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Crouch",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Crouch.uasset",
+   "exists": true,
+   "sha256": "4CF35876B92D63155E69C3ACFED7025F334C539A060B87826B4709F4FAA949C5"
+  },
+  {
+   "path": "/Game/HyperAnimation/Input/IA_Walk",
+   "file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IA_Walk.uasset",
+   "exists": true,
+   "sha256": "27B1119AF73F88C4F9178B1F49C7A019E9BEE7A3257916BAD427A62781097A84"
+  }
+ ],
+ "mapping_context": "/Game/HyperAnimation/Input/IMC_HyperUEFN_Player",
+ "imc_file": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Input\\IMC_HyperUEFN_Player.uasset",
+ "imc_sha256": "BAC616782FC83B026CDFF52D1A29FB3CBB9C9B3485993AF450C426277B937464",
+ "imc_mappings": [
+  {
+   "action": "IA_Move",
+   "key": "W",
+   "mods": [
+    "InputModifierSwizzleAxis"
+   ]
+  },
+  {
+   "action": "IA_Move",
+   "key": "S",
+   "mods": [
+    "InputModifierSwizzleAxis",
+    "InputModifierNegate"
+   ]
+  },
+  {
+   "action": "IA_Move",
+   "key": "A",
+   "mods": [
+    "InputModifierNegate"
+   ]
+  },
+  {
+   "action": "IA_Move",
+   "key": "D",
+   "mods": []
+  },
+  {
+   "action": "IA_Move",
+   "key": "Gamepad_Left2D",
+   "mods": [
+    "InputModifierDeadZone"
+   ]
+  },
+  {
+   "action": "IA_Look",
+   "key": "Mouse2D",
+   "mods": [
+    "InputModifierScalar"
+   ]
+  },
+  {
+   "action": "IA_Walk",
+   "key": "CapsLock",
+   "mods": []
+  },
+  {
+   "action": "IA_Walk",
+   "key": "Gamepad_RightShoulder",
+   "mods": []
+  },
+  {
+   "action": "IA_Sprint",
+   "key": "LeftShift",
+   "mods": []
+  },
+  {
+   "action": "IA_Sprint",
+   "key": "Gamepad_LeftShoulder",
+   "mods": []
+  },
+  {
+   "action": "IA_Jump",
+   "key": "SpaceBar",
+   "mods": []
+  },
+  {
+   "action": "IA_Jump",
+   "key": "Gamepad_FaceButton_Bottom",
+   "mods": []
+  },
+  {
+   "action": "IA_Crouch",
+   "key": "LeftControl",
+   "mods": []
+  },
+  {
+   "action": "IA_Crouch",
+   "key": "Gamepad_FaceButton_Right",
+   "mods": []
+  }
+ ]
+}

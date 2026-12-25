@@ -1,0 +1,2112 @@
+[
+ {
+  "test": "T01_W_forward",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 74,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 0.0,
+   "speed_last": 350.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    0.0,
+    0.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    0.0,
+    0.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Idles",
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Walk_Starts"
+   ],
+   "anims": [
+    "M_Neutral_Run_Start_F_Rfoot",
+    "M_Neutral_Stand_Idle_Loop",
+    "M_Neutral_Walk_Start_F_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 350.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Starts.PSD_Dense_Stand_Run_Starts' (0x0000022F9D37D800) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Start_F_Rfoot.M_Neutral_Run_Start_F_Rfoot' (0x0000022FA26DBD00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.RUN: 1>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T02_S_backward",
+  "input": [
+   {
+    "key": {
+     "keyName": "S"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 69,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 15,
+   "max_speed": 350.0,
+   "speed_first": 47.3,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    -165.7,
+    180.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    -165.7,
+    180.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_SpinTransition",
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Run_Stops",
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Reface_Start_F_L_180",
+    "M_Neutral_Run_Stop_F_Lfoot",
+    "M_Neutral_Walk_Reface_Start_F_L_180",
+    "M_Neutral_Walk_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Lfoot.M_Neutral_Run_Stop_F_Lfoot' (0x0000022FA26D7000) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T03a_A_left",
+  "input": [
+   {
+    "key": {
+     "keyName": "A"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.6,
+  "apply": {
+   "handledTicks": 48,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Right / Left",
+    "DefaultPawn_MoveRight"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    -145.8,
+    180.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    -145.8,
+    180.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_SpinTransition",
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Reface_Start_F_R_090",
+    "M_Neutral_Run_Stop_F_Lfoot",
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Rfoot.M_Neutral_Run_Stop_F_Rfoot' (0x0000022FA26D6900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T03b_D_right",
+  "input": [
+   {
+    "key": {
+     "keyName": "D"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.6,
+  "apply": {
+   "handledTicks": 48,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Right / Left",
+    "DefaultPawn_MoveRight"
+   ]
+  },
+  "summary": {
+   "n": 5,
+   "max_speed": 350.0,
+   "speed_first": 159.4,
+   "speed_last": 350.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    -62.0,
+    90.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    -62.0,
+    90.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Walk_Starts"
+   ],
+   "anims": [
+    "M_Neutral_Run_Reface_Start_F_R_180",
+    "M_Neutral_Walk_Reface_Start_F_L_180"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 350.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Starts.PSD_Dense_Stand_Run_Starts' (0x0000022F9D37D800) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Reface_Start_F_R_180.M_Neutral_Run_Reface_Start_F_R_180' (0x0000022FA26DD900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.RUN: 1>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T04a_WA_diagonal",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   },
+   {
+    "key": {
+     "keyName": "A"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.7,
+  "apply": {
+   "handledTicks": 55,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 255.6,
+   "speed_last": 350.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    -45.0,
+    90.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    -45.0,
+    90.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_TurnInPlace",
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Reface_Start_F_L_090",
+    "M_Neutral_Stand_Turn_045_R",
+    "M_Neutral_Walk_Reface_Start_F_L_180",
+    "M_Neutral_Walk_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 350.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Starts.PSD_Dense_Stand_Run_Starts' (0x0000022F9D37D800) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Reface_Start_F_L_090.M_Neutral_Run_Reface_Start_F_L_090' (0x0000022FA26DEE00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.RUN: 1>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T04b_WD_diagonal",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   },
+   {
+    "key": {
+     "keyName": "D"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.7,
+  "apply": {
+   "handledTicks": 56,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 350.0,
+   "speed_last": 350.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    0.0,
+    0.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    -45.0,
+    45.0
+   ],
+   "aiming_yaw": [
+    0.0,
+    0.0
+   ],
+   "target_yaw": [
+    -45.0,
+    45.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Run_Stops",
+    "PSD_Dense_Stand_Walk_Starts"
+   ],
+   "anims": [
+    "M_Neutral_Run_Reface_Start_F_L_090",
+    "M_Neutral_Run_Reface_Start_F_R_090",
+    "M_Neutral_Run_Stop_F_Rfoot",
+    "M_Neutral_Walk_Reface_Start_F_R_090"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 0.0,
+    "control_pitch": 0.0,
+    "speed": 350.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Starts.PSD_Dense_Stand_Run_Starts' (0x0000022F9D37D800) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Reface_Start_F_R_090.M_Neutral_Run_Reface_Start_F_R_090' (0x0000022FA26DE000) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.RUN: 1>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T05_LookX",
+  "input": [
+   {
+    "action": {
+     "refPath": "/Game/HyperAnimation/Input/IA_Look.IA_Look"
+    },
+    "value": {
+     "x": 20,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.1,
+  "apply": {
+   "handledTicks": 8,
+   "bHasHandler": true,
+   "mappedTo": []
+  },
+  "summary": {
+   "n": 5,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    150.0,
+    350.0
+   ],
+   "control_pitch": [
+    0.0,
+    0.0
+   ],
+   "orient_yaw": [
+    45.0,
+    45.0
+   ],
+   "aiming_yaw": [
+    150.0,
+    350.0
+   ],
+   "target_yaw": [
+    45.0,
+    45.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": true,
+   "input_look_any": true,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 0.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Rfoot.M_Neutral_Run_Stop_F_Rfoot' (0x0000022FA26D6900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T06_Looky",
+  "input": [
+   {
+    "action": {
+     "refPath": "/Game/HyperAnimation/Input/IA_Look.IA_Look"
+    },
+    "value": {
+     "x": 0,
+     "y": 10,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.1,
+  "apply": {
+   "handledTicks": 8,
+   "bHasHandler": true,
+   "mappedTo": []
+  },
+  "summary": {
+   "n": 5,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    45.0,
+    70.0
+   ],
+   "orient_yaw": [
+    45.0,
+    45.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    45.0,
+    45.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": true,
+   "input_look_any": true,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Rfoot.M_Neutral_Run_Stop_F_Rfoot' (0x0000022FA26D6900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T07_W_after_look",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 62,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 109.5,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    25.7
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    25.7
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Loops",
+    "PSD_Dense_Stand_Run_Stops",
+    "PSD_Dense_Stand_Walk_Starts"
+   ],
+   "anims": [
+    "M_Neutral_Run_Stop_F_Lfoot",
+    "M_Neutral_Transition_Walk_to_Run_Lfoot",
+    "M_Neutral_Walk_Reface_Start_F_L_090"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Lfoot.M_Neutral_Run_Stop_F_Lfoot' (0x0000022FA26D7000) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T08_Sprint_W_Shift",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   },
+   {
+    "key": {
+     "keyName": "LeftShift"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 1.0,
+  "apply": {
+   "handledTicks": 80,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 550.0,
+   "speed_first": 0.0,
+   "speed_last": 550.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "SPRINT: 2>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Run_Stops",
+    "PSD_Dense_Stand_Sprint_Loops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Start_F_Lfoot",
+    "M_Neutral_Run_Stop_F_Lfoot",
+    "M_Neutral_Transition_Walk_to_Sprint_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": true,
+   "input_sprint_any": true,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 550.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Sprint_Loops.PSD_Dense_Stand_Sprint_Loops' (0x0000022F9D37E700) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Transition_Walk_to_Sprint_Lfoot.M_Neutral_Transition_Walk_to_Sprint_Lfoot' (0x0000022FA25D7700) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.SPRINT: 2>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": true,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T09_after_sprint_release",
+  "input": null,
+  "duration": 0,
+  "apply": {},
+  "summary": {
+   "n": 10,
+   "max_speed": 550.0,
+   "speed_first": 550.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "SPRINT: 2>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Sprint_Loops",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Transition_Walk_to_Sprint_Lfoot",
+    "M_Neutral_Walk_Stop_F_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": true,
+   "input_sprint_any": true,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Walk_Stops.PSD_Dense_Stand_Walk_Stops' (0x0000022F9D379F00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Stop_F_Lfoot.M_Neutral_Walk_Stop_F_Lfoot' (0x0000022FA24B9A00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T10a_CapsLock_W",
+  "input": [
+   {
+    "key": {
+     "keyName": "CapsLock"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.08,
+  "apply": {
+   "handledTicks": 1,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Walk.IA_Walk"
+   ]
+  },
+  "summary": {
+   "n": 0
+  }
+ },
+ {
+  "test": "T10b_W_after_walk_toggle",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 62,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 180.0,
+   "speed_first": 0.0,
+   "speed_last": 180.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Walk_Start_F_Rfoot",
+    "M_Neutral_Walk_Stop_F_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": true,
+   "input_walk_any": true,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 180.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Walk_Starts.PSD_Dense_Stand_Walk_Starts' (0x0000022F9D379C00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Start_F_Rfoot.M_Neutral_Walk_Start_F_Rfoot' (0x0000022FA24BC400) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": true,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T10c_CapsLock_restore",
+  "input": [
+   {
+    "key": {
+     "keyName": "CapsLock"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.08,
+  "apply": {
+   "handledTicks": 1,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Walk.IA_Walk"
+   ]
+  },
+  "summary": {
+   "n": 5,
+   "max_speed": 180.0,
+   "speed_first": 180.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Walk_Start_F_Rfoot",
+    "M_Neutral_Walk_Stop_F_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": true,
+   "input_walk_any": true,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Walk_Stops.PSD_Dense_Stand_Walk_Stops' (0x0000022F9D379F00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Stop_F_Lfoot.M_Neutral_Walk_Stop_F_Lfoot' (0x0000022FA24B9A00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": true,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T10d_W_after_restore",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 62,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 350.0,
+   "speed_first": 0.0,
+   "speed_last": 350.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Start_F_Rfoot",
+    "M_Neutral_Walk_Start_F_Rfoot",
+    "M_Neutral_Walk_Stop_F_Lfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 350.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Starts.PSD_Dense_Stand_Run_Starts' (0x0000022F9D37D800) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Start_F_Rfoot.M_Neutral_Run_Start_F_Rfoot' (0x0000022FA26DBD00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.RUN: 1>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T11_Crouch_hold",
+  "input": [
+   {
+    "key": {
+     "keyName": "LeftControl"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 2,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Crouch.IA_Crouch",
+    "DefaultPawn_MoveUp"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Rfoot.M_Neutral_Run_Stop_F_Rfoot' (0x0000022FA26D6900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T12_after_crouch_release",
+  "input": null,
+  "duration": 0,
+  "apply": {},
+  "summary": {
+   "n": 5,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Run_Stops.PSD_Dense_Stand_Run_Stops' (0x0000022F9D37DB00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_F_Rfoot.M_Neutral_Run_Stop_F_Rfoot' (0x0000022FA26D6900) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T13_Jump",
+  "input": [
+   {
+    "key": {
+     "keyName": "SpaceBar"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.1,
+  "apply": {
+   "handledTicks": 2,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Jump.IA_Jump",
+    "Jump",
+    "DefaultPawn_MoveUp"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Jumps",
+    "PSD_Dense_Stand_Run_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Jump_F_Start_Stand_Rfoot",
+    "M_Neutral_Run_Stop_F_Rfoot"
+   ],
+   "falling_any": true,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": true,
+   "input_jump_any": true,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Jumps.PSD_Dense_Jumps' (0x0000022F9EAA2400) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Neutral_Jump_F_Start_Stand_Rfoot.M_Neutral_Jump_F_Start_Stand_Rfoot' (0x0000022CDF6A7E00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": true,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T14a_Jump1",
+  "input": [
+   {
+    "key": {
+     "keyName": "SpaceBar"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.1,
+  "apply": {
+   "handledTicks": 2,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Jump.IA_Jump",
+    "Jump",
+    "DefaultPawn_MoveUp"
+   ]
+  },
+  "summary": {
+   "n": 5,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Jumps",
+    "PSD_Dense_Stand_Idle_Lands_Light"
+   ],
+   "anims": [
+    "M_Neutral_Jump_F_Land_Stand_Light_Lfoot",
+    "M_Neutral_Jump_F_Start_Stand_Lfoot",
+    "M_Neutral_Jump_F_Start_Stand_Rfoot"
+   ],
+   "falling_any": true,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": true,
+   "input_jump_any": true,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Jumps.PSD_Dense_Jumps' (0x0000022F9EAA2400) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Neutral_Jump_F_Start_Stand_Rfoot.M_Neutral_Jump_F_Start_Stand_Rfoot' (0x0000022CDF6A7E00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": true,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": true
+   }
+  }
+ },
+ {
+  "test": "T14b_Jump2",
+  "input": [
+   {
+    "key": {
+     "keyName": "SpaceBar"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.1,
+  "apply": {
+   "handledTicks": 2,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Jump.IA_Jump",
+    "Jump",
+    "DefaultPawn_MoveUp"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Jumps",
+    "PSD_Dense_Stand_Idle_Lands_Light"
+   ],
+   "anims": [
+    "M_Neutral_Jump_F_Land_Stand_Light_Lfoot",
+    "M_Neutral_Jump_F_Start_Stand_Rfoot"
+   ],
+   "falling_any": true,
+   "crouched_any": false,
+   "move_held_any": false,
+   "input_move_any": false,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": true,
+   "input_jump_any": true,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Idle_Lands_Light.PSD_Dense_Stand_Idle_Lands_Light' (0x0000022F9EAA2700) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Neutral_Jump_F_Land_Stand_Light_Lfoot.M_Neutral_Jump_F_Land_Stand_Light_Lfoot' (0x0000022FA10F6200) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T15_W_release_decel",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.8,
+  "apply": {
+   "handledTicks": 59,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 20,
+   "max_speed": 350.0,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    350.0,
+    350.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "aiming_yaw": [
+    350.0,
+    350.0
+   ],
+   "target_yaw": [
+    -10.0,
+    -10.0
+   ],
+   "gaits": [
+    "RUN: 1>",
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Idle_Lands_Light",
+    "PSD_Dense_Stand_Run_Starts",
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Jump_F_Land_Stand_Light_Lfoot",
+    "M_Neutral_Run_Start_F_Rfoot",
+    "M_Neutral_Walk_Start_F_Rfoot",
+    "M_Neutral_Walk_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": false,
+   "input_look_any": false,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 350.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Walk_Stops.PSD_Dense_Stand_Walk_Stops' (0x0000022F9D379F00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Stop_F_Rfoot.M_Neutral_Walk_Stop_F_Rfoot' (0x0000022FA24B9300) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ },
+ {
+  "test": "T16_W_look_combined",
+  "input": [
+   {
+    "key": {
+     "keyName": "W"
+    },
+    "value": {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   },
+   {
+    "action": {
+     "refPath": "/Game/HyperAnimation/Input/IA_Look.IA_Look"
+    },
+    "value": {
+     "x": 10,
+     "y": 0,
+     "z": 0
+    }
+   }
+  ],
+  "duration": 0.6,
+  "apply": {
+   "handledTicks": 50,
+   "bHasHandler": true,
+   "mappedTo": [
+    "/Game/HyperAnimation/Input/IA_Move.IA_Move",
+    "Move Forward / Backward",
+    "DefaultPawn_MoveForward"
+   ]
+  },
+  "summary": {
+   "n": 10,
+   "max_speed": 89.8,
+   "speed_first": 0.0,
+   "speed_last": 0.0,
+   "yaw_actor": null,
+   "control_yaw": [
+    40.0,
+    355.0
+   ],
+   "control_pitch": [
+    70.0,
+    70.0
+   ],
+   "orient_yaw": [
+    -10.0,
+    37.1
+   ],
+   "aiming_yaw": [
+    40.0,
+    355.0
+   ],
+   "target_yaw": [
+    -10.0,
+    37.1
+   ],
+   "gaits": [
+    "WALK: 0>"
+   ],
+   "stance": [
+    "STAND: 0>"
+   ],
+   "dbs": [
+    "PSD_Dense_Stand_Walk_Starts",
+    "PSD_Dense_Stand_Walk_Stops"
+   ],
+   "anims": [
+    "M_Neutral_Walk_Reface_Start_F_L_180",
+    "M_Neutral_Walk_Reface_Start_F_R_090",
+    "M_Neutral_Walk_Reface_Start_F_R_180",
+    "M_Neutral_Walk_Start_F_Lfoot",
+    "M_Neutral_Walk_Start_F_Rfoot",
+    "M_Neutral_Walk_Stop_FL_Lfoot",
+    "M_Neutral_Walk_Stop_F_Rfoot"
+   ],
+   "falling_any": false,
+   "crouched_any": false,
+   "move_held_any": true,
+   "input_move_any": true,
+   "sprint_held_any": false,
+   "input_sprint_any": false,
+   "walk_held_any": false,
+   "input_walk_any": false,
+   "crouch_held_any": false,
+   "input_crouch_any": false,
+   "jump_held_any": false,
+   "input_jump_any": false,
+   "look_held_any": true,
+   "input_look_any": true,
+   "traj_samples": [
+    46
+   ],
+   "last": {
+    "control_yaw": 110.0,
+    "control_pitch": 70.0,
+    "speed": 0.0,
+    "selected_db": "<Object '/Game/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases/Dense/PSD_Dense_Stand_Walk_Stops.PSD_Dense_Stand_Walk_Stops' (0x0000022F9D379F00) Class 'PoseSearchDatabase'>",
+    "selected_anim": "<Object '/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Stop_FL_Lfoot.M_Neutral_Walk_Stop_FL_Lfoot' (0x0000022FA23C9A00) Class 'AnimSequence'>",
+    "gait": "<HyperMMGait.WALK: 0>",
+    "stance": "<HyperMMStance.STAND: 0>",
+    "crouched": false,
+    "falling": false,
+    "in_b_sprint": false,
+    "in_b_walk": false,
+    "in_b_crouch": false,
+    "in_b_jump": false
+   }
+  }
+ }
+]

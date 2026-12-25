@@ -1,0 +1,38 @@
+{
+ "source": "Real_Keyboard_Mouse_Test.json summaries (MCP InputToolset automated Enhanced Input injection)",
+ "trajectory_samples_values": [
+  46
+ ],
+ "selected_dbs_seen": [
+  "PSD_Dense_Jumps",
+  "PSD_Dense_Stand_Idle_Lands_Light",
+  "PSD_Dense_Stand_Idles",
+  "PSD_Dense_Stand_Run_Loops",
+  "PSD_Dense_Stand_Run_SpinTransition",
+  "PSD_Dense_Stand_Run_Starts",
+  "PSD_Dense_Stand_Run_Stops",
+  "PSD_Dense_Stand_Sprint_Loops",
+  "PSD_Dense_Stand_TurnInPlace",
+  "PSD_Dense_Stand_Walk_Starts",
+  "PSD_Dense_Stand_Walk_Stops"
+ ],
+ "anim_gaits_seen": [
+  "RUN: 1>",
+  "SPRINT: 2>",
+  "WALK: 0>"
+ ],
+ "input_state_fields_seen": [
+  "move_held",
+  "input_move_active",
+  "sprint_held",
+  "input_sprint_held",
+  "walk_held",
+  "input_walk_toggled",
+  "jump_held",
+  "input_jump_held",
+  "look_active",
+  "input_look_active"
+ ],
+ "control_rotation_vs_orientation": "T05 yaw act to 350 while orientation only follows actor; T07 W after look moves along control yaw; Goal: separate semantics VERIFIED",
+ "status": "PARTIAL: base locomotion regression preserved in automated test; Crouch not verified; no human physical key/mouse"
+}

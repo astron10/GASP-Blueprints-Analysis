@@ -1,0 +1,7 @@
+# Phase3H-4B — InputState Data Contract
+
+- 在 `UHyperMotionMatchingAnimInstance` 添加（BlueprintReadOnly, Transient, Category HyperMM|Input State）：`InputMoveValue(FVector2D)`, `bInputMoveActive(bool)`, `InputLookValue(FVector2D)`, `bInputLookActive(bool)`, `bInputSprintHeld(bool)`, `bInputWalkToggled(bool)`, `bInputCrouchHeld(bool)`, `bInputJumpHeld(bool)`；`SetPlayerInputState(InMove,InLook,bSprint,bWalkToggle,bCrouch,bJump,bLookActive)` 每次回调由新 PC 调用。
+- 语义：这些字段是**玩家按键/轴输入意图**，不同于 CMC 实际状态。`bInputSprintHeld` 只表示按住 Shift，不代表已进入 Sprint；`bInputJumpHeld` 只表示 Space 按住，不代表 InAir；`bInputCrouchHeld` 只表示 Ctrl 按住，不代表 CMC Crouched；`bInputWalkToggled` 是 CapsLock 切换意图，不是 Gait 当前值；Look Active/Value 仅表示鼠标 Look 动作。释放/Completed/Canceled/unpossess 清理→PC 同步到 AnimInstance；Move/Aim 输入值清零。
+- Runtime 证据：observer 在 W 动作期间采到 PC `move_held=True`, Anim `input_move_active=True`；Shift Sprint 时 `sprint_held=True/input_sprint_held=True`；CapsLock 后 `walk_held=True/input_walk_toggled=True`；Jump `jump_held=True/input_jump_held=True`；Look `look_active=True/input_look_active=True`。Crouch: 输入事件 handled=2 但 `crouch_held_any=False`/`crouched_any=False` 未证实成功，不能声称 InputState Crouch 正确。
+- 该契约不对应官方 `S_CharacterPropertiesForAnimation.InputState` 全量结构（官方 InputState为 CharacterInputState 结构）；未复制官方枚举/结构。仅建立当前可验证的最小输入意图数据，可与既有 Phase3H-4A 的 MovementMode/Gait/Stance/Velocity 等最终状态字段对照使用。无 Tick 模拟输入、无第二 Gait 状态系统。
+- Evidence：`Evidence/InputState_Runtime.json`（全量 observer 样本含 pc/anim 输入字段、ControlRotation/OrientationIntent/AimingRotation、Velocity、CMC mode、crouched、DB/Anim、Trajectory）。

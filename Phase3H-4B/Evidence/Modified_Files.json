@@ -1,0 +1,37 @@
+{
+ "files": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "change": "modified",
+   "before_sha256": "4B43C1AFE07B2F861E5F68BE052DBAD9280F70DC04E448B88EB7CA0912C1B6FC",
+   "after_sha256": "FE5D000138BA85645095A8E4913C579D3E9FD8A7307FFE4871FA2BAC4F1A9756"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "change": "modified",
+   "before_sha256": "7F4F67636CDC2B22FA86D979D3CC2F5BC3C8251188214A26AF2334E9B284A6F0",
+   "after_sha256": "DA9C3411D9A9C0A701FE45A0589918DB2D13D6B9BAA8F74367D0B44FAB66D557"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Input\\HyperUEFNPlayerController.cpp",
+   "change": "added",
+   "before_sha256": null,
+   "after_sha256": "A6831917C6BEEDA103887079265E1670A5E673333A698E8274712EF9653943D6"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Input\\HyperUEFNPlayerController.h",
+   "change": "added",
+   "before_sha256": null,
+   "after_sha256": "74012A08F1D75242D60A39A2A6A3667CAD3F7887A2ED3EC790D60CBF821B9F94"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Content\\HyperAnimation\\Phase3B\\GM_HyperUEFN_Player_Test.uasset",
+   "change": "modified_cdo_player_controller_class",
+   "after_sha256": "3D5173B520C895DD7392D51297BFDE1C759ADBE13C9EE568D36EBFE1CDC58DFC"
+  }
+ ],
+ "old_attempt_logs": [
+  "Build_Log_Attempt1_Failed.txt",
+  "Build_Log_Attempt2_Failed.txt"
+ ]
+}
