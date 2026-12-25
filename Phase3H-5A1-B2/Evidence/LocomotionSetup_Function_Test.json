@@ -1,0 +1,20 @@
+{
+ "status": "PARTIALLY_VERIFIED",
+ "method": "Editor Python actual CDO UFunction invocation",
+ "observed": {
+  "0": "HyperGASPLocomotionSetup.MOTION_MATCHING (enum)",
+  "1": "HyperGASPLocomotionSetup.STATE_MACHINE (enum)",
+  "2": "None",
+  "-1": "None",
+  "99": "None"
+ },
+ "expected": {
+  "0": "true / MOTION_MATCHING",
+  "1": "true / STATE_MACHINE",
+  "2": "false / out unchanged",
+  "-1": "false / out unchanged",
+  "99": "false / out unchanged"
+ },
+ "note": "Python returns mapped enum for valid values and None for invalid values, no exceptions. Python surface did not expose bool return or out-byref value, so false/out-unchanged is confirmed by C++ source branch (no out assignment) not direct Python observation.",
+ "source_branch": "default: return false; no OutBranch write"
+}

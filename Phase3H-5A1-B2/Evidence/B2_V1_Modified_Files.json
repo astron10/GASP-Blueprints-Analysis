@@ -1,0 +1,9 @@
+{
+ "product_source_changes": [],
+ "assets_changed": [],
+ "evidence_only_files": [
+  "Blueprint_Reflection.json",
+  "LocomotionSetup_Function_Test.json",
+  "B2_V1_Validation_Report.md"
+ ]
+}

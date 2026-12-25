@@ -1,0 +1,7 @@
+# Phase3H-5A1-B2-V1 Validation Report
+
+- Date 2026-12-26; **overall: PARTIAL (reflection + valid/invalid call behavior observed; bool return and out-unchanged only indirectly verified)**. No product code/asset changes.
+- Blueprint reflection (actual Editor Python): CDO class ABP_HyperUEFN_Player_C parent `/Script/HyperCharacterController.HyperMotionMatchingAnimInstance`; enum `HyperGASPLocomotionSetup` members MOTION_MATCHING=0/STATE_MACHINE=1; `locomotion_setup` Python type int, default 0, set_editor_property(1)->1 then reset 0; method `try_get_locomotion_setup_branch` present on CDO and callable; returns enum for 0/1 and None for 2/-1/99 without exceptions. static_enum repr `/Script/HyperCharacterController.EHyperGASPLocomotionSetup` Class Enum. BlueprintPure/UFUNCTION flags and bool return type come from compiled header declaration (not independently readable from Python enum metadata); out-unchanged confirmed by source default branch, not observable via Python return.
+- Regression reflection: FHyperBlendStackInputs still recognized (`blendstack_type=HyperBlendStackInputs`, previous type same); B1 EHyperGASPMovementMode members 0..5 intact; ABP parent intact.
+- Protected hashes match required: official ABP 2CE5CD...; formal ABP 4FBBC8AF...; chooser 72725B2B...
+- No product code changed this turn; no UBT required. Evidence files: Blueprint_Reflection.json, LocomotionSetup_Function_Test.json, B2_V1_Validation_Report.md, B2_V1_Modified_Files.json, B2_V1_Asset_Hashes.json.

@@ -1,0 +1,55 @@
+{
+ "parent_of_ABP": "/Script/HyperCharacterController.HyperMotionMatchingAnimInstance",
+ "enum_name": "HyperGASPLocomotionSetup",
+ "enum_members": {
+  "MOTION_MATCHING": 0,
+  "STATE_MACHINE": 1
+ },
+ "static_enum_repr": "<Object '/Script/HyperCharacterController.EHyperGASPLocomotionSetup' (0x000001AFBF869280) Class 'Enum'>",
+ "enum_meta_err": "Enum: Failed to find property 'enum_flags' for attribute 'enum_flags' on 'Enum'",
+ "locomotion_default": 0,
+ "locomotion_pytype": "int",
+ "rw_set1": 1,
+ "rw_reset": 0,
+ "method_in_dir": true,
+ "method_getattr": "<built-in method try_get_locomotion_setup_branch of type object at 0x000001B1FB41ABC8>",
+ "method_class_getattr": "None",
+ "call_results": {
+  "0": {
+   "ok": true,
+   "result": "<HyperGASPLocomotionSetup.MOTION_MATCHING: 0>",
+   "repr": "<HyperGASPLocomotionSetup.MOTION_MATCHING: 0>"
+  },
+  "1": {
+   "ok": true,
+   "result": "<HyperGASPLocomotionSetup.STATE_MACHINE: 1>",
+   "repr": "<HyperGASPLocomotionSetup.STATE_MACHINE: 1>"
+  },
+  "2": {
+   "ok": true,
+   "result": "None",
+   "repr": "None"
+  },
+  "-1": {
+   "ok": true,
+   "result": "None",
+   "repr": "None"
+  },
+  "99": {
+   "ok": true,
+   "result": "None",
+   "repr": "None"
+  }
+ },
+ "blendstack_type": "HyperBlendStackInputs",
+ "blendstack_repr": "<Struct 'HyperBlendStackInputs' (0x000001B059560C78) {anim: None, loop: False, start_time: 0.000000, blend_time: 0.000000, blend_curve: Linear, blend_profile: None, tags: }>",
+ "prev_type": "HyperBlendStackInputs",
+ "b1_enum_members": {
+  "ON_GROUND": 0,
+  "IN_AIR": 1,
+  "SLIDING": 2,
+  "TRAVERSING": 3,
+  "RAGDOLL": 4,
+  "FLYING": 5
+ }
+}
