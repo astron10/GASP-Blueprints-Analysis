@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Get_PoseHistory_Old`\n  (returns (ReturnValue :type \"PoseHistoryReference Structure\"))\n  (return (`PoseSearchHistoryCollectorAnimNodeLibrary.GetPoseHistoryReference` (`PoseSearchHistoryCollectorAnimNodeLibrary.ConvertToPoseHistoryNodePure` (`AnimNodeReference|PoseHistory`)))))\n","revision":"230f1415b8"}}

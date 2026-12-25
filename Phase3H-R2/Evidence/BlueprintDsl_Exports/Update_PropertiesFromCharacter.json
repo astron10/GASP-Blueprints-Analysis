@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Update_PropertiesFromCharacter`\n  (bind _returnvalue (message `/Game/Blueprints/BPI_SandboxCharacter_Pawn.Get_PropertiesForAnimation` (`self.GetOwningActor`)))\n  (set `self.CharacterProperties` _returnvalue))\n","revision":"0570ac7fff"}}

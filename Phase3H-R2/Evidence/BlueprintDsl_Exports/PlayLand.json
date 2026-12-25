@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `PlayLand` :threadsafe true\n  (returns (ReturnValue :type Boolean))\n  ;[1 1 1]\n  (return (and (`|EnumEquality` (`self.MovementMode`) \"NewEnumerator4\") (`|EnumEquality` (`self.MovementMode_LastFrame`) \"NewEnumerator5\"))))\n","revision":"743333ab1a"}}

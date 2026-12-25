@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Get_Gait`\n  (returns (ReturnValue :type \"/Game/Blueprints/Data/E_Gait Enum\"))\n  (return (`self.Gait`)))\n","revision":"ccd03bc1d5"}}

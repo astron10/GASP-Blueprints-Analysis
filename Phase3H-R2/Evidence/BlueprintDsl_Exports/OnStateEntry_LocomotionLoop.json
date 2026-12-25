@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `OnStateEntry_LocomotionLoop` :threadsafe true\n  (params (Context :type \"AnimUpdateContext Structure (by ref)\") (Node :type \"AnimNodeReference Structure (by ref)\"))\n  (set `self.TargetRotationOnTransitionStart` (`self.TargetRotation`))\n  (`self.SetBlendStackAnimFromChooser` \"NewEnumerator1\" false)\n  (return))\n","revision":"abb56c35f0"}}

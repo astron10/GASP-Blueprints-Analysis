@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `AllowFootPinning` :threadsafe true\n  (returns (ReturnValue :type Boolean))\n  (return (and (select `/Game/Blueprints/Data/E_MovementMode` (`self.MovementMode`) :`NewEnumerator4` true) (`self.IsMoving`))))\n","revision":"dc4a25c1df"}}

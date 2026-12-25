@@ -1,0 +1,2 @@
+Bad arguments:
+  [unsupported-graph] Graph "SM Transition Debug Events" is nested inside graph "EventGraph" and has no Graph DSL scope of its own; scope "EventGraph" instead.

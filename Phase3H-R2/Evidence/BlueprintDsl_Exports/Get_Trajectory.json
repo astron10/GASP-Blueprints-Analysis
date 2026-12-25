@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Get_Trajectory`\n  (returns (Trajectory :type \"TransformTrajectory Structure\"))\n  (return (`self.Trajectory`)))\n","revision":"6d3bad936b"}}

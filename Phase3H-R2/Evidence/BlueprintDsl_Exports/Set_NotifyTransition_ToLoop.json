@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Set_NotifyTransition_ToLoop`\n  (params (ToLoop :type Boolean))\n  (set `self.NotifyTransition_ToLoop` ToLoop))\n","revision":"b49a5274e4"}}

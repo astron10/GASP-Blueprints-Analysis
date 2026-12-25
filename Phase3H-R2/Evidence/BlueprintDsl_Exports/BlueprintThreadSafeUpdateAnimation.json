@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `BlueprintThreadSafeUpdateAnimation`\n  (params (DeltaTime :type \"Float (single-precision)\"))\n  (if (and (`self.HasOwningActor`) (`self.UseThreadSafeUpdateAnimation`))\n    (`self.Update_Logic`)))\n","revision":"e729622258"}}

@@ -1,0 +1,1 @@
+{"returnValue":{"dsl":"(fn `Get_PoseHistoryReference` :threadsafe true\n  (returns (ReturnValue :type \"PoseHistoryReference Structure\"))\n  (return (`PoseSearchHistoryCollectorAnimNodeLibrary.GetPoseHistoryReference` (`PoseSearchHistoryCollectorAnimNodeLibrary.ConvertToPoseHistoryNodePure` (`AnimNodeReference|PoseHistory`)))))\n","revision":"9f92debabd"}}
