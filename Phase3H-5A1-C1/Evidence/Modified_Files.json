@@ -1,0 +1,18 @@
+{
+ "files": [
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Public\\Animation\\HyperMotionMatchingAnimInstance.h",
+   "change": "declare IsAnimationAlmostComplete BlueprintPure threadsafe",
+   "before_sha256": "3CAB4234879AB7808CB2AC4AC37DAAFEBAA5CEA046F70943AEC0973568A1E00E",
+   "after_sha256": "EE45E0EAC6231AABED0A6F9241E1DD1E3BD8DEB83D1071DFB0C03DC9143D4D9E"
+  },
+  {
+   "path": "F:\\Projects\\UnrealEngine5\\ProjectA\\Plugins\\HyperRPGFramework\\Source\\HyperCharacterController\\Private\\Animation\\HyperMotionMatchingAnimInstance.cpp",
+   "change": "include AnimSequenceBase; add IsAnimationAlmostComplete implementation using CurrentSelectedAnimation/CurrentSelectedTime, bLoop, GetPlayLength, 0.75s; invalid returns false",
+   "before_sha256": "7C1B5E281C01A0C37C2FFC1DD6CF6B842BC59105F1D5EB1EC8BCEB1B5E99C2E7",
+   "after_sha256": "50B775B5A1257A47EE5235ED1E998023A3A6CE23CE965BAF11E3619F4FBFB92F"
+  }
+ ],
+ "temporary_test_archived": "Evidence/Automation_Test.cpp and deleted from source; cleanup build succeeded",
+ "test_attempts": "Attempt1 FailOuter; Attempt2 FailClassWithin; final Success"
+}

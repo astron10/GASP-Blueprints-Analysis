@@ -1,0 +1,4 @@
+# C1 Function Test Report — SUCCESS
+
+Automation `HyperAnimation.Phase3H5A1C1.IsAnimationAlmostCompleteContract`; 1 test executed, Test Completed Result={Success}, 1 tests performed (Automation_Test_Log.txt).
+Test constructs transient AnimInstance with valid SkeletalMeshComponent outer, loads official M_Neutral_Stand_Idle_Loop via LoadObject, uses real GetPlayLength(), sets CurrentSelectedAnimation/time, calls actual AnimInstance::IsAnimationAlmostComplete(). Assertions passed: non-loop remaining >0.75 false (initial & 1.5), exactly 0.75 true, 0.25 true, at end 0 true, looping false, null animation false, negative time false, time past length false. Test source archived `Automation_Test.cpp`; deleted from source tree; cleanup UBT succeeded. Two failed construction attempts (invalid Outer; required ClassWithin SkeletalMeshComponent) retained logs; final test actual Success.

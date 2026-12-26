@@ -1,0 +1,48 @@
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-C1_20261226_PreWork\HyperMotionMatchingAnimInstance.h
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Public\Animation\HyperMotionMatchingAnimInstance.h
+@@ -1,4 +1,4 @@
+-// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
++﻿// Copyright (C) Developed by Pask, Published by Dark Tower Interactive SRL 2026. All Rights Reserved.
+ 
+ #pragma once
+ 
+@@ -89,6 +89,9 @@
+ 	/** Only verified values 0 and 1 map; other integers are UNRESOLVED and return false. */
+ 	UFUNCTION(BlueprintPure, Category = "HyperMM|LocomotionSetup")
+ 	static bool TryGetLocomotionSetupBranch(int32 InLocomotionSetup, EHyperGASPLocomotionSetup& OutBranch);
++	/** Official-compatible check against the currently selected animation/time; 0.75s threshold. */
++	UFUNCTION(BlueprintPure, Category = "HyperMM|Animation State", meta = (BlueprintThreadSafe))
++	bool IsAnimationAlmostComplete() const;
+ 
+ 	virtual void NativeInitializeAnimation() override;
+ 	virtual void NativeBeginPlay() override;
+@@ -522,3 +525,4 @@
+ 	void RefreshMMTrajectory(float DeltaSeconds);
+ 	float GetYawDifferenceFromRoot() const;
+ };
++
+--- F:\Projects\UnrealEngine5\_backup\Phase3H-5A1-C1_20261226_PreWork\HyperMotionMatchingAnimInstance.cpp
++++ F:\Projects\UnrealEngine5\ProjectA\Plugins\HyperRPGFramework\Source\HyperCharacterController\Private\Animation\HyperMotionMatchingAnimInstance.cpp
+@@ -3,6 +3,7 @@
+ #include "Animation/HyperMotionMatchingAnimInstance.h"
+ 
+ #include "Animation/AnimInstance.h"
++#include "Animation/AnimSequenceBase.h"
+ #include "Animation/HyperMotionMatchingComponent.h"
+ #include "Animation/HyperMotionMatchingTypes.h"
+ #include "Animation/TrajectoryTypes.h"
+@@ -652,3 +653,14 @@
+ 	default: return false;
+ 	}
+ }
++
++bool UHyperMotionMatchingAnimInstance::IsAnimationAlmostComplete() const
++{
++	// Official R2 contract: not IsCurrentAssetLooping && remaining <= 0.75.
++	// Hyper has no official BlendStack node; use the equivalent current Motion Matching selection/time.
++	const UAnimSequenceBase* Anim = Cast<UAnimSequenceBase>(CurrentSelectedAnimation.Get());
++	if (!Anim || Anim->bLoop) { return false; }
++	const float Length = Anim->GetPlayLength();
++	if (!(Length > 0.f) || !FMath::IsFinite(CurrentSelectedTime) || CurrentSelectedTime < 0.f || CurrentSelectedTime > Length) { return false; }
++	return (Length - CurrentSelectedTime) <= 0.75f;
++}
